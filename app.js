@@ -85,15 +85,20 @@ const systems=[
 "Euro: G 40K€; B 20K€; kupa 4.000.000€; finalist 2.000.000€.",
 "Uluslar Ligi: G 30K€; B 10K€; kupa 2.500.000€; finalist 1.000.000€."
 ],note:"G ve B kısaltmaları, gönderilen tabloda galibiyet ve beraberlik değerleri için kullanılmıştır."},
-{title:"Maaş Sistemi",icon:"₺",short:"Maaş alt sınırı, bonuslar, sezon sonu ödemeleri ve otomatik maaş güncellemesi.",intro:"Bir futbolcunun maaşı minimum kendi değeri kadar olabilir; maksimum maaş sınırı yoktur.",purpose:"Takımların tüm oyuncularına maaş vermesini, sözleşme bonuslarını ve sezon sonu ödeme kurallarını açıklar.",items:[
-"Bir oyuncunun değeri 2M€ ise en az 2M€ maaş verilmelidir. Maksimum maaş sınırı yoktur.",
-"Bir takım bütün oyuncularına maaş vermek zorundadır.",
-"Sözleşme yapılırken bonus maaş belirlenebilir. Örnek: Ballon d’Or kazanırsa tek seferlik 5M€ bonus.",
-"Maaşlar sezon sonunda ödenir ve takım bütçesinden düşülür.",
-"Oyuncular aldıkları maaşı ve toplam paralarını biyografilerine yazmak zorundadır.",
-"Oyuncunun maaşını nasıl kullanabileceği diğer sistem sayfalarında açıklanır.",
-"Örnek: 1M€ sezonluk maaş üzerinden 3 yıllık sözleşmede oyuncunun değeri ikinci sezonda 2M€ olursa maaşı otomatik olarak 2M€ olur."
-],note:"Maaş alt sınırı oyuncunun güncel değerine bağlıdır; örnek sözleşmede maaşın ikinci sezonda otomatik güncellendiği belirtilmiştir."},
+{title:"Maaş ve Sözleşme Sistemi",icon:"₺",short:"Oyuncu maaş teklifleri ve sözleşmelerde bonus yasağı.",intro:"Oyuncu maaşları, oyuncunun güncel değerine göre sınırlandırılır. Transfer ve sözleşme işlemlerinde ek bonus ödemesi yapılamaz.",purpose:"Maaş tekliflerinin üst sınırını ve sözleşmelerde uygulanacak bonus yasağını açıklar.",items:[
+"Bir oyuncuya teklif edilebilecek maaş, oyuncunun güncel değerinin en fazla 5 katı olabilir.",
+"Transfer ve sözleşme işlemlerinde bonus ödemeleri tamamen kaldırılmıştır.",
+"İmza bonusu, performans bonusu veya farklı bir ad altında ek bonus ödemesi yapılamaz."
+],note:"Maaş üst sınırı oyuncunun güncel değerine göre hesaplanır."},
+{title:"Transfer ve Kiralama Sistemi",icon:"⇄",short:"Bonservis, kiralık oyuncu sınırı, kiralama bedeli ve maaş sorumluluğu.",intro:"Oyuncu transferleri ve kiralama işlemleri belirlenen üst sınırlar ve sezonluk kadro limiti çerçevesinde yapılır.",purpose:"Bonservis ve kiralama bedellerini, kiralık oyuncu sayısını ve maaş sorumluluğunu düzenler.",items:[
+"Bonservis bedeli, oyuncunun mevcut bonservis değerinin en fazla 4 katı olabilir.",
+"Her takım, bir sezon içerisinde kadrosunda en fazla 2 kiralık oyuncu bulundurabilir.",
+"Kiralama bedeli, oyuncunun mevcut kira değerinin en fazla 3 katı olabilir.",
+"Kiralık oyuncunun maaşını hangi kulübün karşılayacağı, kiralayan kulüp ile oyuncunun ana kulübü arasında karşılıklı anlaşmayla belirlenir."
+],note:"Bonservis ve kira bedeli üst sınırları, oyuncunun işlem tarihindeki mevcut değerleri üzerinden hesaplanır."},
+{title:"Sezonluk Harcama Limiti",icon:"◎",short:"Oyuncu başına sezonluk toplam harcama üst sınırı.",intro:"Belirtilen transfer, sözleşme ve kiralama işlemleri kapsamında her oyuncu için sezonluk harcama sınırı uygulanır.",purpose:"Bir oyuncu adına ilgili işlemler kapsamında yapılabilecek toplam harcamayı sınırlar.",items:[
+"Her oyuncu, bir sezon içerisinde ilgili işlemler kapsamında toplamda en fazla 50.000.000€ harcama yapabilir."
+],note:"50.000.000€ sınırı, ilgili işlemlerin sezon boyunca biriken toplamı için geçerlidir."},
 {title:"UCL / UEL / UECL Gelir Sistemi",icon:"⌁",short:"Avrupa kupalarında maç, lig aşaması, tur ve şampiyonluk primleri.",intro:"Avrupa kupalarında elde edilen sonuçlar ve turnuva aşamaları aşağıdaki primlerle ödüllendirilir.",purpose:"Şampiyonlar Ligi, UEFA Avrupa Ligi ve UEFA Konferans Ligi gelir primlerini ayrı ayrı listeler.",items:[
 "Şampiyonlar Ligi: galibiyet 10M€; beraberlik 5M€; lig etabına giriş 50M€; ilk 24'e kalma 30M€; son 16 40M€; çeyrek final 50M€; yarı final 60M€; final 70M€; şampiyonluk 200M€.",
 "UEFA Avrupa Ligi: galibiyet 8M€; beraberlik 4M€; lig etabına giriş 40M€; ilk 24'e kalma 20M€; son 16 30M€; çeyrek final 40M€; yarı final 50M€; final 60M€; şampiyonluk 150M€.",

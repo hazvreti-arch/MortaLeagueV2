@@ -9,34 +9,34 @@ const systems=[
 "GOAT Cup: şampiyon 40.000.000€, finalist 20.000.000€.",
 "Süper Kupa: şampiyon 20.000.000€, finalist 10.000.000€.",
 "Gelirler sezon ortasında veya sezon sonunda eklenebilir."
-],note:"Sıralama aralıkları çakışma olmaması için 3–5, 6–10, 11–15 ve 16–20 şeklinde gösterilmiştir."},
+]},
 {title:"Oyuncu Katkı Değerleri",icon:"↗",short:"MIA, ZMK, FA Cup, GOAT Cup ve Süper Kupa katkı değerleri.",intro:"Oyuncuların yerel lig ve kupa performansları belirlenen gol, asist/GolxGym ve kupa katkı değerlerine göre hesaplanır.",purpose:"Yerel organizasyonlardaki oyuncu katkı tutarlarını ve kupa katılım koşullarını açıkça belirtir.",items:[
 "MIA: GolxGym 40K€, asist 30K€, kupa 2.000.000€.",
 "ZMK (ligdeki tüm takımlar katılır): GolxGym 30K€, asist 20K€, kupa 1.500.000€.",
 "FA Cup (MIA ve ZMK kazananları katılamaz): GolxGym 20K€, asist 10K€, kupa 1.000.000€.",
 "GOAT Cup (MIA, ZMK ve FA Cup kazananları katılamaz): GolxGym 10K€, asist 5K€, kupa 500.000€.",
 "Süper Kupa (MIA, ZMK, FA Cup ve GOAT Cup kazananları kendi aralarında oynar): GolxGym 10K€, asist 5K€, kupa 250.000€."
-],note:"GolxGym ifadesi, gönderilen kural metnindeki yazımıyla korunmuştur."},
+]},
 {title:"Telefon Satın Alma Sistemi",icon:"▣",short:"Oyuncular maaşlarıyla telefon satın alabilir; telefonlar oyuncu değerine katkı sağlar.",intro:"Oyuncular aldıkları maaşı kullanarak telefon satın alabilir. Telefonun seviyesi yükseldikçe oyuncu değerine eklenen katkı artar.",purpose:"Telefon türü, satın alma maliyeti ve oyuncu değerine sağladığı katkıyı gösterir.",items:[
 "Oppo Telefon: fiyat 3.000.000€; oyuncu değerine +250.000€.",
 "Mi Telefon: fiyat 5.000.000€; oyuncu değerine +500.000€.",
 "Samsung Telefon: fiyat 15.000.000€; oyuncu değerine +750.000€.",
 "iPhone Telefon: fiyat 20.000.000€; oyuncu değerine +1.000.000€."
-],note:"Maliyet ve katkılar gönderilen telefon satın alma sistemi metnine göre gösterilmiştir."},
+]},
 {title:"Ev Satın Alma Sistemi",icon:"⌂",short:"Oyuncular maaşlarıyla ev satın alabilir; evler oyuncu değerine katkı sağlar.",intro:"Oyuncular maaşlarıyla farklı seviyelerde ev satın alabilir. Ev seçenekleri oyuncu değerine farklı miktarlarda katkı sağlar.",purpose:"Ev seçeneklerini, fiyatlarını ve oyuncu değerine eklenen katkıyı listeler.",items:[
 "Apartman Dairesi: fiyat 10.000.000€; oyuncu değerine +500.000€.",
 "Dubleks Ev: fiyat 25.000.000€; oyuncu değerine +1.500.000€.",
 "Villa: fiyat 50.000.000€; oyuncu değerine +2.000.000€.",
 "Malikane: fiyat 100.000.000€; oyuncu değerine +3.000.000€.",
 "Lüks Malikane: fiyat 150.000.000€; oyuncu değerine +3.500.000€."
-],note:"Ev seçenekleri ve tutarları gönderilen ev satın alma sistemi metnine göre gösterilmiştir."},
+]},
 {title:"Taşıt Alma Sistemi",icon:"➤",short:"Oyuncular maaşlarıyla taşıt satın alabilir; taşıtlar oyuncu değerine katkı sağlar.",intro:"Oyuncular aldıkları maaşla taşıt satın alabilir. Daha lüks taşıtlar oyuncu değerine daha yüksek katkı sağlar.",purpose:"Taşıtların satın alma maliyetini ve oyuncu değerine katkısını gösterir.",items:[
 "Motosiklet: fiyat 5.000.000€; oyuncu değerine +250.000€.",
 "SUV: fiyat 10.000.000€; oyuncu değerine +500.000€.",
 "Spor Araba: fiyat 20.000.000€; oyuncu değerine +1.000.000€.",
 "Yat: fiyat 40.000.000€; oyuncu değerine +2.000.000€.",
 "Özel Jet: fiyat 100.000.000€; oyuncu değerine +3.000.000€."
-],note:"Taşıt seçenekleri ve tutarları gönderilen taşıt alma sistemi metnine göre gösterilmiştir."},
+]},
 {title:"Ödül Sistemi",icon:"✦",short:"Ödüller ve karşılık gelen para ödülleri.",intro:"Belirlenen bireysel ve sezonluk başarılar, aşağıdaki ödül tutarlarıyla karşılık bulur.",purpose:"Ödül adlarını ve her ödül için belirtilen para miktarını tek yerde toplar.",items:[
 "Ballon D’or: 2.500.000€.",
 "Golden Boy: 1.500.000€.",
@@ -44,7 +44,7 @@ const systems=[
 "Best Teknik Direktör: 1.000.000€.",
 "Best Mevki: 1.000.000€.",
 "Best 11: 500.000€."
-],note:"Ödül adları, gönderilen metindeki yazımlarıyla korunmuştur."},
+]},
 {title:"UCL / UEL / UECL Oyuncu Katkıları",icon:"♜",short:"Güncel Avrupa kupası ve uluslararası turnuva katkı değerleri.",intro:"Şampiyonlar Ligi, Avrupa Ligi ve Konferans Ligi katkı değerleri önceki değerlerin yerine güncellenmiştir. Diğer gönderilmiş turnuva değerleri de aşağıda listelenmiştir.",purpose:"Avrupa kupaları ve diğer uluslararası turnuvalardaki gol, asist, Gym ve kupa katkılarını birbirinden ayırır.",items:[
 "Şampiyonlar Ligi (güncel): gol 70K€, asist 60K€, Gym 70K€, kupa 5.000.000€.",
 "UEFA Avrupa Ligi (güncel): gol 60K€, asist 50K€, Gym 60K€, kupa 4.000.000€.",
@@ -53,7 +53,7 @@ const systems=[
 "Dünya Kupası: GolxGym 70K€, asist 60K€, kupa 5.000.000€.",
 "Avrupa Şampiyonası (Euro): GolxGym 60K€, asist 50K€, kupa 4.000.000€.",
 "Uluslar Ligi: GolxGym 40K€, asist 30K€, kupa 2.500.000€."
-],note:"Şampiyonlar Ligi, UEFA Avrupa Ligi ve UEFA Konferans Ligi için gönderdiğin yeni değerler eskilerinin yerine geçer. Diğer turnuvalar daha önce gönderilen değerlerle bırakılmıştır."},
+]},
 {title:"Sponsorluk Sistemi",icon:"◇",short:"Sponsor hesabı, takım sınırları, sözleşme süresi ve başarı bonusları.",intro:"Herkes sponsor hesabı açabilir. Hesap açarken Sırt Sponsoru, Göğüs Sponsoru veya Stadyum Sponsoru kategorilerinden biri seçilir.",purpose:"Sponsor bütçelerini, imzalanabilecek takım sayılarını, bonusları ve sözleşme şartlarını listeler.",items:[
 "Sponsor hesabı açmak çar sınırına dahil değildir. Her kategori bütçesi 500.000.000€ ile başlar ve her sezon sonunda 100.000.000€ artar.",
 "Sırt Sponsoru en fazla 8 takımla; Göğüs Sponsoru en fazla 6 takımla; Stadyum Sponsoru en fazla 4 takımla anlaşabilir. Bir takımın en fazla 3 sponsoru olabilir: göğüs, sırt ve stadyum.",
@@ -70,7 +70,7 @@ const systems=[
 "Teknik direktörlerin başlangıç değeri 1.000.000€ olur.",
 "Teknik direktör değeri alınan sonuçlara ve kazanılan kupalara göre artar.",
 "Galibiyet, beraberlik, mağlubiyet ve kupa sayıları biyografiye eklenmeli ve düzenli olarak güncellenmelidir."
-],note:"Teknik direktör olma ve kayıt talebi adımları gönderdiğin kurala göre listelenmiştir."},
+]},
 {title:"Teknik Direktör Değerleri",icon:"◈",short:"Teknik direktörlerin maç ve kupa başarılarına göre değer katkıları.",intro:"Teknik direktörler maç sonuçlarına, kupalara ve finallerdeki başarılarına göre değer kazanır. Başlangıç değeri 1.000.000€'dur.",purpose:"Yerel lig ve kupalar ile Avrupa ve millî turnuvalar için belirtilmiş teknik direktör değerlerini gösterir.",items:[
 "ML A: galibiyet 40K€; beraberlik 20K€; kupa 2.000.000€; finalist 1.000.000€.",
 "ZMK: galibiyet 30K€; beraberlik 20K€; kupa 1.500.000€; finalist 750.000€.",
@@ -84,12 +84,13 @@ const systems=[
 "Dünya Kupası: G 50K€; B 30K€; kupa 5.000.000€; finalist 2.500.000€.",
 "Euro: G 40K€; B 20K€; kupa 4.000.000€; finalist 2.000.000€.",
 "Uluslar Ligi: G 30K€; B 10K€; kupa 2.500.000€; finalist 1.000.000€."
-],note:"G ve B kısaltmaları, gönderilen tabloda galibiyet ve beraberlik değerleri için kullanılmıştır."},
+]},
 {title:"Maaş ve Sözleşme Sistemi",icon:"₺",short:"Oyuncu maaş teklifleri ve sözleşmelerde bonus yasağı.",intro:"Oyuncu maaşları, oyuncunun güncel değerine göre sınırlandırılır. Transfer ve sözleşme işlemlerinde ek bonus ödemesi yapılamaz.",purpose:"Maaş tekliflerinin üst sınırını ve sözleşmelerde uygulanacak bonus yasağını açıklar.",items:[
 "Bir oyuncuya teklif edilebilecek maaş, oyuncunun güncel değerinin en fazla 5 katı olabilir.",
 "Transfer ve sözleşme işlemlerinde bonus ödemeleri tamamen kaldırılmıştır.",
-"İmza bonusu, performans bonusu veya farklı bir ad altında ek bonus ödemesi yapılamaz."
-],note:"Maaş üst sınırı oyuncunun güncel değerine göre hesaplanır."},
+"İmza bonusu, performans bonusu veya farklı bir ad altında ek bonus ödemesi yapılamaz.",
+"Her oyuncu, bir sezon içerisinde ilgili işlemler kapsamında toplamda en fazla 50.000.000€ harcama yapabilir."
+]},
 {title:"Transfer ve Kiralama Sistemi",icon:"⇄",short:"Bonservis, oyuncunun takımda kalma süresi, sözleşme ve kiralama kuralları.",intro:"Oyuncu transferleri ve kiralama işlemleri belirlenen bedel sınırları, sözleşme şartları ve kadro limitleri çerçevesinde yapılır.",purpose:"Bonservis ve kiralama bedellerini, oyuncunun takımda kalma süresini, sözleşme süresini ve kiralık oyuncu sayısını düzenler.",items:[
 "Bonservis bedeli, oyuncunun mevcut bonservis değerinin en fazla 4 katı olabilir.",
 "Bir oyuncu, takımınızda en az yarım devre oynamadan satılamaz veya kiralanamaz.",
@@ -97,15 +98,12 @@ const systems=[
 "Takımınızın kadrosunda aynı anda en fazla 2 kiralık oyuncu bulunabilir.",
 "Kiralama bedeli, oyuncunun mevcut kira değerinin en fazla 3 katı olabilir.",
 "Kiralık oyuncunun maaşını hangi kulübün karşılayacağı, kiralayan kulüp ile oyuncunun ana kulübü arasında karşılıklı anlaşmayla belirlenir."
-],note:"Yarım devre şartı, oyuncunun takımınızda geçirdiği süreyi esas alır. Kiralık oyuncu sınırı aynı anda kadroda bulunan oyuncular için geçerlidir."},
-{title:"Sezonluk Harcama Limiti",icon:"◎",short:"Oyuncu başına sezonluk toplam harcama üst sınırı.",intro:"Belirtilen transfer, sözleşme ve kiralama işlemleri kapsamında her oyuncu için sezonluk harcama sınırı uygulanır.",purpose:"Bir oyuncu adına ilgili işlemler kapsamında yapılabilecek toplam harcamayı sınırlar.",items:[
-"Her oyuncu, bir sezon içerisinde ilgili işlemler kapsamında toplamda en fazla 50.000.000€ harcama yapabilir."
-],note:"50.000.000€ sınırı, ilgili işlemlerin sezon boyunca biriken toplamı için geçerlidir."},
+]},
 {title:"UCL / UEL / UECL Gelir Sistemi",icon:"⌁",short:"Avrupa kupalarında maç, lig aşaması, tur ve şampiyonluk primleri.",intro:"Avrupa kupalarında elde edilen sonuçlar ve turnuva aşamaları aşağıdaki primlerle ödüllendirilir.",purpose:"Şampiyonlar Ligi, UEFA Avrupa Ligi ve UEFA Konferans Ligi gelir primlerini ayrı ayrı listeler.",items:[
 "Şampiyonlar Ligi: galibiyet 10M€; beraberlik 5M€; lig etabına giriş 50M€; ilk 24'e kalma 30M€; son 16 40M€; çeyrek final 50M€; yarı final 60M€; final 70M€; şampiyonluk 200M€.",
 "UEFA Avrupa Ligi: galibiyet 8M€; beraberlik 4M€; lig etabına giriş 40M€; ilk 24'e kalma 20M€; son 16 30M€; çeyrek final 40M€; yarı final 50M€; final 60M€; şampiyonluk 150M€.",
 "UEFA Konferans Ligi: galibiyet 6M€; beraberlik 3M€; lig etabına giriş 30M€; ilk 24'e kalma 10M€; son 16 20M€; çeyrek final 30M€; yarı final 40M€; final 50M€; şampiyonluk 120M€."
-],note:"Primler gönderilen Avrupa Kupaları Primleri metnine göre gösterilmiştir."},
+]},
 {title:"Stadyum Sistemi",icon:"▤",short:"Zorunlu stadyum sahipliği ve seviyeye göre takım gücü katkısı.",intro:"Stadyum sahibi olmak takım değerine güç katkısı sağlar. Her takımın stadyumunun olması zorunludur.",purpose:"Beş stadyum seviyesinin satın alma maliyetini ve takım gücüne eklediği miktarı listeler.",items:[
 "1. Seviye: 100.000.000€; +2 güç.",
 "2. Seviye: 250.000.000€; +4 güç.",
@@ -113,13 +111,13 @@ const systems=[
 "4. Seviye: 750.000.000€; +8 güç.",
 "5. Seviye: 1.000.000.000€; +10 güç.",
 "Her takımın stadyum sahibi olması zorunludur."
-],note:"Fiyatlar ve güç katkıları gönderilen stadyum sistemi metnine göre gösterilmiştir."},
+]},
 {title:"Katkı Sınırı Sistemi",icon:"⊙",short:"Mevkilere göre maç başına gol/asist sınırları.",intro:"MortaLeague katkı sistemi, mevkiye ve maç sayısına göre gol/asist (G/A) sınırları uygular.",purpose:"Forvet, orta saha, defans ve kaleci katkı limitlerini aynı yerde gösterir.",items:[
 "Forvet: maç başına en fazla 3 G/A; 15 maçta bir en fazla 4 G/A.",
 "Orta saha: maç başına en fazla 2 G/A; 15 maçta bir en fazla 3 G/A.",
 "Defans: maç başına en fazla 1 G/A; 15 maçta bir en fazla 2 G/A.",
 "Kaleci: 10 maçta en fazla 1 asist alabilir; 50 maçta bir 1 gol alabilir."
-],note:"G/A, gol ve asist anlamında kullanılmıştır. Kaleci için verilen sınırlar gönderilen metindeki gibi ayrı tutulmuştur."},
+]},
 {title:"Yaş Sistemi",icon:"◷",short:"Oyuncu yaş kategorileri ve sezon sonundaki değer artış/azalışları.",intro:"Oyuncular yaşlarına, gol, asist ve Gym performanslarına göre değer kazanır veya kaybeder. Yaş kaynaklı değer değişiklikleri sezon sonunda uygulanır.",purpose:"Yaş kategorilerini ve her yaş için belirtilen değer değişimini listeler.",items:[
 "Yaş kategorileri: 16–19 Genç Yetenek; 20–23 Gelişen Yetenek; 24–27 Zirve Dönemi; 28–32 Deneyimli Oyuncu; 33–40 Veteran Oyuncu.",
 "Genç Yetenek: 17 yaş +500K€; 18 yaş +450K€; 19 yaş +400K€.",
@@ -128,7 +126,7 @@ const systems=[
 "Deneyimli Oyuncu: 29 yaş nötr; 30 yaş nötr; 31 yaş −250K€; 32 yaş −500K€.",
 "Veteran Oyuncu: 33 yaş −2.5M€; 34 yaş −3M€; 35 yaş −3.5M€; 36 yaş −4M€; 37 yaş −5M€; 38 yaş −6M€; 39 yaş −8M€; 40 yaş −10M€.",
 "Yaş değişimleri sezon sonunda oyuncu değerine eklenir veya düşülür."
-],note:"Yaş kategorileri ve değerler gönderilen metne göre korunmuştur. 16 ve 28 yaş için ayrıca bir değer değişimi belirtilmemiştir."},
+]},
 {title:"Antrenman Sahası Sistemi",icon:"⌁",short:"Antrenman sahası satın alma maliyetleri ve günlük oyuncu değer katkıları.",intro:"Takımlar belirli maliyetlerle antrenman sahası satın alabilir. Saha seviyesi yükseldikçe oyuncu değerine sağlanan antrenman katkısı artar.",purpose:"Saha seviyelerinin maliyetlerini, oyuncu değer katkılarını ve günlük antrenman kurallarını gösterir.",items:[
 "1. Seviye Antrenman Sahası: 100.000.000€; oyuncu değerine +75K€.",
 "2. Seviye Antrenman Sahası: 250.000.000€; oyuncu değerine +100K€.",
@@ -138,7 +136,7 @@ const systems=[
 "Antrenmanlar günlük olarak yapılır ve en fazla 5 oyuncuya antrenman uygulanabilir.",
 "Antrenman sahası olmadan yapılan antrenman oyuncu değerine +50K€ etki eder.",
 "Antrenmanları gönderi (post) olarak paylaşmak zorunludur."
-],note:"Antrenman maliyetleri, katkıları ve paylaşım zorunluluğu gönderilen metne göre gösterilmiştir."},
+]},
 {title:"Sadakat Bonusu Sistemi",icon:"✦",short:"Aynı kulüpte kesintisiz sezonlar için sadakat bonusları.",intro:"Bir oyuncu, herhangi bir kiralanma, transfer veya sözleşme feshi gerçekleşmeden aynı kulüpte aralıksız 3 sezon forma giyerse 4. sezon itibarıyla sadakat bonusu kazanmaya hak kazanır.",purpose:"Aynı kulüpte istikrarlı şekilde forma giyen oyuncuların sezonlara göre kazanacağı sadakat bonuslarını ve bonus serisinin yenilenme şartını açıklar.",items:[
 "2. sezon sadakat bonusu: 150.000€.",
 "3. sezon sadakat bonusu: 200.000€.",
@@ -146,7 +144,7 @@ const systems=[
 "4. sezon bonusu son sadakat bonusudur; aynı kulüpte sonraki sezonlar için yeni sadakat bonusu kazanılmaz.",
 "Bir oyuncunun kiralanması, transfer olması veya sözleşmesini feshetmesi mevcut sadakat serisini sona erdirir.",
 "4. sezondan sonra yeniden sadakat bonusu kazanmak isteyen oyuncu, başka bir takımda yeni bir sadakat serisine başlamalıdır."
-],note:"Sadakat serisinin kesintisiz sayılması için oyuncunun aynı kulüpte forma giymeye devam etmesi ve arada kiralanma, transfer veya sözleşme feshi yaşanmaması gerekir."}
+]}
 ];
 const systemGrid=document.getElementById("systems-grid");
 function renderSystems(query=""){
@@ -173,7 +171,6 @@ function openSystemDetail(index){
   document.getElementById("system-detail-intro").textContent=s.intro;
   document.getElementById("system-detail-purpose").textContent=s.purpose;
   document.getElementById("system-detail-list").innerHTML=s.items.map(item=>`<li>${item}</li>`).join("");
-  document.getElementById("system-detail-note").textContent=s.note;
   // A reused dialog keeps its previous scroll offset unless it is reset.
   // Reset both scroll containers so every system opens from its heading.
   if(systemDialog)systemDialog.scrollTop=0;

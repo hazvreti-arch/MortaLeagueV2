@@ -90,12 +90,14 @@ const systems=[
 "Transfer ve sözleşme işlemlerinde bonus ödemeleri tamamen kaldırılmıştır.",
 "İmza bonusu, performans bonusu veya farklı bir ad altında ek bonus ödemesi yapılamaz."
 ],note:"Maaş üst sınırı oyuncunun güncel değerine göre hesaplanır."},
-{title:"Transfer ve Kiralama Sistemi",icon:"⇄",short:"Bonservis, kiralık oyuncu sınırı, kiralama bedeli ve maaş sorumluluğu.",intro:"Oyuncu transferleri ve kiralama işlemleri belirlenen üst sınırlar ve sezonluk kadro limiti çerçevesinde yapılır.",purpose:"Bonservis ve kiralama bedellerini, kiralık oyuncu sayısını ve maaş sorumluluğunu düzenler.",items:[
+{title:"Transfer ve Kiralama Sistemi",icon:"⇄",short:"Bonservis, oyuncunun takımda kalma süresi, sözleşme ve kiralama kuralları.",intro:"Oyuncu transferleri ve kiralama işlemleri belirlenen bedel sınırları, sözleşme şartları ve kadro limitleri çerçevesinde yapılır.",purpose:"Bonservis ve kiralama bedellerini, oyuncunun takımda kalma süresini, sözleşme süresini ve kiralık oyuncu sayısını düzenler.",items:[
 "Bonservis bedeli, oyuncunun mevcut bonservis değerinin en fazla 4 katı olabilir.",
-"Her takım, bir sezon içerisinde kadrosunda en fazla 2 kiralık oyuncu bulundurabilir.",
+"Bir oyuncu, takımınızda en az yarım devre oynamadan satılamaz veya kiralanamaz.",
+"Bonservis bedelinde anlaşmaya vardığınız bir futbolcuyla en az 1 yıllık sözleşme imzalamanız gerekir.",
+"Takımınızın kadrosunda aynı anda en fazla 2 kiralık oyuncu bulunabilir.",
 "Kiralama bedeli, oyuncunun mevcut kira değerinin en fazla 3 katı olabilir.",
 "Kiralık oyuncunun maaşını hangi kulübün karşılayacağı, kiralayan kulüp ile oyuncunun ana kulübü arasında karşılıklı anlaşmayla belirlenir."
-],note:"Bonservis ve kira bedeli üst sınırları, oyuncunun işlem tarihindeki mevcut değerleri üzerinden hesaplanır."},
+],note:"Yarım devre şartı, oyuncunun takımınızda geçirdiği süreyi esas alır. Kiralık oyuncu sınırı aynı anda kadroda bulunan oyuncular için geçerlidir."},
 {title:"Sezonluk Harcama Limiti",icon:"◎",short:"Oyuncu başına sezonluk toplam harcama üst sınırı.",intro:"Belirtilen transfer, sözleşme ve kiralama işlemleri kapsamında her oyuncu için sezonluk harcama sınırı uygulanır.",purpose:"Bir oyuncu adına ilgili işlemler kapsamında yapılabilecek toplam harcamayı sınırlar.",items:[
 "Her oyuncu, bir sezon içerisinde ilgili işlemler kapsamında toplamda en fazla 50.000.000€ harcama yapabilir."
 ],note:"50.000.000€ sınırı, ilgili işlemlerin sezon boyunca biriken toplamı için geçerlidir."},

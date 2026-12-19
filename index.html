@@ -1,271 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08040d">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="MortaLeague">
-<link rel="manifest" href="manifest.webmanifest?v=ml-system-modal-scrollfix-20261108-02">
-<link rel="apple-touch-icon" href="icon-192.png?v=ml-system-modal-scrollfix-20261108-02">
-<meta name="description" content="MortaLeague futbol topluluğu: oyuncu profilleri, sistem kuralları, özel mesajlar ve futbol içerikleri.">
-<meta property="og:title" content="MortaLeague — Futbol Evreni">
-<meta property="og:description" content="Oyuncu profilleri, futbol kuralları ve MortaLeague topluluğu tek yerde.">
-<meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=ml-system-modal-scrollfix-20261108-02">
-<title>MortaLeague — Futbol Evreni</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=ml-system-modal-scrollfix-20261108-02">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0910">
+  <meta name="description" content="MortaLeague sistemleri ve lig kuralları.">
+  <meta property="og:title" content="MortaLeague">
+  <meta property="og:description" content="MortaLeague sistemleri ve lig kuralları.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=clean-20261219">
+  <title>MortaLeague</title>
 </head>
 <body>
-<a class="skip-link" href="#main-content">İçeriğe geç</a>
-<div class="ambient" aria-hidden="true"></div>
-<canvas id="particle-canvas" aria-hidden="true"></canvas>
-<div class="ambient-sweep" aria-hidden="true"></div>
-<div class="pointer-aura" aria-hidden="true"></div>
-<header class="site-header">
- <div class="header-inner">
-  <a class="brand" href="#" data-page="home" aria-label="MORTALEAGUE ana sayfa">
-   <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 21 12l-9 9.2L3 12 12 2.8Z" fill="#D9A5FF" stroke="#F0DAFF" stroke-width="1.1"/><path d="m12 6.5 5.4 5.5-5.4 5.5L6.6 12 12 6.5Z" fill="#9A4BCA"/></svg></span>
-   <span><span class="brand-name">MORTALEAGUE</span></span>
-  </a>
-  <nav class="nav" aria-label="Ana gezinme"><button class="active" type="button" data-page="home">Ana Sayfa</button><button type="button" data-page="systems">Sistemler</button><button type="button" data-page="players">Oyuncular</button><button type="button" data-page="community">Topluluk <span class="nav-unread" id="social-nav-unread" hidden>0</span></button><button type="button" data-page="messages">Mesajlar <span class="nav-unread" id="dm-nav-unread" hidden>0</span></button><button class="mobile-auth-nav" type="button" data-auth-open>Giriş Yap</button></nav>
-  <div class="header-cta"><button class="btn btn-primary account-btn" id="account-trigger" type="button" data-auth-open><span class="account-glyph" aria-hidden="true">↗</span><span id="account-trigger-label">Giriş Yap</span></button></div>
- </div>
-</header>
-<main id="main-content" tabindex="-1">
-<section class="page active" id="page-home">
- <div class="hero">
-  <div class="hero-copy">
-   <h1 class="hero-title"><span>OYUNUN</span><span class="gradient">KARANLIK</span><span>YÜZÜ.</span></h1>
-   <p class="hero-description">Oyuncular, sistemler ve futbol topluluğu. Tek yerde.</p>
-   <div class="hero-install-row"><button class="btn btn-secondary hero-install-button" id="pwa-install-cta" type="button" hidden aria-label="MortaLeague uygulamasını yükle"><span class="install-app-glyph" aria-hidden="true">↓</span><span>Uygulamayı yükle</span><span class="install-app-arrow" aria-hidden="true">↗</span></button></div>
-   <div class="hero-actions" id="hero-actions" hidden><button class="btn btn-primary" type="button" id="hero-auth-cta" data-auth-open hidden>Hesap Oluştur <span aria-hidden="true">↗</span></button></div>
-  </div>
-  <div class="hero-art" aria-label="MORTALEAGUE M arması">
-   <div class="orbit"></div><div class="orbit-glow"></div>
-   <span class="spark spark-1"></span><span class="spark spark-2"></span><span class="spark spark-3"></span><span class="spark spark-4"></span>
-   <div class="floating-stat stat-season"><strong>16 SİSTEM</strong></div>
-   <div class="crest"><span class="crest-letter">M</span><span class="crest-word">MORTAL</span></div>
-  </div>
- </div>
- <section class="home-announcements" aria-labelledby="announcement-home-title">
-  <div class="section-heading"><div><h2 id="announcement-home-title">DUYURULAR</h2></div></div>
-  <div id="home-announcements-list" class="announcement-list"><div class="empty-state">Duyurular yükleniyor…</div></div>
- </section>
-</section>
-<section class="page" id="page-systems">
- <div class="page-head"><h1>SİSTEM <span>REHBERİ.</span></h1><p>16 sistemi ara, aç ve kuralları incele.</p></div><div class="systems-toolbar"><label class="search-field"><span aria-hidden="true">⌕</span><input id="system-search" type="search" placeholder="Sistem ara… (maaş, stadyum, katkı)" autocomplete="off"></label><span class="results-count" id="systems-results">16 sistem</span></div><div class="systems-grid" id="systems-grid"></div>
-</section>
-<section class="page" id="page-players">
- <div class="page-head"><h1>OYUNCU <span>PROFİLLERİ.</span></h1></div>
- <div class="systems-toolbar"><label class="search-field"><span aria-hidden="true">⌕</span><input id="players-search" type="search" placeholder="Oyuncu adı veya kullanıcı adı ara…" autocomplete="off"></label><button class="btn btn-secondary" id="players-refresh" type="button">Yenile ↻</button></div>
- <div id="players-status" class="inline-status" role="status" aria-live="polite">Oyuncular yükleniyor…</div>
- <div class="players-grid" id="players-grid"></div>
-</section>
-<section class="page" id="page-community">
- <div class="page-head community-page-head"><div><h1>TOPLULUK <span>AKIŞI.</span></h1></div><button class="btn btn-primary social-open-composer" id="social-open-composer" type="button" data-social-open-composer aria-controls="social-post-form" aria-expanded="false"><span aria-hidden="true">＋</span> Gönderi paylaş</button></div>
- <div class="community-tabs" role="tablist" aria-label="Topluluk bölümleri">
-  <button type="button" class="active" data-community-tab="feed" role="tab" aria-selected="true">Akış</button>
-  <button type="button" data-community-tab="notifications" role="tab" aria-selected="false">Bildirimler <span class="nav-unread" id="social-tab-unread" hidden>0</span></button>
- </div>
- <div class="community-pane" data-community-pane="feed">
-  <div class="community-feed-layout">
-   <div class="community-main-column">
-    <div class="social-suspended-note" id="social-suspended-note" hidden>Hesabın geçici olarak kısıtlandı. Gönderi paylaşma, yorum, beğeni ve takip işlemleri kapalı.</div>
-    <form class="social-compose" id="social-post-form" hidden>
-     <div class="social-compose-heading"><div><h2>Gönderi oluştur</h2><p class="social-compose-subtitle">Metin veya fotoğrafını paylaş.</p></div><button class="social-compose-close" type="button" id="social-compose-close" aria-label="Gönderi oluşturmayı kapat">Kapat ×</button></div>
-     <p class="inline-status social-compose-status" id="social-compose-status" role="status" aria-live="polite"></p>
-     <label class="sr-only" for="social-post-content">Gönderi metni</label><textarea id="social-post-content" rows="4" maxlength="1200" placeholder="Ne paylaşmak istiyorsun?" aria-describedby="social-post-counter"></textarea>
-     <div class="social-image-preview" id="social-post-image-preview" hidden><img id="social-post-image-preview-img" alt="Gönderi görseli önizlemesi"><button class="social-image-remove" id="social-post-image-remove" type="button">Görseli kaldır ×</button></div>
-     <div class="social-compose-footer"><label class="social-image-upload"><span>＋ Fotoğraf seç · en fazla 5 MB</span><input id="social-post-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="Gönderiye fotoğraf ekle"></label><label class="social-image-url"><span>Görsel bağlantısı</span><input id="social-post-image-url" type="url" maxlength="1000" placeholder="https://… (isteğe bağlı)" autocomplete="url"></label><span class="social-compose-limit" id="social-post-counter">0 / 1200</span><button class="btn btn-primary" id="social-post-submit" type="submit">Paylaş ↗</button></div>
-    </form>
-    <div class="social-feed-toolbar"><div class="social-filter-tabs"><button type="button" class="active" data-social-feed-filter="all">Tüm akış</button><button type="button" data-social-feed-filter="following">Takip ettiklerim</button><button type="button" data-social-feed-filter="popular">Popüler</button></div><button class="btn btn-secondary" id="social-feed-refresh" type="button">Yenile ↻</button></div>
-    <div class="inline-status social-status" id="social-feed-status" role="status" aria-live="polite">Akış hazırlanıyor…</div>
-    <div id="social-feed-list" class="social-feed-list"></div>
-   </div></div>
- </div>
- <div class="community-pane" data-community-pane="notifications" hidden>
-  <div class="social-section-toolbar"><div><h2>Bildirimler</h2></div><div><button class="btn btn-secondary" type="button" id="social-notifications-refresh">Yenile ↻</button> <button class="btn btn-outline" type="button" data-social-mark-all>Hepsini okundu yap</button></div></div>
-  <div class="inline-status social-status" id="social-notifications-status" role="status" aria-live="polite"></div><div id="social-notifications-list" class="social-notifications-list"></div>
- </div>
+  <div class="ambient" aria-hidden="true"></div>
 
-</section>
-<section class="page" id="page-messages">
- <div class="page-head"><h1>ÖZEL <span>MESAJLAR.</span></h1></div>
- <div class="messages-shell">
-  <aside class="messages-sidebar" aria-label="Sohbetler ve oyuncu arama">
-   <div class="messages-section-title"><h2>SOHBETLER</h2><button class="icon-text-button" id="dm-refresh" type="button" aria-label="Sohbetleri yenile">↻</button></div>
-   <label class="search-field dm-search-field dm-conversation-search"><span aria-hidden="true">⌕</span><input id="dm-conversation-search" type="search" placeholder="Sohbetlerde ara…" autocomplete="off" aria-label="Sohbetlerde ara"></label>
-   <div id="dm-list-status" class="inline-status" role="status" aria-live="polite"></div>
-   <div class="dm-conversation-list" id="dm-conversation-list"></div>
-   <div class="dm-player-search-block">
-    <div class="messages-section-title"><h2>YENİ SOHBET</h2></div>
-    <label class="search-field dm-search-field"><span aria-hidden="true">⌕</span><input id="dm-user-search" type="search" placeholder="Kullanıcı adı yaz…" autocomplete="off" aria-label="Yeni sohbet için oyuncu ara"></label>
-    <div id="dm-user-search-results" class="dm-user-search-results" hidden></div>
-   </div>
-  </aside>
-  <section class="messages-chat-pane" aria-label="Sohbet penceresi">
-   <div id="dm-chat-empty" class="dm-chat-empty"><span class="dm-empty-icon" aria-hidden="true">✉</span><h2>Sohbet seç</h2></div>
-   <div id="dm-chat-view" class="dm-chat-view" hidden>
-    <header class="dm-chat-header">
-     <button class="dm-mobile-back" id="dm-mobile-back" type="button" aria-label="Sohbet listesine dön">←</button>
-     <span class="dm-chat-avatar" id="dm-chat-avatar">ML</span>
-     <div class="dm-chat-identity"><strong id="dm-chat-name">Oyuncu</strong><span id="dm-chat-username">@oyuncu</span><small id="dm-peer-status" class="dm-peer-status">Çevrimdışı</small></div>
-     <button class="btn btn-outline dm-block-button" id="dm-block-button" type="button">Engelle</button>
-    </header>
-    <div id="dm-chat-status" class="dm-chat-status" role="status" aria-live="polite"></div><div id="dm-typing-status" class="dm-typing-status" role="status" aria-live="polite" hidden></div>
-    <div class="dm-message-list" id="dm-message-list" aria-live="polite" aria-relevant="additions text"></div>
-    <form class="dm-composer" id="dm-send-form">
-     <label class="sr-only" for="dm-message-input">Mesajın</label>
-     <textarea id="dm-message-input" rows="1" maxlength="2000" placeholder="Mesaj yaz… · Enter gönderir, Shift+Enter yeni satır" enterkeyhint="send" required></textarea>
-     <div class="dm-composer-footer"><span id="dm-character-count">0 / 2000</span><button class="btn btn-primary" id="dm-send-button" type="submit">Gönder ↗</button></div>
-    </form>
-   </div>
-  </section>
- </div>
-</section>
-<section class="page" id="page-admin">
- <div class="page-head"><h1>YÖNETİM <span>PANELİ.</span></h1><p>Üyeleri, duyuruları ve şikâyetleri yönet.</p></div>
- <div class="admin-access-note" id="admin-access-note">Yönetici yetkisi kontrol ediliyor…</div>
- <div id="admin-content" hidden>
-  <div class="admin-stats"><article class="admin-stat"><span>TOPLAM OYUNCU</span><strong id="admin-player-count">—</strong></article><article class="admin-stat"><span>GÖNDERİLER</span><strong id="admin-post-count">—</strong></article><article class="admin-stat"><span>AÇIK ŞİKÂYET</span><strong id="admin-report-count">—</strong></article><article class="admin-stat"><span>DUYURU SAYISI</span><strong id="admin-announcement-count">—</strong></article><article class="admin-stat"><span>YETKİ</span><strong>ADMIN</strong></article></div>
-  <section class="admin-panel"><div class="section-heading"><div><h2>YENİ DUYURU</h2></div></div><form id="announcement-form" class="admin-form"><label class="auth-field">Başlık<input id="announcement-title" name="title" type="text" maxlength="100" required placeholder="Duyuru başlığı"></label><label class="auth-field">İçerik<textarea id="announcement-content" name="content" rows="4" maxlength="3000" required placeholder="Topluluğa iletmek istediğin mesaj…"></textarea></label><button class="btn btn-primary" type="submit" id="announcement-submit">Duyuruyu Yayınla ↗</button><p id="announcement-feedback" class="auth-feedback" role="status" aria-live="polite"></p></form></section>
-  <section class="admin-panel"><div class="section-heading"><div><h2>OYUNCU YÖNETİMİ</h2></div></div><div class="systems-toolbar"><label class="search-field"><span aria-hidden="true">⌕</span><input id="admin-users-search" type="search" placeholder="Üye ara…" autocomplete="off"></label><button class="btn btn-secondary" id="admin-refresh" type="button">Yenile ↻</button></div><div id="admin-users-status" class="inline-status" role="status" aria-live="polite"></div><div class="admin-users-list" id="admin-users-list"></div></section>
-  <section class="admin-panel"><div class="section-heading"><div><h2>YAYINLANAN DUYURULAR</h2></div></div><div id="admin-announcements" class="announcement-list"></div></section>
-  <section class="admin-panel"><div class="section-heading"><div><h2>TOPLULUK MODERASYONU</h2></div><button class="btn btn-secondary" type="button" id="social-reports-refresh">Yenile ↻</button></div><div id="social-reports-status" class="inline-status social-status" role="status" aria-live="polite"></div><div id="social-reports-list" class="social-reports-list"></div></section>
-  <section class="admin-panel"><div class="section-heading"><div><h2>İŞLEM GEÇMİŞİ</h2></div><button class="btn btn-secondary" type="button" id="social-audit-refresh">Yenile ↻</button></div><div id="social-audit-status" class="inline-status social-status" role="status" aria-live="polite"></div><div id="social-audit-list" class="social-audit-list"></div></section>
- </div>
-</section>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" data-page="home" aria-label="MortaLeague ana sayfa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2.8 21 12l-9 9.2L3 12 12 2.8Z" fill="#D9A5FF" stroke="#F0DAFF" stroke-width="1.1"/><path d="m12 6.5 5.4 5.5-5.4 5.5L6.6 12 12 6.5Z" fill="#9A4BCA"/></svg>
+        </span>
+        <span class="brand-name">MORTALLEAGUE</span>
+      </a>
 
-<div class="auth-backdrop" id="auth-backdrop" hidden>
- <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-  <button class="auth-close" type="button" id="auth-close" aria-label="Pencereyi kapat">×</button>
-  <div class="auth-logo">
-   <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 21 12l-9 9.2L3 12 12 2.8Z" fill="#D9A5FF" stroke="#F0DAFF" stroke-width="1.1"/><path d="m12 6.5 5.4 5.5-5.4 5.5L6.6 12 12 6.5Z" fill="#9A4BCA"/></svg></span>
-   <span><span class="brand-name">MORTALEAGUE</span></span>
-  </div>
-  <div id="auth-form-panel">
-   
-   <h2 class="auth-title" id="auth-title">Tekrar hoş geldin.</h2>
-   <p class="auth-subtitle" id="auth-subtitle">Kullanıcı adı ve şifrenle giriş yap.</p>
-   <div class="auth-tabs" role="tablist" aria-label="Hesap işlemi">
-    <button class="active" type="button" data-auth-mode="login" role="tab" aria-selected="true">Giriş yap</button>
-    <button type="button" data-auth-mode="signup" role="tab" aria-selected="false">Hesap oluştur</button>
-   </div>
-   <form id="auth-form" class="auth-form">
-    <label class="auth-field" id="username-wrap">Kullanıcı adı
-     <input id="auth-username" name="username" type="text" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="ornek_oyuncu">
-    </label>
-    <label class="auth-field">Şifre
-     <input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="72" placeholder="En az 8 karakter">
-    </label>
-    <button class="btn btn-primary auth-submit" id="auth-submit" type="submit">Giriş yap <span>↗</span></button>
-    <p class="auth-feedback" id="auth-feedback" role="status" aria-live="polite"></p>
-    <div class="auth-setup-note" id="auth-setup-note" hidden>Yalnızca kullanıcı adı ve şifre kullanılır. Çalışması için Supabase → Authentication → Sign In / Providers → Email bölümünde e-posta doğrulamasını kapat.</div>
-    
-   </form>
-  </div>
-  <div id="profile-panel" hidden>
-   
-   <h2 class="auth-title">Oyuncu kartın.</h2>
-   
-   <div class="profile-summary"><span class="profile-avatar" id="profile-avatar">ML</span><div><strong id="profile-name">MortaLeague oyuncusu</strong><small id="profile-summary-username">@oyuncu</small></div></div>
-   <div class="profile-details"><div class="profile-detail"><span>Kullanıcı adı</span><span id="profile-username">—</span></div><div class="profile-detail"><span>Hesap durumu</span><span id="profile-status">Bağlantı bekleniyor</span></div></div>
-   <form id="profile-edit-form" class="auth-form profile-edit-form">
-    <label class="auth-field">Görünen ad<input id="profile-edit-display-name" type="text" maxlength="40" required placeholder="Profilde görünecek adın"></label>
-    <label class="auth-field">Profil fotoğrafı bağlantısı<input id="profile-edit-avatar-url" type="url" maxlength="500" placeholder="https://…"></label>
-    <label class="auth-field">Kapak fotoğrafı bağlantısı<input id="profile-edit-cover-url" type="url" maxlength="500" placeholder="https://… (isteğe bağlı)"></label>
-    <label class="auth-field">Biyografi<textarea id="profile-edit-bio" rows="3" maxlength="240" placeholder="Kendini kısaca tanıt (240 karakter)"></textarea></label>
-    <button class="btn btn-primary" type="submit" id="profile-save">Profili Kaydet ↗</button>
-    <p class="auth-feedback" id="profile-edit-feedback" role="status" aria-live="polite"></p>
-   </form>
-   <div class="auth-actions profile-actions"><button class="btn btn-secondary" type="button" id="profile-view-players">Oyuncu profillerine git</button><button class="btn btn-outline" type="button" id="profile-admin-open" hidden>Yönetim paneli</button><button class="btn btn-secondary" type="button" id="profile-back">Giriş ekranına dön</button><button class="btn btn-outline" type="button" id="auth-signout">Oturumu kapat</button></div>
-   <p class="auth-feedback" id="profile-feedback" role="status" aria-live="polite"></p>
-  </div>
- </section>
-</div>
-
-
-<div class="system-detail-backdrop" id="system-detail-backdrop" hidden>
- <section class="system-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="system-detail-title">
-  <button type="button" class="system-detail-close" id="system-detail-close" aria-label="Detay penceresini kapat">×</button>
-  <span class="system-detail-number" id="system-detail-number">01</span>
-  
-  <h2 class="system-detail-title" id="system-detail-title">Sistem adı</h2>
-  <p class="system-detail-intro" id="system-detail-intro"></p>
-  <section class="system-detail-section"><h4>BU SİSTEM NE İŞE YARAR?</h4><p id="system-detail-purpose"></p></section>
-  <section class="system-detail-section"><h4>İÇERİĞİNDE NELER OLACAK?</h4><ul class="system-detail-list" id="system-detail-list"></ul></section>
-  <div class="system-note" id="system-detail-note"></div>
- </section>
-</div>
-
-<div class="public-profile-backdrop" id="public-profile-backdrop" hidden>
- <section class="public-profile-dialog public-player-profile" role="dialog" aria-modal="true" aria-labelledby="public-profile-name" tabindex="-1">
-  <button type="button" class="system-detail-close" id="public-profile-close" aria-label="Profili kapat">×</button>
-  <div class="public-profile-cover" id="public-profile-cover" aria-hidden="true"></div>
-  <div class="public-profile-header"><span class="public-profile-avatar" id="public-profile-avatar">ML</span><div class="public-profile-title"><h2 id="public-profile-name">Oyuncu adı</h2><p id="public-profile-username">@oyuncu</p></div></div>
-  <div class="public-profile-stats" aria-label="Oyuncu istatistikleri"><div><strong id="public-profile-followers">—</strong><span>Takipçi</span></div><div><strong id="public-profile-following">—</strong><span>Takip edilen</span></div><div><strong id="public-profile-post-count">—</strong><span>Gönderi</span></div></div>
-  <div class="system-detail-section"><h4>BİYOGRAFİ</h4><p id="public-profile-bio">Bu oyuncu henüz biyografi eklememiş.</p></div>
-  <div class="system-detail-section"><h4>KATILIM TARİHİ</h4><p id="public-profile-created">—</p></div>
-  <div class="public-profile-actions"><button type="button" class="btn btn-primary" id="public-profile-follow" hidden>Takip et</button><button type="button" class="btn btn-secondary" id="public-profile-message" hidden>Özel mesaj gönder ↗</button></div>
-  <section class="public-profile-post-section"><div class="section-heading"><h3>SON GÖNDERİLER</h3></div><div id="public-profile-posts" class="public-profile-posts"><div class="skeleton-card skeleton-profile-post"></div></div></section>
-  <p class="inline-status" id="public-profile-social-status" role="status" aria-live="polite"></p>
- </section>
-</div>
-<div class="public-profile-backdrop" id="admin-edit-backdrop" hidden>
- <section class="public-profile-dialog" role="dialog" aria-modal="true" aria-labelledby="admin-edit-title">
-  <button type="button" class="system-detail-close" id="admin-edit-close" aria-label="Düzenlemeyi kapat">×</button>
-  <h2 class="auth-title" id="admin-edit-title">Oyuncu profilini düzenle</h2><p class="auth-subtitle" id="admin-edit-username">@oyuncu</p>
-  <form id="admin-edit-form" class="admin-form"><input type="hidden" id="admin-edit-id"><label class="auth-field">Görünen ad<input id="admin-edit-display-name" type="text" maxlength="40" required></label><label class="auth-field">Profil fotoğrafı bağlantısı<input id="admin-edit-avatar-url" type="url" maxlength="500" placeholder="https://…"></label><label class="auth-field">Kapak fotoğrafı bağlantısı<input id="admin-edit-cover-url" type="url" maxlength="500" placeholder="https://… (isteğe bağlı)"></label><label class="auth-field">Biyografi<textarea id="admin-edit-bio" rows="4" maxlength="240"></textarea></label><button class="btn btn-primary" type="submit">Değişiklikleri Kaydet ↗</button><p id="admin-edit-feedback" class="auth-feedback" role="status" aria-live="polite"></p></form>
- </section>
-</div>
-
-<footer class="site-footer"><span>© 2026 MORTALEAGUE</span><span>FUTBOL TOPLULUĞU</span></footer>
-
-<!-- MortaBot: member-only AI chat widget -->
-<div class="mbot-root" id="mortabot-root">
- <button class="mbot-launcher" id="mortabot-launcher" type="button" aria-label="MortaBot sohbetini aç" aria-expanded="false" aria-controls="mortabot-panel">
-  <span class="mbot-launcher-orb" aria-hidden="true">✦</span><span class="mbot-launcher-label">MortaBot</span><span class="mbot-pulse" aria-hidden="true"></span>
- </button>
- <section class="mbot-panel" id="mortabot-panel" aria-label="MortaBot yapay zekâ sohbeti" hidden>
-  <header class="mbot-header">
-   <div class="mbot-avatar" aria-hidden="true"><span>✦</span></div>
-   <div class="mbot-heading"><strong>MortaBot</strong><span><i class="mbot-online-dot"></i> MortaLeague asistanı</span></div>
-   <button type="button" class="mbot-icon-btn" id="mortabot-clear" title="Sohbeti temizle" aria-label="Sohbeti temizle">↺</button>
-   <button type="button" class="mbot-icon-btn" id="mortabot-close" title="Kapat" aria-label="MortaBot'u kapat">×</button>
+      <nav class="nav" aria-label="Ana gezinme">
+        <button class="active" type="button" data-page="home" aria-current="page">Ana Sayfa</button>
+        <button type="button" data-page="systems">Sistemler</button>
+      </nav>
+    </div>
   </header>
-  <div class="mbot-messages" id="mortabot-messages" aria-live="polite" aria-relevant="additions text">
-   <div class="mbot-message mbot-assistant"><span class="mbot-message-tag">MORTABOT</span>selam kral ✨ MortaLeague sistemleri bende. oyuncu değerini hesaplayabilir, maaş ve sponsor kurallarını konuşabilir ya da aklına takılanı sorabilirsin</div>
+
+  <main id="main-content">
+    <section class="page home-page active" id="page-home" aria-labelledby="home-title">
+      <div class="home-copy">
+        <span class="eyebrow">MORTALLEAGUE</span>
+        <h1 id="home-title">OYUNUN<br><span>KARANLIK YÜZÜ.</span></h1>
+        <p>Ligin kuralları ve sistemleri tek yerde.</p>
+        <button class="primary-button" type="button" data-page="systems">
+          Sistemleri görüntüle <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <div class="home-emblem" aria-hidden="true">
+        <div class="emblem-ring"></div>
+        <div class="emblem-shield"><span>M</span><small>MORTAL</small></div>
+      </div>
+    </section>
+
+    <section class="page systems-page" id="page-systems" aria-labelledby="systems-title">
+      <div class="page-heading">
+        <span class="eyebrow">MORTALLEAGUE REHBERİ</span>
+        <h1 id="systems-title">SİSTEMLER</h1>
+        <p>Kuralları görüntülemek için bir sistem seç.</p>
+      </div>
+
+      <div class="systems-toolbar">
+        <label class="search-field">
+          <span aria-hidden="true">⌕</span>
+          <input id="system-search" type="search" placeholder="Sistem ara..." autocomplete="off" aria-label="Sistemlerde ara">
+        </label>
+        <span class="results-count" id="systems-results" aria-live="polite"></span>
+      </div>
+
+      <div class="systems-grid" id="systems-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 MORTALLEAGUE</span>
+    <span>SİSTEMLER VE LİG KURALLARI</span>
+  </footer>
+
+  <div class="system-detail-backdrop" id="system-detail-backdrop" hidden>
+    <section class="system-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="system-detail-title" tabindex="-1">
+      <div class="detail-top">
+        <span class="system-detail-number" id="system-detail-number">01</span>
+        <button type="button" class="system-detail-close" id="system-detail-close" aria-label="Detay penceresini kapat">×</button>
+      </div>
+      <h2 class="system-detail-title" id="system-detail-title">Sistem adı</h2>
+      <p class="system-detail-intro" id="system-detail-intro"></p>
+      <section class="system-detail-section">
+        <h3>BU SİSTEM NE İŞE YARAR?</h3>
+        <p id="system-detail-purpose"></p>
+      </section>
+      <section class="system-detail-section">
+        <h3>İÇERİĞİNDE NELER VAR?</h3>
+        <ul class="system-detail-list" id="system-detail-list"></ul>
+      </section>
+      <p class="system-note" id="system-detail-note"></p>
+    </section>
   </div>
-  <div class="mbot-suggestions" id="mortabot-suggestions">
-   <button type="button" data-mbot-prompt="Oyuncu değerimi hesaplayalım">Değerimi hesapla</button>
-   <button type="button" data-mbot-prompt="MortaLeague sistemlerini kısaca anlat">Sistemleri anlat</button>
-   <button type="button" data-mbot-prompt="Sponsor sistemi nasıl çalışıyor?">Sponsor sistemi</button>
-  </div>
-  <form class="mbot-composer" id="mortabot-form">
-   <label class="sr-only" for="mortabot-input">MortaBot'a mesaj yaz</label>
-   <textarea id="mortabot-input" rows="1" maxlength="1600" placeholder="mesajını yaz kral…" autocomplete="off"></textarea>
-   <button class="mbot-send" id="mortabot-send" type="submit" aria-label="Mesajı gönder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5.8 16-2.5-6.2L4 12Z"/><path d="m11.7 13.8 4.1-4.1"/></svg></button>
-  </form>
-  <div class="mbot-footnote">MortaBot bir yapay zekâdır · kuralları esas alır · özel veya hassas bilgilerini paylaşma</div>
- </section>
-</div>
 
-</main>
-
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=ml-system-modal-scrollfix-20261108-02"></script>
-<script src="app.js?v=ml-system-modal-scrollfix-20261108-02"></script>
-<script src="mortabot.js?v=ml-system-modal-scrollfix-20261108-02" defer></script>
-<script src="auth.js?v=ml-system-modal-scrollfix-20261108-02"></script>
-<script src="messages.js?v=ml-system-modal-scrollfix-20261108-02"></script>
-<script src="social.js?v=ml-system-modal-scrollfix-20261108-02"></script>
-<script src="visual-polish.js?v=ml-system-modal-scrollfix-20261108-02"></script>
-<script src="pwa.js?v=ml-system-modal-scrollfix-20261108-02" defer></script>
+  <script src="app.js?v=clean-20261219"></script>
 </body>
 </html>

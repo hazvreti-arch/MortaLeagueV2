@@ -138,7 +138,15 @@ const systems=[
 "Antrenmanlar günlük olarak yapılır ve en fazla 5 oyuncuya antrenman uygulanabilir.",
 "Antrenman sahası olmadan yapılan antrenman oyuncu değerine +50K€ etki eder.",
 "Antrenmanları gönderi (post) olarak paylaşmak zorunludur."
-],note:"Antrenman maliyetleri, katkıları ve paylaşım zorunluluğu gönderilen metne göre gösterilmiştir."}
+],note:"Antrenman maliyetleri, katkıları ve paylaşım zorunluluğu gönderilen metne göre gösterilmiştir."},
+{title:"Sadakat Bonusu Sistemi",icon:"✦",short:"Aynı kulüpte kesintisiz sezonlar için sadakat bonusları.",intro:"Bir oyuncu, herhangi bir kiralanma, transfer veya sözleşme feshi gerçekleşmeden aynı kulüpte aralıksız 3 sezon forma giyerse 4. sezon itibarıyla sadakat bonusu kazanmaya hak kazanır.",purpose:"Aynı kulüpte istikrarlı şekilde forma giyen oyuncuların sezonlara göre kazanacağı sadakat bonuslarını ve bonus serisinin yenilenme şartını açıklar.",items:[
+"2. sezon sadakat bonusu: 150.000€.",
+"3. sezon sadakat bonusu: 200.000€.",
+"4. sezon sadakat bonusu: 400.000€.",
+"4. sezon bonusu son sadakat bonusudur; aynı kulüpte sonraki sezonlar için yeni sadakat bonusu kazanılmaz.",
+"Bir oyuncunun kiralanması, transfer olması veya sözleşmesini feshetmesi mevcut sadakat serisini sona erdirir.",
+"4. sezondan sonra yeniden sadakat bonusu kazanmak isteyen oyuncu, başka bir takımda yeni bir sadakat serisine başlamalıdır."
+],note:"Sadakat serisinin kesintisiz sayılması için oyuncunun aynı kulüpte forma giymeye devam etmesi ve arada kiralanma, transfer veya sözleşme feshi yaşanmaması gerekir."}
 ];
 const systemGrid=document.getElementById("systems-grid");
 function renderSystems(query=""){

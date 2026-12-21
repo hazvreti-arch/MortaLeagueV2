@@ -2439,3 +2439,18 @@ body.modal-open{overflow:hidden!important}
 .journey-rules-loyalty small{color:#a99bad;font-size:7px;line-height:1.45}
 @media(max-width:380px){.journey-rules{padding:10px}.journey-rule-grid{gap:5px}.journey-rule-grid>div{padding:6px;gap:3px 5px}.journey-rule-grid span{font-size:7px}.journey-rule-grid small{font-size:6px}}
 @media(prefers-reduced-motion:reduce){.journey-rule-grid>div{animation:none!important}}
+
+
+/* Copyable career biography in the final onboarding step */
+.journey-bio-copy{width:100%;max-width:430px;margin:auto;padding:13px;border:1px solid rgba(205,174,225,.18);border-radius:14px;background:linear-gradient(145deg,#201827,#100e16);box-shadow:0 16px 38px rgba(0,0,0,.25)}
+.journey-bio-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.journey-bio-top b,.journey-bio-top small{display:block}
+.journey-bio-top b{color:#f1e5f5;font:800 9px Orbitron;letter-spacing:.7px}
+.journey-bio-top small{margin-top:4px;color:#a391ad;font-size:7px;letter-spacing:.8px}
+.journey-bio-top>span{color:#d2b0e5;font:800 10px Orbitron}
+.journey-bio-explain{margin:10px 0;color:#b9aabd;font-size:9px;line-height:1.6}
+.journey-bio-template{display:block;width:100%;min-height:250px;resize:vertical;padding:12px;border:1px solid rgba(204,163,225,.2);border-radius:9px;outline:none;background:#0d0b12;color:#eee1f4;font:11px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}
+.journey-bio-copy-button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:9px;padding:12px;border:1px solid rgba(205,158,229,.35);border-radius:9px;background:linear-gradient(110deg,#75458c,#9d5db5);color:white;font-size:10px;font-weight:800;cursor:pointer}
+.journey-bio-copy-button span{font-size:14px}
+.journey-bio-foot{display:block;margin-top:9px;text-align:center;color:#a88bb8;font:700 7px Orbitron;letter-spacing:1px}
+@media(max-width:380px){.journey-bio-copy{padding:10px}.journey-bio-template{font-size:10px;min-height:240px}}

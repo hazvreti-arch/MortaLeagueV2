@@ -1202,7 +1202,7 @@ main{width:min(var(--content),calc(100% - 56px))}
   .systems-summary>i{margin:0 2px}
 }
 @media(hover:none){
-  .system-card:hover,.hero-flow-step:hover,.home-actions .primary-button:hover,.home-actions .tour-trigger:hover{transform:none}
+  .system-card:hover,.home-actions .primary-button:hover,.home-actions .tour-trigger:hover{transform:none}
 }
 
 
@@ -1349,7 +1349,7 @@ main{width:min(var(--content),calc(100% - 56px))}
   .matchday-platform b{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){
-  .pitch-player,.pitch-ball,.pitch-scanline{animation:none!important}
+  .pitch-player,.pitch-scanline{animation:none!important}
 }
 
 
@@ -1467,7 +1467,7 @@ main{width:min(var(--content),calc(100% - 56px))}
   .pitch-route{opacity:.68}
 }
 @media(prefers-reduced-motion:reduce){
-  .pitch-frame::after,.pitch-route path,.pitch-ball svg{animation:none!important}
+  .pitch-frame::after,.pitch-route path{animation:none!important}
 }
 
 
@@ -1510,7 +1510,7 @@ main{width:min(var(--content),calc(100% - 56px))}
 }
 @media(prefers-reduced-motion:reduce){
   .pitch-route .pass-pulse,.pitch-route .pass-pulse-halo{display:none}
-  .player-b::after,.pitch-ball::before{animation:none!important}
+  .player-b::after{animation:none!important}
   .matchday-platform{transition:none}
 }
 
@@ -1965,7 +1965,7 @@ input:focus-visible{
   .system-card,.search-field,.system-detail-dialog,.tour-dialog,
   .matchday-stage,.matchday-bottom{border:1px solid CanvasText}
   .system-detail-button,.tour-next-button,.primary-button{border:1px solid ButtonText}
-  .pitch-player,.opponent-player,.pitch-ball{forced-color-adjust:auto}
+  .pitch-player,.opponent-player{forced-color-adjust:auto}
 }
 
 

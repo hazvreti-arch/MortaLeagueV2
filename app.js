@@ -147,92 +147,215 @@ const systems=[
 "4. sezondan sonra yeniden sadakat bonusu kazanmak isteyen oyuncu, başka bir takımda yeni bir sadakat serisine başlamalıdır."
 ]}
 ];
-const systemGrid=document.getElementById("systems-grid");
-function renderSystems(query=""){
-  const q=String(query||"").trim().toLocaleLowerCase("tr-TR");
-  const visible=systems.map((s,i)=>({...s,index:i})).filter(s=>!q||`${s.title} ${s.short} ${s.items.join(" ")}`.toLocaleLowerCase("tr-TR").includes(q));
-  systemGrid.innerHTML=visible.map(s=>`<article class="system-card"><div class="system-card-top"><span class="system-number">${String(s.index+1).padStart(2,"0")} <i>/ SYSTEM</i></span><span class="system-glyph" aria-hidden="true">${s.icon}</span></div><div class="system-card-copy"><h3>${s.title}</h3><p>${s.short}</p></div><button class="system-detail-button" type="button" data-system-detail="${s.index}" aria-label="${s.title} detaylarını görüntüle"><span>Detayları incele</span><b aria-hidden="true">↗</b></button></article>`).join("");
-  const total=document.getElementById("systems-total");
-  if(total)total.textContent=String(systems.length).padStart(2,"0");
-  const counter=document.getElementById("systems-results");
-  if(counter)counter.textContent=`${visible.length} / ${systems.length} sistem`;
-  if(!visible.length)systemGrid.innerHTML='<div class="empty-state">Bu aramayla eşleşen bir sistem bulunamadı.</div>';
+const systemGrid = document.getElementById("systems-grid");
+const systemSearch = document.getElementById("system-search");
+const systemsCounter = document.getElementById("systems-results");
+const systemsTotal = document.getElementById("systems-total");
+const getFocusable = root => [...root.querySelectorAll(
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+)].filter(node => !node.hidden && node.getAttribute("aria-hidden") !== "true");
+
+function renderSystems(query = "") {
+  const q = String(query || "").trim().toLocaleLowerCase("tr-TR");
+  const visible = systems.map((system, index) => ({ ...system, index }))
+    .filter(system => !q || `${system.title} ${system.short} ${system.items.join(" ")}`
+      .toLocaleLowerCase("tr-TR").includes(q));
+  const fragment = document.createDocumentFragment();
+
+  visible.forEach(system => {
+    const card = document.createElement("article");
+    card.className = "system-card";
+    const top = document.createElement("div");
+    top.className = "system-card-top";
+    const number = document.createElement("span");
+    number.className = "system-number";
+    number.append(document.createTextNode(String(system.index + 1).padStart(2, "0") + " "));
+    const type = document.createElement("i");
+    type.textContent = "/ SYSTEM";
+    number.append(type);
+    const glyph = document.createElement("span");
+    glyph.className = "system-glyph";
+    glyph.setAttribute("aria-hidden", "true");
+    glyph.textContent = system.icon;
+    top.append(number, glyph);
+
+    const copy = document.createElement("div");
+    copy.className = "system-card-copy";
+    const title = document.createElement("h3");
+    title.textContent = system.title;
+    const summary = document.createElement("p");
+    summary.textContent = system.short;
+    copy.append(title, summary);
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "system-detail-button";
+    button.dataset.systemDetail = String(system.index);
+    button.setAttribute("aria-label", system.title + " detaylarını görüntüle");
+    const buttonText = document.createElement("span");
+    buttonText.textContent = "Detayları incele";
+    const arrow = document.createElement("b");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "↗";
+    button.append(buttonText, arrow);
+    card.append(top, copy, button);
+    fragment.append(card);
+  });
+
+  if (!visible.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    const message = document.createElement("p");
+    message.textContent = "Bu aramayla eşleşen bir sistem bulunamadı.";
+    const clear = document.createElement("button");
+    clear.type = "button";
+    clear.className = "empty-state-clear";
+    clear.dataset.systemClear = "true";
+    clear.textContent = "Aramayı temizle";
+    empty.append(message, clear);
+    fragment.append(empty);
+  }
+
+  systemGrid.replaceChildren(fragment);
+  if (systemsTotal) systemsTotal.textContent = String(systems.length).padStart(2, "0");
+  if (systemsCounter) systemsCounter.textContent = `${visible.length} / ${systems.length} sistem`;
 }
 renderSystems();
-document.getElementById("system-search")?.addEventListener("input",e=>renderSystems(e.target.value));
-const systemBackdrop=document.getElementById("system-detail-backdrop");
-const systemClose=document.getElementById("system-detail-close");
-let systemPreviousFocus=null;
-let systemPreviousBodyOverflow=null;
-const systemDialog=systemBackdrop.querySelector(".system-detail-dialog");
-function openSystemDetail(index){
-  const s=systems[index];
-  if(!s)return;
-  systemPreviousFocus=document.activeElement;
-  document.getElementById("system-detail-number").textContent=String(index+1).padStart(2,"0");
-  document.getElementById("system-detail-title").textContent=s.title;
-  document.getElementById("system-detail-intro").textContent=s.intro;
-  document.getElementById("system-detail-purpose").textContent=s.purpose;
-  document.getElementById("system-detail-list").innerHTML=s.items.map(item=>`<li>${item}</li>`).join("");
-  // A reused dialog keeps its previous scroll offset unless it is reset.
-  // Reset both scroll containers so every system opens from its heading.
-  if(systemDialog)systemDialog.scrollTop=0;
-  systemBackdrop.scrollTop=0;
-  systemPreviousBodyOverflow=document.body.style.overflow;
-  systemBackdrop.hidden=false;
-  document.body.style.overflow="hidden";
-  requestAnimationFrame(()=>{ if(systemDialog)systemDialog.scrollTop=0; systemClose.focus({preventScroll:true}); });
-}
-function closeSystemDetail(){
-  systemBackdrop.hidden=true;
-  document.body.style.overflow=systemPreviousBodyOverflow ?? "";
-  if(systemPreviousFocus && typeof systemPreviousFocus.focus==="function")systemPreviousFocus.focus({preventScroll:true});
-}
-systemGrid.addEventListener("click",e=>{const btn=e.target.closest("[data-system-detail]");if(btn)openSystemDetail(Number(btn.dataset.systemDetail));});
-systemClose.addEventListener("click",closeSystemDetail);
-systemBackdrop.addEventListener("click",e=>{if(e.target===systemBackdrop)closeSystemDetail();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape" && !systemBackdrop.hidden)closeSystemDetail();});
 
-/* Minimal navigation: only Home and Systems remain. */
+systemSearch?.addEventListener("input", event => renderSystems(event.currentTarget.value));
+systemSearch?.addEventListener("keydown", event => {
+  if (event.key === "Escape" && systemSearch.value) {
+    event.preventDefault();
+    systemSearch.value = "";
+    renderSystems("");
+  }
+});
+
+const systemBackdrop = document.getElementById("system-detail-backdrop");
+const systemClose = document.getElementById("system-detail-close");
+const systemDialog = systemBackdrop?.querySelector(".system-detail-dialog");
+let systemPreviousFocus = null;
+let systemPreviousBodyOverflow = "";
+
+function openSystemDetail(index) {
+  const system = systems[index];
+  if (!system || !systemBackdrop || !systemDialog) return;
+  systemPreviousFocus = document.activeElement;
+  document.getElementById("system-detail-number").textContent = String(index + 1).padStart(2, "0");
+  document.getElementById("system-detail-title").textContent = system.title;
+  document.getElementById("system-detail-intro").textContent = system.intro;
+  document.getElementById("system-detail-purpose").textContent = system.purpose;
+  const list = document.getElementById("system-detail-list");
+  const items = system.items.map(item => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    return li;
+  });
+  list.replaceChildren(...items);
+  systemDialog.scrollTop = 0;
+  systemBackdrop.scrollTop = 0;
+  systemPreviousBodyOverflow = document.body.style.overflow;
+  systemBackdrop.hidden = false;
+  document.body.style.overflow = "hidden";
+  requestAnimationFrame(() => {
+    systemDialog.scrollTop = 0;
+    systemClose?.focus({ preventScroll: true });
+  });
+}
+
+function closeSystemDetail() {
+  if (!systemBackdrop || systemBackdrop.hidden) return;
+  systemBackdrop.hidden = true;
+  document.body.style.overflow = systemPreviousBodyOverflow;
+  if (systemPreviousFocus instanceof HTMLElement) systemPreviousFocus.focus({ preventScroll: true });
+}
+
+systemGrid.addEventListener("click", event => {
+  const clearButton = event.target.closest("[data-system-clear]");
+  if (clearButton) {
+    if (systemSearch) {
+      systemSearch.value = "";
+      renderSystems("");
+      systemSearch.focus();
+    }
+    return;
+  }
+  const detailButton = event.target.closest("[data-system-detail]");
+  if (detailButton) openSystemDetail(Number(detailButton.dataset.systemDetail));
+});
+systemClose?.addEventListener("click", closeSystemDetail);
+systemBackdrop?.addEventListener("click", event => {
+  if (event.target === systemBackdrop) closeSystemDetail();
+});
+document.addEventListener("keydown", event => {
+  if (!systemBackdrop || systemBackdrop.hidden) return;
+  if (event.key === "Escape") {
+    closeSystemDetail();
+    return;
+  }
+  if (event.key !== "Tab" || !systemDialog) return;
+  const focusable = getFocusable(systemDialog);
+  if (!focusable.length) {
+    event.preventDefault();
+    systemDialog.focus();
+    return;
+  }
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+
+
+/* Minimal navigation with real browser history support. */
 (() => {
   const allowedPages = new Set(["home", "systems"]);
   const pageButtons = [...document.querySelectorAll("[data-page]")];
   const pages = [...document.querySelectorAll(".page[id^='page-']")];
 
-  function showPage(name, updateHash = true) {
+  function showPage(name, updateHistory = true) {
     if (!allowedPages.has(name)) name = "home";
-
-    pages.forEach((page) => {
+    pages.forEach(page => {
       const active = page.id === "page-" + name;
       page.classList.toggle("active", active);
       page.setAttribute("aria-hidden", String(!active));
     });
-
-    pageButtons.forEach((button) => {
+    pageButtons.forEach(button => {
       const active = button.dataset.page === name;
       button.classList.toggle("active", active);
       if (active) button.setAttribute("aria-current", "page");
       else button.removeAttribute("aria-current");
     });
-
-    if (updateHash && window.location.hash !== "#" + name) {
-      history.replaceState(null, "", "#" + name);
+    if (updateHistory && window.location.hash !== "#" + name) {
+      history.pushState({ page: name }, "", "#" + name);
     }
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
-  document.addEventListener("click", (event) => {
+  document.addEventListener("click", event => {
     const button = event.target.closest("[data-page]");
     if (!button) return;
     event.preventDefault();
     showPage(button.dataset.page);
   });
 
-  window.addEventListener("hashchange", () => {
-    showPage(window.location.hash.slice(1), false);
-  });
-
+  const syncFromLocation = () => showPage(window.location.hash.slice(1) || "home", false);
+  window.addEventListener("popstate", syncFromLocation);
+  window.addEventListener("hashchange", syncFromLocation);
   showPage(window.location.hash.slice(1) || "home", false);
+
+  document.addEventListener("keydown", event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k" &&
+        !document.querySelector(".tour-backdrop:not([hidden]), .system-detail-backdrop:not([hidden])")) {
+      event.preventDefault();
+      systemSearch?.focus();
+    }
+  });
 })();
 
 
@@ -330,10 +453,26 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape" && !systemBackdrop.h
     const dot = event.target.closest("[data-tour-go]");
     if (dot) { current = Number(dot.dataset.tourGo); render(); }
   });
-  document.addEventListener("keydown", (event) => {
+  document.addEventListener("keydown", event => {
     if (backdrop.hidden) return;
-    if (event.key === "Escape") close();
+    if (event.key === "Escape") {
+      close();
+      return;
+    }
     if (event.key === "ArrowRight") move(1);
     if (event.key === "ArrowLeft") move(-1);
+    if (event.key === "Tab") {
+      const focusable = getFocusable(backdrop);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
   });
 })();

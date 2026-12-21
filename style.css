@@ -2226,3 +2226,43 @@ body.modal-open{overflow:hidden!important}
   .journey-value-shift em,.journey-finale-card::after,.finale-medal,
   .season-connector::after{animation:none!important}
 }
+
+
+/* Admin simulation and team contribution allocation */
+.journey-sim-console{margin-top:10px;padding:11px;border:1px solid rgba(190,151,218,.15);border-radius:10px;background:#100e15}
+.journey-sim-console-head{display:flex;justify-content:space-between;color:#a997b6;font:800 7px Orbitron;letter-spacing:.8px}
+.journey-sim-console-head b{color:#c7a1df}
+.journey-sim-track{display:flex;align-items:center;gap:5px;height:31px;margin-top:9px;padding:0 8px;border-radius:7px;background:rgba(255,255,255,.025)}
+.journey-sim-track i{flex:1;height:5px;border-radius:6px;background:linear-gradient(90deg,#73518b,#d0a4e8);animation:sim-track-pulse .9s ease-in-out infinite alternate}
+.journey-sim-track i:nth-child(2n){animation-delay:.25s}.journey-sim-track i:nth-child(3n){animation-delay:.5s}
+@keyframes sim-track-pulse{from{opacity:.35;transform:scaleY(.7)}to{opacity:1;transform:scaleY(1.6)}}
+.journey-sim-status{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:#96899f;font-size:7px}
+.journey-sim-status b{color:#9fdfbd;font-size:7px}
+.journey-channel-post{margin-top:10px;overflow:hidden;border:1px solid rgba(255,255,255,.07);border-radius:10px;background:#17131d}
+.journey-channel-head{display:flex;align-items:center;gap:8px;padding:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+.journey-channel-head>span{width:26px;height:26px;display:grid;place-items:center;border-radius:7px;background:#342540;color:#e2c7f0}
+.journey-channel-head b,.journey-channel-head small{display:block}
+.journey-channel-head b{color:#e9deef;font-size:8px}
+.journey-channel-head small{margin-top:3px;color:#94889d;font-size:6px;letter-spacing:.6px}
+.journey-channel-head>i{margin-left:auto;width:6px;height:6px;border-radius:50%;background:#9cdbb7;box-shadow:0 0 8px #9cdbb7}
+.journey-channel-message{display:grid;gap:5px;margin:10px;padding:10px;border:1px solid rgba(190,148,216,.13);border-radius:8px;background:rgba(183,120,220,.045)}
+.journey-channel-message small{color:#ae91c1;font-size:6px;font-weight:800;letter-spacing:1px}
+.journey-channel-message b{color:#f0e5f5;font:800 9px Orbitron}
+.journey-channel-message strong{color:#d9b5ec;font:800 22px Orbitron}
+.journey-channel-message span{color:#a99bb2;font-size:8px}
+.journey-distribution-total{display:grid;justify-items:center;gap:4px;margin:13px 0;padding:13px;border:1px solid rgba(194,151,220,.16);border-radius:10px;background:radial-gradient(ellipse at 50% 0%,rgba(183,120,220,.13),transparent 75%),#17121e}
+.journey-distribution-total small{color:#a18eae;font-size:7px;letter-spacing:1px}
+.journey-distribution-total strong{color:#f2e6f8;font:800 28px Orbitron}
+.journey-distribution-total span{color:#b49fc0;font-size:6px;letter-spacing:.8px}
+.journey-contribution-list{display:grid;gap:6px}
+.journey-contribution-row{display:grid;grid-template-columns:27px minmax(0,1fr) 48px 48px 12px;align-items:center;gap:6px;padding:8px;border:1px solid rgba(255,255,255,.055);border-radius:8px;background:rgba(255,255,255,.02);animation:contribution-in .4s both}
+.journey-contribution-row:nth-child(2){animation-delay:.1s}.journey-contribution-row:nth-child(3){animation-delay:.2s}.journey-contribution-row:nth-child(4){animation-delay:.3s}
+.journey-contribution-row.featured{border-color:rgba(194,147,221,.28);background:rgba(183,120,220,.07)}
+@keyframes contribution-in{from{opacity:0;transform:translateX(-9px)}to{opacity:1;transform:translateX(0)}}
+.contribution-avatar{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#392846;color:#e6c9f2;font:800 9px Orbitron}
+.journey-contribution-row>b{overflow:hidden;color:#e7ddea;font-size:8px;text-overflow:ellipsis;white-space:nowrap}
+.journey-contribution-row>span:nth-of-type(n+2){display:grid;justify-items:center;gap:2px}
+.journey-contribution-row strong{color:#ead8f2;font:800 12px Orbitron}
+.journey-contribution-row small{color:#98899f;font-size:6px;letter-spacing:.5px}
+.journey-contribution-row>i{color:#9eddb9;font-size:10px;font-style:normal}
+@media(prefers-reduced-motion:reduce){.journey-sim-track i,.journey-contribution-row{animation:none!important}}

@@ -148,7 +148,7 @@ const systems=[
 "Sezon sonu ödülleri: İlgili kanalda duyurulan ödül kategorilerine adaylık isteğe bağlıdır.",
 "Sadakat bonusları: Sistem listesinde 2. sezon için 150.000€, 3. sezon için 200.000€ ve 4. sezon için 400.000€ bonus bulunur. Kiralanma, transfer veya sözleşme feshi sadakat serisini bitirir; 4. sezon bonusu son bonus olarak belirtilmiştir.\n\nKariyer biyografisi şablonu:\nKariyerim 🐅\n\nGoller;  | Asistler; | Gym;  | Ant;\n\nDeğerim; 1.000.000€\nYaşım; 16\nMaaşım; €\nParam; €\nTakımım;\n\nEşyalarım;\n\nÖdüllerim ve Kupa:\n\n#MortaLeague"
 ]},
-{title:"Sadakat Bonusu Sistemi",icon:"✦",short:"Aynı kulüpte kesintisiz sezonlar için sadakat bonusları.",intro:"Bir oyuncu, herhangi bir kiralanma, transfer veya sözleşme feshi gerçekleşmeden aynı kulüpte aralıksız 3 sezon forma giyerse 4. sezon itibarıyla sadakat bonusu kazanmaya hak kazanır.",purpose:"Aynı kulüpte istikrarlı şekilde forma giyen oyuncuların sezonlara göre kazanacağı sadakat bonuslarını ve bonus serisinin yenilenme şartını açıklar.",items:[
+{title:"Sadakat Bonusu Sistemi",icon:"✦",short:"Aynı kulüpte kesintisiz sezonlar için sadakat bonusları.",intro:"Bir oyuncu, herhangi bir kiralanma, transfer veya sözleşme feshi gerçekleşmeden aynı kulüpte aralıksız 4 sezon forma giyerse 2, 3 ve 4. sezonda sadakat bonusu kazanır.",purpose:"Aynı kulüpte istikrarlı şekilde forma giyen oyuncuların sezonlara göre kazanacağı sadakat bonuslarını ve bonus serisinin yenilenme şartını açıklar.",items:[
 "2. sezon sadakat bonusu: 150.000€.",
 "3. sezon sadakat bonusu: 200.000€.",
 "4. sezon sadakat bonusu: 400.000€.",

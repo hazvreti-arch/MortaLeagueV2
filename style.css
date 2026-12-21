@@ -1332,3 +1332,159 @@ main{width:min(var(--content),calc(100% - 56px))}
 @media(prefers-reduced-motion:reduce){
   .hero-orbit-one,.hero-orbit-two{animation:none!important}
 }
+
+
+/* Matchday hero artwork: abstract pitch, not another information card */
+.matchday-art{
+  min-height:520px;
+  display:flex;flex-direction:column;justify-content:center;
+  gap:15px;padding:14px 4px;
+}
+.matchday-topline,.matchday-footnote{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  color:#81748d;font:700 8px "Space Grotesk",sans-serif;letter-spacing:1.55px;
+}
+.matchday-topline span:first-child{display:flex;align-items:center;gap:8px}
+.matchday-topline i{
+  width:6px;height:6px;border-radius:50%;background:#b6dfc9;
+  box-shadow:0 0 12px rgba(182,223,201,.8);
+}
+.matchday-stage{
+  position:relative;min-height:400px;display:grid;place-items:center;
+  overflow:hidden;border:1px solid rgba(205,174,225,.17);border-radius:20px;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(145,102,168,.18),transparent 57%),
+    linear-gradient(145deg,#17121f,#0e0d14 75%);
+  box-shadow:0 28px 70px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.04);
+}
+.stadium-glow{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(115deg,transparent 0 48px,rgba(255,255,255,.012) 49px 50px);
+  mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);
+}
+.pitch-frame{
+  position:relative;width:74%;height:330px;overflow:hidden;
+  border:1px solid rgba(190,156,208,.48);border-radius:5px;
+  background:
+    repeating-linear-gradient(0deg,rgba(173,132,196,.045) 0 22px,rgba(173,132,196,.012) 22px 44px),
+    linear-gradient(90deg,rgba(48,34,58,.25),rgba(34,27,43,.42));
+  box-shadow:0 0 55px rgba(148,103,176,.13),inset 0 0 45px rgba(0,0,0,.3);
+  transform:perspective(900px) rotateX(3deg);
+}
+.pitch-halfway{
+  position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(211,185,225,.4);
+}
+.pitch-center{
+  position:absolute;left:50%;top:50%;width:108px;height:108px;
+  border:1px solid rgba(211,185,225,.4);border-radius:50%;transform:translate(-50%,-50%);
+}
+.pitch-center::after{
+  content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;
+  border-radius:50%;background:#d5b6e8;transform:translate(-50%,-50%);
+  box-shadow:0 0 10px #d5b6e8;
+}
+.pitch-box{
+  position:absolute;left:23%;width:54%;height:52px;
+  border:1px solid rgba(211,185,225,.35);
+}
+.pitch-box-top{top:0;border-top:0}
+.pitch-box-bottom{bottom:0;border-bottom:0}
+.pitch-smallbox{
+  position:absolute;left:38%;width:24%;height:20px;
+  border:1px solid rgba(211,185,225,.3);
+}
+.pitch-smallbox-top{top:0;border-top:0}
+.pitch-smallbox-bottom{bottom:0;border-bottom:0}
+.pitch-spot{position:absolute;left:50%;width:3px;height:3px;border-radius:50%;background:#c7a6dc;transform:translateX(-50%)}
+.pitch-spot-top{top:36px}.pitch-spot-bottom{bottom:36px}
+.pitch-player{
+  position:absolute;z-index:2;width:30px;height:30px;display:grid;place-items:center;
+  border:1px solid rgba(229,205,243,.75);border-radius:50%;
+  background:linear-gradient(145deg,#c49add,#704e88);
+  color:#160f1c;font:800 9px "Orbitron",sans-serif;
+  box-shadow:0 0 0 5px rgba(190,143,216,.09),0 0 20px rgba(190,143,216,.3);
+  animation:player-float 3.8s ease-in-out infinite;
+}
+.player-a{left:27%;top:17%;animation-delay:-.5s}
+.player-b{left:67%;top:25%;animation-delay:-1.3s}
+.player-c{left:46%;top:37%;animation-delay:-2.1s}
+.player-d{left:18%;top:60%;animation-delay:-.9s}
+.player-e{left:70%;top:68%;animation-delay:-1.7s}
+.player-f{left:45%;top:78%;animation-delay:-2.7s}
+@keyframes player-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.pitch-ball{
+  position:absolute;z-index:3;left:50%;top:50%;width:42px;height:42px;
+  display:grid;place-items:center;border:1px solid rgba(245,228,255,.75);
+  border-radius:50%;background:#e6d9ed;color:#5b3c6c;
+  box-shadow:0 0 0 9px rgba(204,161,230,.09),0 0 38px rgba(194,145,221,.55);
+  transform:translate(-50%,-50%);animation:ball-pulse 2.5s ease-in-out infinite;
+}
+.pitch-ball span{font-size:19px}
+@keyframes ball-pulse{0%,100%{box-shadow:0 0 0 8px rgba(204,161,230,.08),0 0 24px rgba(194,145,221,.3)}50%{box-shadow:0 0 0 17px rgba(204,161,230,0),0 0 45px rgba(194,145,221,.62)}}
+.pitch-scanline{
+  position:absolute;left:0;right:0;top:-15%;height:18%;
+  background:linear-gradient(180deg,transparent,rgba(201,161,224,.1),transparent);
+  animation:pitch-scan 6s ease-in-out infinite;
+}
+@keyframes pitch-scan{0%{top:-20%}100%{top:110%}}
+.matchday-side-label{
+  position:absolute;right:17px;top:50%;display:flex;flex-direction:column;gap:8px;
+  color:#796b85;font:700 8px "Orbitron",sans-serif;letter-spacing:1px;
+  transform:translateY(-50%);text-align:right;
+}
+.matchday-side-label b{color:#c9acd9;font:700 13px/1.1 "Space Grotesk",sans-serif;letter-spacing:1px}
+.matchday-bottom{
+  display:grid;grid-template-columns:1fr 1px 1fr;align-items:center;gap:15px;
+  padding:17px 19px;border:1px solid rgba(205,174,225,.15);border-radius:13px;
+  background:linear-gradient(110deg,rgba(34,26,43,.9),rgba(17,14,23,.94));
+}
+.matchday-platform{display:flex;align-items:center;gap:11px;min-width:0}
+.platform-symbol{
+  flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;
+  border:1px solid rgba(194,151,220,.25);border-radius:10px;
+  background:rgba(187,138,229,.09);color:#d2b2e6;font:800 16px "Space Grotesk",sans-serif;
+}
+.insta-symbol{font-size:22px}
+.matchday-platform div{display:grid;gap:4px;min-width:0}
+.matchday-platform small{color:#8c8096;font:700 7px "Space Grotesk",sans-serif;letter-spacing:1px;white-space:nowrap}
+.matchday-platform b{color:#eee5f3;font:700 13px "Space Grotesk",sans-serif;letter-spacing:1px}
+.platform-arrow{margin-left:auto;color:#a78ab9;font-size:15px}
+.matchday-divider{height:35px;background:rgba(220,197,236,.13)}
+.matchday-footnote{justify-content:center;font-size:7px;letter-spacing:1.4px}
+.matchday-footnote i{color:#b98bd6;font-style:normal}
+@media(max-width:980px){
+  .matchday-art{min-height:460px}
+  .matchday-stage{min-height:350px}
+  .pitch-frame{height:290px}
+}
+@media(max-width:700px){
+  .matchday-art{min-height:0;padding:0;gap:11px}
+  .matchday-topline{font-size:7px;letter-spacing:1.1px}
+  .matchday-stage{min-height:315px;border-radius:15px}
+  .pitch-frame{width:72%;height:255px}
+  .pitch-center{width:82px;height:82px}
+  .pitch-player{width:26px;height:26px;font-size:8px}
+  .pitch-ball{width:36px;height:36px}
+  .matchday-side-label{right:9px;font-size:7px}
+  .matchday-side-label b{font-size:11px}
+  .matchday-bottom{gap:9px;padding:13px 10px;border-radius:11px}
+  .platform-symbol{flex-basis:30px;width:30px;height:30px;font-size:14px}
+  .insta-symbol{font-size:19px}
+  .matchday-platform{gap:7px}
+  .matchday-platform small{font-size:6px;letter-spacing:.5px}
+  .matchday-platform b{font-size:11px}
+  .matchday-footnote{font-size:6px}
+}
+@media(max-width:390px){
+  .matchday-stage{min-height:275px}
+  .pitch-frame{height:220px}
+  .pitch-center{width:70px;height:70px}
+  .matchday-bottom{grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr)}
+  .matchday-platform{gap:6px}
+  .platform-symbol{flex-basis:27px;width:27px;height:27px}
+  .matchday-platform small{font-size:5px}
+  .matchday-platform b{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pitch-player,.pitch-ball,.pitch-scanline{animation:none!important}
+}

@@ -235,7 +235,7 @@ const systemBackdrop = document.getElementById("system-detail-backdrop");
 const systemClose = document.getElementById("system-detail-close");
 const systemDialog = systemBackdrop?.querySelector(".system-detail-dialog");
 let systemPreviousFocus = null;
-let systemPreviousBodyOverflow = "";
+
 
 function openSystemDetail(index) {
   const system = systems[index];
@@ -254,9 +254,9 @@ function openSystemDetail(index) {
   list.replaceChildren(...items);
   systemDialog.scrollTop = 0;
   systemBackdrop.scrollTop = 0;
-  systemPreviousBodyOverflow = document.body.style.overflow;
+  
   systemBackdrop.hidden = false;
-  document.body.style.overflow = "hidden";
+  document.body.classList.add("modal-open");
   requestAnimationFrame(() => {
     systemDialog.scrollTop = 0;
     systemClose?.focus({ preventScroll: true });
@@ -266,7 +266,7 @@ function openSystemDetail(index) {
 function closeSystemDetail() {
   if (!systemBackdrop || systemBackdrop.hidden) return;
   systemBackdrop.hidden = true;
-  document.body.style.overflow = systemPreviousBodyOverflow;
+  document.body.classList.remove("modal-open");
   if (systemPreviousFocus instanceof HTMLElement) systemPreviousFocus.focus({ preventScroll: true });
 }
 
@@ -383,7 +383,7 @@ document.addEventListener("keydown", event => {
       title:"Bir kulüple anlaş ve sözleşmeni yap.",
       description:"Oyuncu olarak kulüplerle Instagram üzerinden DM yoluyla görüşürsün. Teklif, bonservis ve kişisel şartlar konuşulur. Bonservisli transferde anlaşma tamamlanırsa kulüp ile oyuncu arasında en az 1 yıllık sözleşme yapılır.",
       highlight:"Sıra net: kulüple iletişim kur → şartları değerlendir → iki taraf anlaşırsa sözleşmeyi onayla. Kiralama ve diğer transfer ayrıntıları Sistemler bölümündeki kurallara göre yürür.",
-      visual:`<div class="tour-scene"><div class="demo-chat"><div class="demo-chat-head"><span class="demo-mini-avatar">FC</span><div>Kulüp Yönetimi<small style="display:block;margin-top:3px;color:#9d91a7;font-weight:400">@kulup_yonetimi</small></div></div><div class="demo-chat-messages"><div class="demo-bubble left"><small>1 · KULÜP YÖNETİMİ</small>Merhaba! Seni takımımızda görmek istiyoruz. Transfer şartlarını konuşalım.</div><div class="demo-bubble right"><small>2 · OYUNCU</small>Teklifinizi değerlendirelim. Bonservis ve sözleşme detaylarını gönderin.</div><div class="demo-bubble left"><small>3 · KULÜP YÖNETİMİ</small>Şartlarımızı iletiyoruz. Bonservisli transfer için en az 1 yıllık sözleşme hazırlanacak.</div><div class="demo-bubble right"><small>4 · OYUNCU</small>Şartları kabul ediyorum. Sözleşmeyi onaylayabiliriz.</div></div><div class="demo-contract"><strong>✦ ÖRNEK OYUNCU SÖZLEŞMESİ</strong><span>Kulüp: Örnek FC<br>Oyuncu: @ornek.oyuncu<br>Transfer türü: Bonservisli<br>Süre: En az 1 yıl<br>Durum: Taraflarca onaylandı · DEMO</span></div><div class="demo-process"><span class="done">01 <b>Görüşme</b></span><i></i><span class="done">02 <b>Şartlar</b></span><i></i><span class="done">03 <b>Onay</b></span></div></div></div>`
+      visual:`<div class="tour-scene"><div class="demo-chat"><div class="demo-chat-head"><span class="demo-mini-avatar">FC</span><div>Kulüp Yönetimi<small class="demo-chat-handle">@kulup_yonetimi</small></div></div><div class="demo-chat-messages"><div class="demo-bubble left"><small>1 · KULÜP YÖNETİMİ</small>Merhaba! Seni takımımızda görmek istiyoruz. Transfer şartlarını konuşalım.</div><div class="demo-bubble right"><small>2 · OYUNCU</small>Teklifinizi değerlendirelim. Bonservis ve sözleşme detaylarını gönderin.</div><div class="demo-bubble left"><small>3 · KULÜP YÖNETİMİ</small>Şartlarımızı iletiyoruz. Bonservisli transfer için en az 1 yıllık sözleşme hazırlanacak.</div><div class="demo-bubble right"><small>4 · OYUNCU</small>Şartları kabul ediyorum. Sözleşmeyi onaylayabiliriz.</div></div><div class="demo-contract"><strong>✦ ÖRNEK OYUNCU SÖZLEŞMESİ</strong><span>Kulüp: Örnek FC<br>Oyuncu: @ornek.oyuncu<br>Transfer türü: Bonservisli<br>Süre: En az 1 yıl<br>Durum: Taraflarca onaylandı · DEMO</span></div><div class="demo-process"><span class="done">01 <b>Görüşme</b></span><i></i><span class="done">02 <b>Şartlar</b></span><i></i><span class="done">03 <b>Onay</b></span></div></div></div>`
     },
     {
       kicker:"03 · MAÇLARA ÇIK",
@@ -397,13 +397,13 @@ document.addEventListener("keydown", event => {
       title:"Her sezon kariyerine yeni şeyler katar.",
       description:"Simülasyondaki maç katkıların, gol ve asistlerin ile sezon başarıların oyuncu kariyerinin kaydını oluşturur. Bunları Instagram paylaşımlarıyla duyurur, sezon boyunca oyuncunun hikâyesini ve kulüp içindeki gelişimini sürdürürsün.",
       highlight:"Kariyer yalnızca maç skorundan ibaret değil: oyuncu değeri, maaş, transfer, kiralama ve sadakat gibi başlıklar da kurallara bağlıdır. Rakamların ve örneklerin tamamı için Sistemler bölümünü incele.",
-      visual:`<div class="tour-scene"><div class="demo-career"><div class="demo-career-head"><div class="demo-career-avatar">ML</div><div><b>@ornek.oyuncu</b><small>ÖRNEK FC · OYUNCU KARNESİ</small></div></div><div class="demo-career-stats"><div class="demo-career-stat"><strong>12</strong><small>GOL</small></div><div class="demo-career-stat"><strong>7</strong><small>ASİST</small></div><div class="demo-career-stat"><strong>01</strong><small>SEZON</small></div></div><div class="demo-career-bar"><span></span></div><div class="demo-career-caption"><span>ÖRNEK KARİYER KAYDI</span><span>1. SEZON</span></div><div class="demo-post" style="margin-top:14px"><div class="demo-post-head"><span class="demo-mini-avatar">ML</span>MORTALEAGUE · SEZON ÖZETİ</div><div class="demo-post-foot">Performansını paylaş. Kariyerini geliştir. Yeni sezon için hedefini belirle.</div></div></div></div>`
+      visual:`<div class="tour-scene"><div class="demo-career"><div class="demo-career-head"><div class="demo-career-avatar">ML</div><div><b>@ornek.oyuncu</b><small>ÖRNEK FC · OYUNCU KARNESİ</small></div></div><div class="demo-career-stats"><div class="demo-career-stat"><strong>12</strong><small>GOL</small></div><div class="demo-career-stat"><strong>7</strong><small>ASİST</small></div><div class="demo-career-stat"><strong>01</strong><small>SEZON</small></div></div><div class="demo-career-bar"><span></span></div><div class="demo-career-caption"><span>ÖRNEK KARİYER KAYDI</span><span>1. SEZON</span></div><div class="demo-post demo-post-season"><div class="demo-post-head"><span class="demo-mini-avatar">ML</span>MORTALEAGUE · SEZON ÖZETİ</div><div class="demo-post-foot">Performansını paylaş. Kariyerini geliştir. Yeni sezon için hedefini belirle.</div></div></div></div>`
     }
   ];
 
   let current = 0;
   let previousFocus = null;
-  let previousOverflow = "";
+
 
   const render = () => {
     const step = steps[current];
@@ -414,7 +414,7 @@ document.addEventListener("keydown", event => {
     document.getElementById("tour-visual").innerHTML = step.visual;
     if (contentPanel) contentPanel.scrollTop = 0;
     document.getElementById("tour-step-count").textContent = `${String(current+1).padStart(2,"0")} / ${String(steps.length).padStart(2,"0")}`;
-    document.getElementById("tour-progress-fill").style.width = `${((current+1)/steps.length)*100}%`;
+    document.getElementById("tour-progress-fill").dataset.progress = String(current + 1);
     document.getElementById("tour-dots").innerHTML = steps.map((item,index) => `<button type="button" class="tour-dot${index===current?" active":""}" data-tour-go="${index}" aria-label="${index+1}. adıma git" ${index===current?'aria-current="step"':""}></button>`).join("");
     previousButton.disabled = current === 0;
     nextButton.innerHTML = current === steps.length-1 ? "Rehberi bitir <span>✓</span>" : "Sonraki adım <span>→</span>";
@@ -422,17 +422,17 @@ document.addEventListener("keydown", event => {
 
   const open = () => {
     previousFocus = document.activeElement;
-    previousOverflow = document.body.style.overflow;
+
     current = 0;
     render();
     backdrop.hidden = false;
-    document.body.style.overflow = "hidden";
+    document.body.classList.add("modal-open");
     closeButton.focus({preventScroll:true});
   };
 
   const close = () => {
     backdrop.hidden = true;
-    document.body.style.overflow = previousOverflow;
+    document.body.classList.remove("modal-open");
     if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus({preventScroll:true});
   };
 

@@ -1,0 +1,3 @@
+# Keep the live Vercel deployment limited to the static rulebook.
+# Historical database migrations stay in GitHub but are not shipped or publicly served.
+*.sql

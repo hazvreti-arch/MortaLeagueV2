@@ -1446,7 +1446,6 @@ main{width:min(var(--content),calc(100% - 56px))}
   filter:drop-shadow(0 0 2px rgba(206,165,231,.75));
   animation:route-dash 3.8s linear infinite;
 }
-.pitch-route .route-arrow{stroke-width:.7;stroke-dasharray:none}
 @keyframes route-dash{to{stroke-dashoffset:-18}}
 
 .matchday-bottom{
@@ -1471,18 +1470,11 @@ main{width:min(var(--content),calc(100% - 56px))}
 }
 
 
-/* Matchday motion pass: a quiet tactical moment, not decorative noise */
-.pitch-route .pass-trail{
+/* Matchday motion pass: a quiet tactical moment{
   stroke:rgba(226,194,244,.7);
   stroke-width:.52;
   stroke-dasharray:1.15 2.5;
   animation:route-dash 3.8s linear infinite;
-}
-.pitch-route .pass-pulse{
-  filter:drop-shadow(0 0 2px #e5c8f7) drop-shadow(0 0 5px rgba(201,145,230,.9));
-}
-.pitch-route .pass-pulse-halo{
-  filter:drop-shadow(0 0 3px rgba(218,177,241,.85));
 }
 .player-b{
   isolation:isolate;
@@ -1506,28 +1498,10 @@ main{width:min(var(--content),calc(100% - 56px))}
   .matchday-platform:hover{transform:translateY(-2px)}
 }
 @media(max-width:700px){
-  .pitch-route .pass-pulse{filter:drop-shadow(0 0 2px #e5c8f7) drop-shadow(0 0 3px rgba(201,145,230,.8))}
 }
 @media(prefers-reduced-motion:reduce){
-  .pitch-route .pass-pulse,.pitch-route .pass-pulse-halo{display:none}
   .player-b::after{animation:none!important}
   .matchday-platform{transition:none}
-}
-
-.pitch-route .pass-trail{
-  stroke:rgba(238,211,255,.95);
-  stroke-width:.72;
-  stroke-dasharray:2 2;
-  filter:drop-shadow(0 0 3px rgba(218,177,241,.95));
-  animation:route-dash 1.15s linear infinite;
-}
-.pitch-route .pass-pulse{
-  r:1.8;
-  filter:drop-shadow(0 0 3px #f4eaff) drop-shadow(0 0 8px rgba(201,145,230,1));
-}
-.pitch-route .pass-pulse-halo{
-  stroke-width:.65;
-  filter:drop-shadow(0 0 5px rgba(218,177,241,1));
 }
 .player-b::after{
   inset:-11px;
@@ -1555,10 +1529,8 @@ main{width:min(var(--content),calc(100% - 56px))}
   box-shadow:inset 0 0 55px rgba(156,112,182,.045);
 }
 @media(max-width:700px){
-  .pitch-route .pass-trail{stroke-width:.85}
 }
 @media(prefers-reduced-motion:reduce){
-  .pitch-route .pass-trail{animation:none!important}
   .player-b{animation:none!important}
 }
 

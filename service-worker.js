@@ -7,7 +7,7 @@ const SHELL_ASSETS = [
   "/offline.css",
   "/style.css?v=mobile-20261222",
   "/app.js?v=journey-20261222",
-  "/pwa.js?v=journey-20261222",
+  "/pwa.js?v=mobile-20261222",
   "/manifest.webmanifest",
   "/favicon.svg",
   "/icon-192.png",

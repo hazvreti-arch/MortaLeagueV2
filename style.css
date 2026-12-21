@@ -2041,3 +2041,111 @@ main{width:min(var(--content),calc(100% - 56px))}
   .pitch-route .pass-path{opacity:.25}
   .pitch-route .pass-target{opacity:.45}
 }
+
+
+/* =========================================================
+   QUALITY LAYER — accessibility, resilience, and polish
+   ========================================================= */
+html{
+  scroll-padding-top:90px;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{
+  min-height:100svh;
+  min-height:100dvh;
+  overscroll-behavior-x:none;
+  -webkit-tap-highlight-color:transparent;
+}
+button,a,input{touch-action:manipulation}
+button:disabled{cursor:not-allowed}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible{
+  outline:2px solid #e3c4f6;
+  outline-offset:3px;
+  box-shadow:0 0 0 5px rgba(187,138,229,.12);
+}
+.skip-link{
+  position:fixed;z-index:300;top:10px;left:10px;
+  transform:translateY(-160%);
+  padding:12px 16px;border:1px solid rgba(222,197,240,.4);
+  border-radius:10px;background:#261a31;color:#fff;
+  font-size:12px;font-weight:800;text-decoration:none;
+  box-shadow:0 8px 28px rgba(0,0,0,.4);
+  transition:transform .18s ease;
+}
+.skip-link:focus{transform:translateY(0)}
+.noscript-message{
+  width:min(720px,calc(100% - 32px));margin:18px auto;padding:14px 16px;
+  border:1px solid rgba(224,184,137,.3);border-radius:10px;
+  background:#251c16;color:#f4dfc5;font-size:13px;line-height:1.6;
+}
+.empty-state{gap:12px;padding:24px}
+.empty-state p{margin:0}
+.empty-state-clear{
+  min-height:40px;padding:0 14px;border:1px solid rgba(196,151,222,.3);
+  border-radius:8px;background:rgba(187,138,229,.1);color:#e8d7f3;
+  font-size:11px;font-weight:700;cursor:pointer;
+  transition:background .18s ease,border-color .18s ease;
+}
+.empty-state-clear:hover{background:rgba(187,138,229,.18);border-color:rgba(196,151,222,.52)}
+.system-detail-backdrop,.tour-backdrop{
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+}
+.system-detail-dialog,.tour-dialog{
+  -webkit-overflow-scrolling:touch;
+}
+.system-detail-list li{
+  overflow-wrap:anywhere;
+  text-wrap:pretty;
+}
+.system-card h3,.system-detail-title,.tour-copy h2{
+  text-wrap:balance;
+}
+.site-footer span{line-height:1.65}
+@media(pointer:coarse){
+  .nav button,.system-detail-button,.system-detail-close,.tour-close,
+  .tour-back-button,.tour-next-button,.tour-dot,.primary-button,.tour-trigger{
+    min-height:44px;
+  }
+  .tour-dot{min-width:14px;min-height:14px}
+}
+@media(max-width:700px){
+  html{scroll-padding-top:76px}
+  .skip-link{top:7px;left:7px}
+  .system-detail-backdrop,.tour-backdrop{
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  .system-detail-dialog,.tour-dialog{max-width:100%}
+}
+@media(max-width:340px){
+  .header-inner{width:calc(100% - 20px)}
+  .brand-name{font-size:9px;letter-spacing:.55px}
+  .nav button{padding:0 7px;font-size:9px}
+  main{width:calc(100% - 24px)}
+  .system-detail-dialog{padding:18px 12px}
+}
+@media(prefers-contrast:more){
+  :root{
+    --line:rgba(255,255,255,.28);
+    --line-strong:rgba(255,255,255,.48);
+    --muted:#d1c9d8;
+    --soft:#b7acbf;
+  }
+  .system-card p,.page-heading p,.home-copy p,
+  .system-detail-intro,.system-detail-section p,.system-detail-list li{
+    color:#ddd5e3;
+  }
+  .system-card,.search-field,.system-detail-dialog,.tour-dialog{
+    border-color:rgba(255,255,255,.32);
+  }
+}
+@media(forced-colors:active){
+  .system-card,.search-field,.system-detail-dialog,.tour-dialog,
+  .matchday-stage,.matchday-bottom{border:1px solid CanvasText}
+  .system-detail-button,.tour-next-button,.primary-button{border:1px solid ButtonText}
+  .pitch-player,.opponent-player,.pitch-ball{forced-color-adjust:auto}
+}

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=league-tour-mobile-20261221">
+  <link rel="stylesheet" href="style.css?v=visual-refresh-20261221">
   <title>MortaLeague</title>
 </head>
 <body>
@@ -37,9 +37,10 @@
   <main id="main-content">
     <section class="page home-page active" id="page-home" aria-labelledby="home-title">
       <div class="home-copy">
-        <span class="eyebrow">MORTALLEAGUE</span>
-        <h1 id="home-title">OYUNUN<br><span>KARANLIK YÜZÜ.</span></h1>
-        <p>Ligin kuralları ve sistemleri tek yerde.</p>
+        <div class="hero-overline"><span class="hero-overline-dot"></span><span>FOOTBALL ROLEPLAY EXPERIENCE</span><span class="hero-overline-year">EST. 2026</span></div>
+        <h1 id="home-title">SAHADA<br><span>SİMÜLASYON.</span><br>HİKÂYEDE SEN.</h1>
+        <p>Maçlar Winner'da simüle edilir. Oyuncu kariyerleri, kulüp hayatı ve lig hikâyesi Instagram'da şekillenir.</p>
+        <div class="hero-tags"><span>WINNER MATCH ENGINE</span><span>INSTAGRAM ROLEPLAY</span></div>
         <div class="home-actions">
           <button class="primary-button" type="button" data-page="systems">
             Sistemleri görüntüle <span aria-hidden="true">↗</span>
@@ -51,17 +52,30 @@
         </div>
       </div>
 
-      <div class="home-emblem" aria-hidden="true">
-        <div class="emblem-ring"></div>
-        <div class="emblem-shield"><span>M</span><small>MORTAL</small></div>
-      </div>
+      <aside class="home-emblem" aria-label="MortaLeague oyun akışı">
+        <div class="hero-panel">
+          <div class="hero-panel-top"><span><i></i> LEAGUE FLOW</span><b>01 — 04</b></div>
+          <div class="hero-panel-heading"><small>THE MORTALLEAGUE EXPERIENCE</small><strong>YOUR PLAYER.<br><span>YOUR STORY.</span></strong></div>
+          <div class="hero-flow">
+            <div class="hero-flow-step"><span class="hero-flow-number">01</span><div><b>Oyuncu profilini oluştur</b><small>Instagram kimliğini belirle</small></div><span class="hero-flow-arrow">↗</span></div>
+            <div class="hero-flow-step"><span class="hero-flow-number">02</span><div><b>Kulübünle anlaş</b><small>Teklif ve sözleşme sürecini tamamla</small></div><span class="hero-flow-arrow">↗</span></div>
+            <div class="hero-flow-step"><span class="hero-flow-number">03</span><div><b>Maçını simüle et</b><small>Karşılaşmalar Winner'da oynanır</small></div><span class="hero-flow-arrow">↗</span></div>
+            <div class="hero-flow-step"><span class="hero-flow-number">04</span><div><b>Kariyerini geliştir</b><small>Sonuçları ve hikâyeni paylaş</small></div><span class="hero-flow-arrow">↗</span></div>
+          </div>
+          <div class="hero-panel-bottom"><span>FROM MATCHDAY TO LEGACY</span><span class="hero-panel-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        </div>
+        <div class="hero-orbit hero-orbit-one"></div><div class="hero-orbit hero-orbit-two"></div>
+      </aside>
     </section>
 
     <section class="page systems-page" id="page-systems" aria-labelledby="systems-title">
-      <div class="page-heading">
-        <span class="eyebrow">MORTALLEAGUE REHBERİ</span>
-        <h1 id="systems-title">SİSTEMLER</h1>
-        <p>Kuralları görüntülemek için bir sistem seç.</p>
+      <div class="systems-heading">
+        <div class="page-heading">
+          <span class="eyebrow">MORTALLEAGUE / RULEBOOK</span>
+          <h1 id="systems-title">LİGİN TÜM<br><span>KURALLARI.</span></h1>
+          <p>Her sistemin işleyişini, sınırlarını ve ödüllerini tek tek incele.</p>
+        </div>
+        <div class="systems-summary"><span class="systems-summary-mark">M</span><div><strong id="systems-total">—</strong><small>AKTİF SİSTEM</small></div><i></i><div><strong>01</strong><small>MERKEZİ REHBER</small></div></div>
       </div>
 
       <div class="systems-toolbar">
@@ -77,14 +91,14 @@
   </main>
 
   <footer class="site-footer">
-    <span>© 2026 MORTALLEAGUE</span>
-    <span>SİSTEMLER VE LİG KURALLARI</span>
+    <span>© 2026 MORTALLEAGUE <i>·</i> OFFICIAL RULEBOOK</span>
+    <span>BU LİGİN HİKÂYESİ SAHADA BAŞLAR, TOPLULUKTA YAŞAR.</span>
   </footer>
 
   <div class="system-detail-backdrop" id="system-detail-backdrop" hidden>
     <section class="system-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="system-detail-title" tabindex="-1">
       <div class="detail-top">
-        <span class="system-detail-number" id="system-detail-number">01</span>
+        <div class="detail-meta"><span class="system-detail-number" id="system-detail-number">01</span><span class="detail-overline">MORTALLEAGUE / SYSTEM DETAIL</span></div>
         <button type="button" class="system-detail-close" id="system-detail-close" aria-label="Detay penceresini kapat">×</button>
       </div>
       <h2 class="system-detail-title" id="system-detail-title">Sistem adı</h2>
@@ -132,6 +146,6 @@
     </section>
   </div>
 
-  <script src="app.js?v=league-tour-mobile-20261221"></script>
+  <script src="app.js?v=visual-refresh-20261221"></script>
 </body>
 </html>

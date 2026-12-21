@@ -14,6 +14,10 @@ function corsFor(req: Request): Record<string, string> {
     "Vary": "Origin",
     "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Max-Age": "600",
+    "Cache-Control": "no-store",
+    "Pragma": "no-cache",
+    "X-Content-Type-Options": "nosniff",
     "Content-Type": "application/json; charset=utf-8",
   };
   if (origin && allowedOrigins.has(origin)) headers["Access-Control-Allow-Origin"] = origin;
@@ -23,6 +27,41 @@ function json(req: Request, data: unknown, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: corsFor(req) });
 }
 function env(name: string): string { return (Deno.env.get(name) || "").trim(); }
+async function readJsonLimited(
+  req: Request,
+  maxBytes: number,
+): Promise<{ ok: true; value: unknown } | { ok: false; tooLarge: boolean }> {
+  if (!req.body) return { ok: false, tooLarge: false };
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        return { ok: false, tooLarge: true };
+      }
+      chunks.push(value);
+    }
+    const bytes = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) {
+      bytes.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    return { ok: true, value: JSON.parse(text) };
+  } catch {
+    return { ok: false, tooLarge: false };
+  } finally {
+    try { reader.releaseLock(); } catch { /* stream already cancelled */ }
+  }
+}
+
 async function getAuthenticatedUserId(req: Request, supabaseUrl: string, anonKey: string): Promise<string | null> {
   const authorization = req.headers.get("authorization") || "";
   if (!/^Bearer\s+\S+/i.test(authorization)) return null;
@@ -169,8 +208,23 @@ Deno.serve(async (req: Request) => {
  }
  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsFor(req) });
  if (req.method !== "POST") return json(req, { error: "Method not allowed" }, 405);
- const contentLength = Number(req.headers.get("content-length") || 0);
- if (contentLength > 30000) return json(req, { error: "Mesaj çok uzun. Daha kısa bir mesajla deneyelim." }, 413);
+
+ const contentType = req.headers.get("content-type") || "";
+ if (!/^application\\/json(?:\\s*;|$)/i.test(contentType)) {
+  return json(req, { error: "Yalnızca JSON istekleri kabul edilir." }, 415);
+ }
+ const declaredLength = Number(req.headers.get("content-length") || 0);
+ if (Number.isFinite(declaredLength) && declaredLength > 30000) {
+  return json(req, { error: "Mesaj çok uzun. Daha kısa bir mesajla deneyelim." }, 413);
+ }
+ const parsedBody = await readJsonLimited(req, 30000);
+ if (!parsedBody.ok) {
+  return json(req, {
+   error: parsedBody.tooLarge
+    ? "Mesaj çok uzun. Daha kısa bir mesajla deneyelim."
+    : "Mesaj biçimi okunamadı.",
+  }, parsedBody.tooLarge ? 413 : 400);
+ }
  try {
   const openRouterKey = env("OPENROUTER_API_KEY");
   const supabaseUrl = env("SUPABASE_URL").replace(/\/$/, "");
@@ -183,8 +237,7 @@ Deno.serve(async (req: Request) => {
   }
   const userId = await getAuthenticatedUserId(req, supabaseUrl, anonKey);
   if (!userId) return json(req, { error: "Sohbete devam etmek için MortaLeague hesabına yeniden giriş yap." }, 401);
-  let body: any;
-  try { body = await req.json(); } catch { return json(req, { error: "Mesaj biçimi okunamadı." }, 400); }
+  const body: any = parsedBody.value;
   if (!Array.isArray(body?.messages)) return json(req, { error: "Mesaj geçmişi eksik." }, 400);
   const raw = body.messages.slice(-16);
   if (raw.some((m: any) => !m || !["user", "assistant"].includes(m.role) || typeof m.content !== "string")) {

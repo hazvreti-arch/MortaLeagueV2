@@ -1,44 +1,50 @@
-/* MortaLeague PWA shell cache. Supabase/API responses are deliberately never cached. */
-const CACHE_NAME = "mortaleague-quality-20261108-22-system-modal-scrollfix";
+/* MortaLeague offline shell. Authenticated/API data is never cached. */
+const CACHE_NAME = "mortaleague-shell-20261221-v1";
 const SHELL_ASSETS = [
-  "/", "/index.html", "/offline.html",
-  "/style.css?v=ml-system-modal-scrollfix-20261108-02",
-  "/config.js?v=ml-system-modal-scrollfix-20261108-02",
-  "/app.js?v=ml-system-modal-scrollfix-20261108-02",
-  "/mortabot.js?v=ml-system-modal-scrollfix-20261108-02",
-  "/auth.js?v=ml-system-modal-scrollfix-20261108-02",
-  "/messages.js?v=ml-system-modal-scrollfix-20261108-02",
-  "/social.js?v=ml-system-modal-scrollfix-20261108-02",
-  "/visual-polish.js?v=ml-system-modal-scrollfix-20261108-02",
-  "/pwa.js?v=ml-system-modal-scrollfix-20261108-02",
-  "/manifest.webmanifest?v=ml-system-modal-scrollfix-20261108-02",
-  "/favicon.svg?v=ml-system-modal-scrollfix-20261108-02",
-  "/icon-192.png", "/icon-512.png"
+  "/",
+  "/index.html",
+  "/offline.html",
+  "/style.css?v=rulebook-quality-20261221",
+  "/app.js?v=rulebook-quality-20261221",
+  "/pwa.js?v=rulebook-quality-20261221",
+  "/manifest.webmanifest",
+  "/favicon.svg",
+  "/icon-192.png",
+  "/icon-512.png"
 ];
+const STATIC_PATHS = new Set([
+  "/style.css", "/app.js", "/pwa.js", "/manifest.webmanifest",
+  "/favicon.svg", "/icon-192.png", "/icon-512.png"
+]);
+
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    // Cache items independently so one optional asset does not prevent installation.
     await Promise.allSettled(SHELL_ASSETS.map(async asset => {
       const response = await fetch(asset, { cache: "reload" });
-      if (response.ok) await cache.put(asset, response);
+      if (response.ok && response.type !== "opaque") await cache.put(asset, response);
     }));
     await self.skipWaiting();
   })());
 });
+
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => /^(?:mortaleague-shell-|mortaleague-quality-)/.test(key) && key !== CACHE_NAME).map(key => caches.delete(key)));
+    await Promise.all(keys
+      .filter(key => key.startsWith("mortaleague-") && key !== CACHE_NAME)
+      .map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
+
 self.addEventListener("fetch", event => {
   const request = event.request;
-  if (request.method !== "GET") return;
+  if (request.method !== "GET" || request.headers.has("authorization")) return;
+
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  // Network-first for documents: serve the latest app when online, the cached shell offline.
+
   if (request.mode === "navigate" || request.destination === "document") {
     event.respondWith((async () => {
       try {
@@ -49,22 +55,29 @@ self.addEventListener("fetch", event => {
         }
         return response;
       } catch (_) {
-        return (await caches.match("/offline.html")) || (await caches.match("/index.html")) || Response.error();
+        return (await caches.match("/offline.html")) ||
+          (await caches.match("/index.html")) ||
+          (await caches.match("/")) || Response.error();
       }
     })());
     return;
   }
-  // Same-origin static assets only; do not cache remote APIs or authenticated data.
-  if (/\.(?:css|js|png|svg|webmanifest|woff2?)$/i.test(url.pathname)) {
-    event.respondWith((async () => {
-      const cache = await caches.open(CACHE_NAME);
-      const cached = await cache.match(request);
-      const network = fetch(request).then(response => {
-        if (response && response.ok) cache.put(request, response.clone());
-        return response;
-      }).catch(() => null);
-      if (cached) { event.waitUntil(network); return cached; }
-      return (await network) || Response.error();
-    })());
-  }
+
+  if (!STATIC_PATHS.has(url.pathname)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request);
+    const update = fetch(request).then(response => {
+      if (response && response.ok && response.type !== "opaque") {
+        cache.put(request, response.clone());
+      }
+      return response;
+    }).catch(() => null);
+
+    if (cached) {
+      event.waitUntil(update);
+      return cached;
+    }
+    return (await update) || Response.error();
+  })());
 });

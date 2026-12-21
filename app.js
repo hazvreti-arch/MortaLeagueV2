@@ -151,7 +151,9 @@ const systemGrid=document.getElementById("systems-grid");
 function renderSystems(query=""){
   const q=String(query||"").trim().toLocaleLowerCase("tr-TR");
   const visible=systems.map((s,i)=>({...s,index:i})).filter(s=>!q||`${s.title} ${s.short} ${s.items.join(" ")}`.toLocaleLowerCase("tr-TR").includes(q));
-  systemGrid.innerHTML=visible.map(s=>`<article class="system-card"><span class="system-number">${String(s.index+1).padStart(2,"0")}</span><span class="system-glyph">${s.icon}</span><h3>${s.title}</h3><p>${s.short}</p><button class="system-detail-button" type="button" data-system-detail="${s.index}">Detayları Gör <span>↗</span></button></article>`).join("");
+  systemGrid.innerHTML=visible.map(s=>`<article class="system-card"><div class="system-card-top"><span class="system-number">${String(s.index+1).padStart(2,"0")} <i>/ SYSTEM</i></span><span class="system-glyph" aria-hidden="true">${s.icon}</span></div><div class="system-card-copy"><h3>${s.title}</h3><p>${s.short}</p></div><button class="system-detail-button" type="button" data-system-detail="${s.index}" aria-label="${s.title} detaylarını görüntüle"><span>Detayları incele</span><b aria-hidden="true">↗</b></button></article>`).join("");
+  const total=document.getElementById("systems-total");
+  if(total)total.textContent=String(systems.length).padStart(2,"0");
   const counter=document.getElementById("systems-results");
   if(counter)counter.textContent=`${visible.length} / ${systems.length} sistem`;
   if(!visible.length)systemGrid.innerHTML='<div class="empty-state">Bu aramayla eşleşen bir sistem bulunamadı.</div>';

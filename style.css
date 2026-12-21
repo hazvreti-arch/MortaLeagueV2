@@ -1488,3 +1488,46 @@ main{width:min(var(--content),calc(100% - 56px))}
 @media(prefers-reduced-motion:reduce){
   .pitch-player,.pitch-ball,.pitch-scanline{animation:none!important}
 }
+
+
+/* Mobile flex sizing correction: stretch the matchday composition */
+.matchday-art{
+  width:100%;
+  align-items:stretch;
+}
+.matchday-topline,
+.matchday-stage,
+.matchday-bottom,
+.matchday-footnote{
+  width:100%;
+  flex:0 0 auto;
+}
+.matchday-stage{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  justify-items:center;
+}
+.pitch-frame{
+  display:block;
+  width:min(74%,430px);
+  min-width:min(74%,260px);
+  height:330px;
+  flex:0 0 auto;
+}
+.matchday-bottom{min-width:0}
+@media(max-width:980px){
+  .pitch-frame{height:290px}
+}
+@media(max-width:700px){
+  .matchday-art{width:100%;align-items:stretch}
+  .matchday-topline,.matchday-stage,.matchday-bottom,.matchday-footnote{width:100%}
+  .matchday-stage{min-height:315px}
+  .pitch-frame{
+    width:72%;
+    min-width:min(72%,250px);
+    height:255px;
+  }
+}
+@media(max-width:390px){
+  .pitch-frame{width:72%;min-width:min(72%,225px);height:220px}
+}

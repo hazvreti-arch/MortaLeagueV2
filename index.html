@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=clean-20261219">
+  <link rel="stylesheet" href="style.css?v=league-tour-20261221">
   <title>MortaLeague</title>
 </head>
 <body>
@@ -40,9 +40,15 @@
         <span class="eyebrow">MORTALLEAGUE</span>
         <h1 id="home-title">OYUNUN<br><span>KARANLIK YÜZÜ.</span></h1>
         <p>Ligin kuralları ve sistemleri tek yerde.</p>
-        <button class="primary-button" type="button" data-page="systems">
-          Sistemleri görüntüle <span aria-hidden="true">↗</span>
-        </button>
+        <div class="home-actions">
+          <button class="primary-button" type="button" data-page="systems">
+            Sistemleri görüntüle <span aria-hidden="true">↗</span>
+          </button>
+          <button class="tour-trigger" type="button" id="league-tour-open">
+            <span class="tour-trigger-icon" aria-hidden="true">▶</span>
+            Ligi nasıl oynuyoruz?
+          </button>
+        </div>
       </div>
 
       <div class="home-emblem" aria-hidden="true">
@@ -94,6 +100,38 @@
     </section>
   </div>
 
-  <script src="app.js?v=clean-20261219"></script>
+
+  <div class="tour-backdrop" id="league-tour-backdrop" hidden>
+    <section class="tour-dialog" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-description" tabindex="-1">
+      <header class="tour-header">
+        <div class="tour-brand">
+          <span class="tour-brand-mark">M</span>
+          <div><strong>MORTALEAGUE</strong><small>LİGİ KEŞFET</small></div>
+        </div>
+        <button class="tour-close" type="button" id="league-tour-close" aria-label="Rehberi kapat">×</button>
+      </header>
+      <div class="tour-progress-track"><span id="tour-progress-fill"></span></div>
+      <div class="tour-stage-row">
+        <span id="tour-step-count">01 / 04</span>
+        <div class="tour-dots" id="tour-dots" aria-label="Rehber adımları"></div>
+      </div>
+      <div class="tour-content">
+        <div class="tour-copy">
+          <span class="tour-kicker" id="tour-kicker">01 · OYUNCU OL</span>
+          <h2 id="tour-title">Lige kendi oyuncun olarak katıl.</h2>
+          <p id="tour-description">MortaLeague, Instagram üzerinden yürüyen bir futbol rol yapma ligidir.</p>
+          <div class="tour-highlight" id="tour-highlight"></div>
+        </div>
+        <div class="tour-visual" id="tour-visual" aria-live="polite"></div>
+      </div>
+      <footer class="tour-footer">
+        <button class="tour-back-button" type="button" id="tour-prev" disabled>← Geri</button>
+        <span class="tour-footer-hint">adım adım ligi keşfet</span>
+        <button class="tour-next-button" type="button" id="tour-next">Sonraki adım <span>→</span></button>
+      </footer>
+    </section>
+  </div>
+
+  <script src="app.js?v=league-tour-20261221"></script>
 </body>
 </html>

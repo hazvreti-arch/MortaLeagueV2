@@ -2405,3 +2405,36 @@ body.modal-open{overflow:hidden!important}
   .tour-copy h2 { margin-top:8px; margin-bottom:8px; }
   .tour-highlight { margin-top:9px; }
 }
+
+
+/* Club-published training post: no training-ground system */
+.journey-club-training{width:100%;max-width:390px;margin:0 auto;overflow:hidden;border:1px solid rgba(199,157,222,.18);border-radius:13px;background:#17121d;box-shadow:0 12px 30px rgba(0,0,0,.24)}
+.club-post-head{display:flex;align-items:center;gap:9px;padding:11px}
+.club-post-crest{display:grid;place-items:center;width:31px;height:31px;border-radius:9px;background:#392646;color:#ead2f4;font:800 10px Orbitron}
+.club-post-head>div{display:grid;gap:3px}
+.club-post-head b{color:#eee3f2;font-size:9px}
+.club-post-head small{color:#95869e;font-size:6px;letter-spacing:.6px}
+.club-post-head>i{margin-left:auto;color:#a998b0;font-style:normal}
+.club-training-art{position:relative;display:flex;min-height:145px;flex-direction:column;align-items:center;justify-content:center;gap:7px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(177,117,210,.32),transparent 60%),linear-gradient(135deg,#33213e,#17121e 68%)}
+.club-training-art:before,.club-training-art:after{position:absolute;content:"";border:1px solid rgba(226,195,241,.18);border-radius:50%;width:190px;height:190px}
+.club-training-art:after{width:120px;height:120px}
+.club-art-label{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;color:#c5a8d4;font:700 7px Orbitron;letter-spacing:1px}
+.club-art-label span{color:#9c8ca5}
+.club-art-players{z-index:1;display:flex;gap:10px}
+.club-art-players i{display:grid;place-items:center;width:28px;height:28px;border:1px solid #d5a9eb;border-radius:50%;background:#6c4380;color:white;font:800 9px Orbitron;font-style:normal;box-shadow:0 0 13px rgba(197,139,224,.25);animation:club-player-float 2s ease-in-out infinite alternate}
+.club-art-players i:nth-child(2){animation-delay:.3s}.club-art-players i:nth-child(3){animation-delay:.6s}.club-art-players i:nth-child(4){animation-delay:.9s}
+@keyframes club-player-float{to{transform:translateY(-5px)}}
+.club-training-art>b{z-index:1;color:#f2e7f7;font:800 13px Orbitron;letter-spacing:1px}
+.club-training-art>small{z-index:1;color:#c0a9cb;font-size:7px;letter-spacing:1.4px}
+.club-post-caption{padding:10px 12px;color:#b8a9bf;font-size:9px;line-height:1.5}
+.club-post-caption>b{color:#f0e4f5}.club-post-caption span{color:#c59bda}
+.club-post-roster{display:grid;gap:6px;margin:0 11px;padding:10px;border:1px solid rgba(255,255,255,.06);border-radius:9px;background:rgba(255,255,255,.02)}
+.club-post-roster>small{margin-bottom:2px;color:#9f8daa;font-size:6px;letter-spacing:.9px}
+.club-post-roster>div{display:grid;grid-template-columns:17px minmax(0,1fr) auto;align-items:center;gap:7px;color:#e7dce9;font-size:8px}
+.roster-check{display:grid;place-items:center;width:16px;height:16px;border-radius:5px;background:rgba(135,207,164,.12);color:#9eddb7;font-size:9px}
+.club-post-roster strong{color:#cba7df;font:700 8px Orbitron}
+.club-post-value{display:grid;justify-items:center;gap:4px;margin:10px 11px 11px;padding:10px;border:1px solid rgba(196,151,222,.2);border-radius:9px;background:rgba(175,111,207,.07)}
+.club-post-value span{color:#b39bbf;font-size:6px;letter-spacing:.8px}
+.club-post-value b{color:#e8c7f6;font:800 21px Orbitron;text-shadow:0 0 14px rgba(199,139,228,.2)}
+.club-post-value small{color:#a18ca9;font-size:6px;letter-spacing:.9px}
+@media(prefers-reduced-motion:reduce){.club-art-players i{animation:none!important}}

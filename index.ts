@@ -210,7 +210,7 @@ Deno.serve(async (req: Request) => {
  if (req.method !== "POST") return json(req, { error: "Method not allowed" }, 405);
 
  const contentType = req.headers.get("content-type") || "";
- if (!/^application\\/json(?:\\s*;|$)/i.test(contentType)) {
+ if (!/^application\/json(?:\s*;|$)/i.test(contentType)) {
   return json(req, { error: "Yalnızca JSON istekleri kabul edilir." }, 415);
  }
  const declaredLength = Number(req.headers.get("content-length") || 0);

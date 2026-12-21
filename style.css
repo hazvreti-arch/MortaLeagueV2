@@ -1619,3 +1619,59 @@ main{width:min(var(--content),calc(100% - 56px))}
 @media(prefers-reduced-motion:reduce){
   .pitch-frame::after,.pitch-route path,.pitch-ball svg{animation:none!important}
 }
+
+
+/* Matchday motion pass: a quiet tactical moment, not decorative noise */
+.pitch-route .pass-trail{
+  stroke:rgba(226,194,244,.7);
+  stroke-width:.52;
+  stroke-dasharray:1.15 2.5;
+  animation:route-dash 3.8s linear infinite;
+}
+.pitch-route .pass-pulse{
+  filter:drop-shadow(0 0 2px #e5c8f7) drop-shadow(0 0 5px rgba(201,145,230,.9));
+}
+.pitch-route .pass-pulse-halo{
+  filter:drop-shadow(0 0 3px rgba(218,177,241,.85));
+}
+.player-b{
+  isolation:isolate;
+}
+.player-b::after{
+  content:"";
+  position:absolute;inset:-8px;border:1px solid rgba(230,199,249,.72);
+  border-radius:50%;opacity:0;pointer-events:none;
+  animation:receiver-pulse 4.6s ease-out infinite;
+}
+@keyframes receiver-pulse{
+  0%,58%{transform:scale(.72);opacity:0}
+  72%{opacity:.75}
+  100%{transform:scale(1.55);opacity:0}
+}
+.pitch-ball{
+  position:relative;
+  isolation:isolate;
+}
+.pitch-ball::before{
+  content:"";position:absolute;z-index:-1;inset:-9px;
+  border:1px solid rgba(218,181,240,.5);border-radius:50%;
+  animation:center-ripple 2.8s ease-out infinite;
+}
+@keyframes center-ripple{
+  0%{transform:scale(.82);opacity:.65}
+  100%{transform:scale(1.48);opacity:0}
+}
+.matchday-platform{
+  transition:transform .28s ease,border-color .28s ease;
+}
+@media(hover:hover){
+  .matchday-platform:hover{transform:translateY(-2px)}
+}
+@media(max-width:700px){
+  .pitch-route .pass-pulse{filter:drop-shadow(0 0 2px #e5c8f7) drop-shadow(0 0 3px rgba(201,145,230,.8))}
+}
+@media(prefers-reduced-motion:reduce){
+  .pitch-route .pass-pulse,.pitch-route .pass-pulse-halo{display:none}
+  .player-b::after,.pitch-ball::before{animation:none!important}
+  .matchday-platform{transition:none}
+}

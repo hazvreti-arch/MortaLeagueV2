@@ -2149,3 +2149,15 @@ input:focus-visible{
   .system-detail-button,.tour-next-button,.primary-button{border:1px solid ButtonText}
   .pitch-player,.opponent-player,.pitch-ball{forced-color-adjust:auto}
 }
+
+
+/* CSP-safe dynamic states */
+body.modal-open{overflow:hidden!important}
+#tour-progress-fill[data-progress="1"]{width:25%}
+#tour-progress-fill[data-progress="2"]{width:50%}
+#tour-progress-fill[data-progress="3"]{width:75%}
+#tour-progress-fill[data-progress="4"]{width:100%}
+.demo-chat-handle{
+  display:block;margin-top:3px;color:#9d91a7;font-weight:400;
+}
+.demo-post-season{margin-top:14px}

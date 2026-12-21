@@ -4,18 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0910">
-  <meta name="description" content="MortaLeague sistemleri ve lig kuralları.">
-  <meta property="og:title" content="MortaLeague">
-  <meta property="og:description" content="MortaLeague sistemleri ve lig kuralları.">
+  <meta name="color-scheme" content="dark">
+  <meta name="application-name" content="MortaLeague">
+  <meta name="description" content="MortaLeague resmî rehberi: Winner maç simülasyonu, Instagram oyuncu kariyeri, lig sistemleri ve kurallar.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://mortaleague.vercel.app/">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:site_name" content="MortaLeague">
+  <meta property="og:title" content="MortaLeague — Resmî Lig Rehberi">
+  <meta property="og:description" content="Maçlar Winner'da simüle edilir. Oyuncu kariyerleri ve lig hikâyesi Instagram'da şekillenir.">
+  <meta property="og:url" content="https://mortaleague.vercel.app/">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="MortaLeague — Resmî Lig Rehberi">
+  <meta name="twitter:description" content="MortaLeague oyun akışı, sistemleri ve lig kuralları.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=matchday-tactics-20261221">
-  <title>MortaLeague</title>
+  <link rel="stylesheet" href="style.css?v=rulebook-quality-20261221">
+  <title>MortaLeague — Resmî Lig Rehberi</title>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
   <div class="ambient" aria-hidden="true"></div>
 
   <header class="site-header">
@@ -135,7 +148,7 @@
   </footer>
 
   <div class="system-detail-backdrop" id="system-detail-backdrop" hidden>
-    <section class="system-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="system-detail-title" tabindex="-1">
+    <section class="system-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="system-detail-title" aria-describedby="system-detail-intro" tabindex="-1">
       <div class="detail-top">
         <div class="detail-meta"><span class="system-detail-number" id="system-detail-number">01</span><span class="detail-overline">MORTALLEAGUE / SYSTEM DETAIL</span></div>
         <button type="button" class="system-detail-close" id="system-detail-close" aria-label="Detay penceresini kapat">×</button>
@@ -185,6 +198,8 @@
     </section>
   </div>
 
-  <script src="app.js?v=matchday-tactics-20261221"></script>
+  <noscript><p class="noscript-message">MortaLeague rehberini görüntülemek için tarayıcında JavaScript etkin olmalı.</p></noscript>
+  <script src="app.js?v=rulebook-quality-20261221" defer></script>
+  <script src="pwa.js?v=rulebook-quality-20261221" defer></script>
 </body>
 </html>

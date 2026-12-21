@@ -231,3 +231,103 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape" && !systemBackdrop.h
 
   showPage(window.location.hash.slice(1) || "home", false);
 })();
+
+
+/* Animated introduction to the Instagram-based MortaLeague roleplay format. */
+(() => {
+  const backdrop = document.getElementById("league-tour-backdrop");
+  const openButton = document.getElementById("league-tour-open");
+  const closeButton = document.getElementById("league-tour-close");
+  const previousButton = document.getElementById("tour-prev");
+  const nextButton = document.getElementById("tour-next");
+  if (!backdrop || !openButton || !closeButton || !previousButton || !nextButton) return;
+
+  const steps = [
+    {
+      kicker:"01 · OYUNCU OL",
+      title:"Lige kendi oyuncu hesabınla katıl.",
+      description:"MortaLeague, Instagram üzerinden yürüyen bir futbol rol yapma ligidir. Önce canlandıracağın futbolcu için bir Instagram hesabı oluşturur, profilini ligdeki oyuncun olarak düzenlersin.",
+      highlight:"Burada gerçek bir futbolcu kariyeri canlandırırsın. Profilin, paylaşımların ve ligdeki kimliğin oyuncunu temsil eder.",
+      visual:`<div class="tour-scene"><div class="demo-phone"><div class="demo-topbar"><strong>Instagram</strong><span>♡　＋　☰</span></div><div class="demo-profile-head"><div class="demo-avatar">ML</div><div class="demo-profile-stats"><div><b>12</b><small>Gönderi</small></div><div><b>840</b><small>Takipçi</small></div><div><b>210</b><small>Takip</small></div></div></div><div class="demo-userline"><b>@ornek.oyuncu</b><p>⚽ Profesyonel futbolcu<br>🏟️ MortaLeague oyuncusu<br>📍 Yeni kariyer, yeni hedefler</p><span class="demo-tag">OYUNCU PROFİLİ</span></div><div class="demo-post"><div class="demo-post-head"><span class="demo-mini-avatar">ML</span>@ornek.oyuncu</div><div class="demo-post-art"><div><b>NEW SEASON</b><small>MY MORTALEAGUE JOURNEY</small></div></div><div class="demo-post-foot">Yeni sezon başlıyor. Hedef belli. ⚽</div></div></div></div>`
+    },
+    {
+      kicker:"02 · KULÜBÜNÜ SEÇ",
+      title:"Bir kulüple anlaş ve sözleşmeni yap.",
+      description:"Kulüplerle Instagram üzerinden iletişim kurarsın. Transfer şartları konuşulur, anlaşma sağlandığında oyuncu ile kulüp arasında sözleşme yapılır.",
+      highlight:"Sözleşme, oyuncunun hangi kulüpte kariyerine devam ettiğini belirler. Transfer ve sözleşme kuralları MortaLeague sistemlerinde açıklanır.",
+      visual:`<div class="tour-scene"><div class="demo-chat"><div class="demo-chat-head"><span class="demo-mini-avatar">FC</span><div>Kulüp Yönetimi<small style="display:block;margin-top:3px;color:#9d91a7;font-weight:400">@kulup_yonetimi</small></div></div><div class="demo-chat-messages"><div class="demo-bubble left"><small>KULÜP YÖNETİMİ</small>Merhaba! Seni takımımızda görmek istiyoruz. Transfer şartlarını konuşalım.</div><div class="demo-bubble right"><small>@ORNEK.OYUNCU</small>Teklifinizi değerlendirelim. Sözleşme detaylarını gönderin.</div><div class="demo-bubble left"><small>KULÜP YÖNETİMİ</small>Teklifimiz hazır. Sözleşme süresi ve oyuncu şartları burada.</div></div><div class="demo-contract"><strong>✦ OYUNCU SÖZLEŞMESİ</strong><span>Kulüp: Örnek FC<br>Oyuncu: @ornek.oyuncu<br>Süre: En az 1 yıl<br>Durum: Tarafların onayı bekleniyor</span></div></div></div>`
+    },
+    {
+      kicker:"03 · MAÇLARA ÇIK",
+      title:"Maçlar Winner'da simüle edilir.",
+      description:"Lig maçları Winner üzerinden simüle edilir. Ortaya çıkan skor ve oyuncu performansları, Instagram'daki lig paylaşımlarına ve grup akışına taşınır.",
+      highlight:"Örnek bir maç simülasyonu: skor, gol ve asist katkıları belirlenir. Ardından sonuç lig topluluğunda paylaşılır.",
+      visual:`<div class="tour-scene"><div class="demo-winner"><div class="demo-winner-head"><span>WINNER · MAÇ SİMÜLASYONU</span><span class="demo-live">● TAMAMLANDI</span></div><div class="demo-score"><div class="demo-team"><b>MORTA<br>FC</b><small>EV SAHİBİ</small></div><strong>2 : 1</strong><div class="demo-team"><b>RAKİP<br>FC</b><small>DEPLASMAN</small></div></div><div class="demo-timeline"><div class="demo-event"><i></i><b>23'</b> @ornek.oyuncu · Gol</div><div class="demo-event"><i></i><b>51'</b> Rakip FC · Gol</div><div class="demo-event"><i></i><b>78'</b> Takım arkadaşı · Gol</div></div><div class="demo-winner-post"><b>INSTAGRAM GRUBU</b><br>MortaLeague maç sonucu ve oyuncu katkıları paylaşıldı.</div></div></div>`
+    },
+    {
+      kicker:"04 · KARİYERİNİ İLERLET",
+      title:"Her sezon kariyerine yeni şeyler katar.",
+      description:"Gol, asist, maç performansı ve sezon başarıların oyuncu kariyerinin parçası olur. Paylaşımlarını ve gelişimini Instagram gönderileriyle takip eder, kulüp ve lig grubunda görünür hale getirirsin.",
+      highlight:"Maaş, oyuncu değeri, transfer, kiralama ve sadakat gibi konular lig kurallarına göre ilerler. Tüm ayrıntılar Sistemler bölümünde yer alır.",
+      visual:`<div class="tour-scene"><div class="demo-career"><div class="demo-career-head"><div class="demo-career-avatar">ML</div><div><b>@ornek.oyuncu</b><small>ÖRNEK FC · OYUNCU KARNESİ</small></div></div><div class="demo-career-stats"><div class="demo-career-stat"><strong>12</strong><small>GOL</small></div><div class="demo-career-stat"><strong>7</strong><small>ASİST</small></div><div class="demo-career-stat"><strong>01</strong><small>SEZON</small></div></div><div class="demo-career-bar"><span></span></div><div class="demo-career-caption"><span>KARİYER İLERLEMESİ</span><span>SEZON BOYUNCA</span></div><div class="demo-post" style="margin-top:14px"><div class="demo-post-head"><span class="demo-mini-avatar">ML</span>MORTALEAGUE · SEZON ÖZETİ</div><div class="demo-post-foot">Performansını paylaş. Kariyerini geliştir. Yeni sezon için hedefini belirle.</div></div></div></div>`
+    }
+  ];
+
+  let current = 0;
+  let previousFocus = null;
+  let previousOverflow = "";
+
+  const render = () => {
+    const step = steps[current];
+    document.getElementById("tour-kicker").textContent = step.kicker;
+    document.getElementById("tour-title").textContent = step.title;
+    document.getElementById("tour-description").textContent = step.description;
+    document.getElementById("tour-highlight").textContent = step.highlight;
+    document.getElementById("tour-visual").innerHTML = step.visual;
+    document.getElementById("tour-step-count").textContent = `${String(current+1).padStart(2,"0")} / ${String(steps.length).padStart(2,"0")}`;
+    document.getElementById("tour-progress-fill").style.width = `${((current+1)/steps.length)*100}%`;
+    document.getElementById("tour-dots").innerHTML = steps.map((item,index) => `<button type="button" class="tour-dot${index===current?" active":""}" data-tour-go="${index}" aria-label="${index+1}. adıma git" ${index===current?'aria-current="step"':""}></button>`).join("");
+    previousButton.disabled = current === 0;
+    nextButton.innerHTML = current === steps.length-1 ? "Rehberi bitir <span>✓</span>" : "Sonraki adım <span>→</span>";
+  };
+
+  const open = () => {
+    previousFocus = document.activeElement;
+    previousOverflow = document.body.style.overflow;
+    current = 0;
+    render();
+    backdrop.hidden = false;
+    document.body.style.overflow = "hidden";
+    closeButton.focus({preventScroll:true});
+  };
+
+  const close = () => {
+    backdrop.hidden = true;
+    document.body.style.overflow = previousOverflow;
+    if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus({preventScroll:true});
+  };
+
+  const move = (delta) => {
+    const next = current + delta;
+    if (next < 0) return;
+    if (next >= steps.length) { close(); return; }
+    current = next;
+    render();
+  };
+
+  openButton.addEventListener("click", open);
+  closeButton.addEventListener("click", close);
+  previousButton.addEventListener("click", () => move(-1));
+  nextButton.addEventListener("click", () => move(1));
+  backdrop.addEventListener("click", (event) => {
+    if (event.target === backdrop) close();
+    const dot = event.target.closest("[data-tour-go]");
+    if (dot) { current = Number(dot.dataset.tourGo); render(); }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (backdrop.hidden) return;
+    if (event.key === "Escape") close();
+    if (event.key === "ArrowRight") move(1);
+    if (event.key === "ArrowLeft") move(-1);
+  });
+})();

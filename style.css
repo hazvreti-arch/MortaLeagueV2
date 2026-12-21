@@ -2161,3 +2161,49 @@ body.modal-open{overflow:hidden!important}
   display:block;margin-top:3px;color:#9d91a7;font-weight:400;
 }
 .demo-post-season{margin-top:14px}
+
+
+/* Branded not-found page */
+.not-found-page{
+  width:min(900px,calc(100% - 40px));
+  min-height:calc(100svh - 145px);
+  display:grid;place-items:center;
+  margin:0 auto;padding:50px 0;
+}
+.not-found-card{
+  width:min(100%,620px);position:relative;overflow:hidden;
+  padding:clamp(28px,6vw,56px);
+  border:1px solid rgba(213,190,235,.16);border-radius:22px;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(146,98,174,.14),transparent 48%),
+    linear-gradient(145deg,#1a1521,#100d16);
+  box-shadow:0 28px 85px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.045);
+}
+.not-found-code{
+  display:inline-flex;align-items:center;gap:9px;
+  color:#bd96d6;font:700 9px "Orbitron",sans-serif;letter-spacing:2px;
+}
+.not-found-code::before{content:"";width:7px;height:7px;border-radius:50%;background:#bd96d6;box-shadow:0 0 12px #bd96d6}
+.not-found-card h1{
+  margin:18px 0 12px;color:#f5eff8;
+  font:700 clamp(36px,8vw,68px)/.98 "Space Grotesk",sans-serif;
+  letter-spacing:-3px;
+}
+.not-found-card p{max-width:460px;color:#a99fb0;font-size:14px;line-height:1.8}
+.not-found-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.not-found-actions a{
+  min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+  padding:0 16px;border:1px solid rgba(205,174,225,.2);border-radius:9px;
+  background:rgba(255,255,255,.035);color:#e8d9f0;
+  font-size:11px;font-weight:700;text-decoration:none;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.not-found-actions a:first-child{
+  border-color:rgba(207,165,234,.42);
+  background:linear-gradient(135deg,#9b6cba,#70468a);
+}
+.not-found-actions a:hover{transform:translateY(-2px);border-color:rgba(205,174,225,.42)}
+@media(max-width:500px){
+  .not-found-page{width:calc(100% - 28px);min-height:calc(100svh - 130px)}
+  .not-found-card{border-radius:16px}
+}

@@ -64,20 +64,22 @@ self.addEventListener("fetch", event => {
   }
 
   if (!STATIC_PATHS.has(url.pathname)) return;
-  event.respondWith((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(request);
-    const update = fetch(request).then(response => {
-      if (response && response.ok && response.type !== "opaque") {
-        cache.put(request, response.clone());
-      }
-      return response;
-    }).catch(() => null);
 
-    if (cached) {
-      event.waitUntil(update);
-      return cached;
+  const cachePromise = caches.open(CACHE_NAME);
+  const updatePromise = cachePromise.then(async cache => {
+    const response = await fetch(request);
+    if (response && response.ok && response.type !== "opaque") {
+      await cache.put(request, response.clone());
     }
-    return (await update) || Response.error();
+    return response;
+  }).catch(() => null);
+
+  // Extend the event lifetime synchronously; the cached response can render immediately.
+  event.waitUntil(updatePromise.then(() => undefined));
+  event.respondWith((async () => {
+    const cache = await cachePromise;
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    return (await updatePromise) || Response.error();
   })());
 });

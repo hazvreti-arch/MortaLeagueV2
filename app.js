@@ -41,6 +41,7 @@ const systems=[
 "Ballon D’or: 2.500.000€.",
 "Golden Boy: 1.500.000€.",
 "Golden Boot: 1.000.000€.",
+"Asist Kralı: 1.000.000€.",
 "Best Teknik Direktör: 1.000.000€.",
 "Best Mevki: 1.000.000€.",
 "Best 11: 500.000€."

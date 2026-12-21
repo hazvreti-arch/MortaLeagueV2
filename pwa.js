@@ -3,7 +3,7 @@
   if (!("serviceWorker" in navigator) || location.protocol !== "https:") return;
 
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/service-worker.js?v=journey-20261222", {
+    navigator.serviceWorker.register("/service-worker.js?v=mobile-20261222", {
       scope: "/",
       updateViaCache: "none"
     }).catch(error => {

@@ -4,6 +4,7 @@ const SHELL_ASSETS = [
   "/",
   "/index.html",
   "/offline.html",
+  "/offline.css",
   "/style.css?v=rulebook-quality-20261221",
   "/app.js?v=rulebook-quality-20261221",
   "/pwa.js?v=rulebook-quality-20261221",
@@ -13,7 +14,7 @@ const SHELL_ASSETS = [
   "/icon-512.png"
 ];
 const STATIC_PATHS = new Set([
-  "/style.css", "/app.js", "/pwa.js", "/manifest.webmanifest",
+  "/style.css", "/app.js", "/pwa.js", "/offline.css", "/manifest.webmanifest",
   "/favicon.svg", "/icon-192.png", "/icon-512.png"
 ]);
 

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=matchday-flight-20261221">
+  <link rel="stylesheet" href="style.css?v=matchday-sequence-20261221">
   <title>MortaLeague</title>
 </head>
 <body>
@@ -52,8 +52,13 @@
         </div>
       </div>
 
-      <aside class="home-emblem matchday-art" aria-label="MortaLeague maç günü görseli">
+      <aside class="home-emblem matchday-art" aria-label="MortaLeague canlı taktik animasyonu">
         <div class="matchday-topline"><span><i></i> MORTALLEAGUE / MATCHDAY</span><span>THE GAME IS YOURS</span></div>
+        <div class="matchday-scoreboard">
+          <div class="score-team score-home"><span class="score-crest">ML</span><b>MORTA FC</b></div>
+          <div class="score-center"><small>ÖRNEK MAÇ · DEMO</small><strong>2 <i>:</i> 1</strong><span>72:18 <em>●</em></span></div>
+          <div class="score-team score-away"><b>RIVAL FC</b><span class="score-crest">RF</span></div>
+        </div>
         <div class="matchday-stage">
           <div class="stadium-glow"></div>
           <div class="pitch-frame">
@@ -61,25 +66,37 @@
             <div class="pitch-box pitch-box-top"></div><div class="pitch-box pitch-box-bottom"></div>
             <div class="pitch-smallbox pitch-smallbox-top"></div><div class="pitch-smallbox pitch-smallbox-bottom"></div>
             <div class="pitch-spot pitch-spot-top"></div><div class="pitch-spot pitch-spot-bottom"></div>
+            <div class="pitch-arc pitch-arc-top"></div><div class="pitch-arc pitch-arc-bottom"></div>
+            <div class="pitch-corner pitch-corner-tl"></div><div class="pitch-corner pitch-corner-tr"></div>
+            <div class="pitch-corner pitch-corner-bl"></div><div class="pitch-corner pitch-corner-br"></div>
             <div class="pitch-player player-a">9</div><div class="pitch-player player-b">7</div>
             <div class="pitch-player player-c">10</div><div class="pitch-player player-d">11</div>
             <div class="pitch-player player-e">6</div><div class="pitch-player player-f">8</div>
-            <div class="pitch-route" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
-              <path class="pass-trail" d="M53 53 C60 48 64 38 69 28"></path>
-              <path class="route-arrow" d="M66 29 L69 27 L70 32"></path>
-              <circle class="pass-pulse" r="1.35" fill="#f4eaff">
-                <animateMotion dur="4.6s" repeatCount="indefinite" path="M53 53 C60 48 64 38 69 28"/>
-                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.78;1" dur="4.6s" repeatCount="indefinite"/>
-              </circle>
-              <circle class="pass-pulse-halo" r="3.1" fill="none" stroke="#dcb8f2" stroke-width=".42">
-                <animateMotion dur="4.6s" repeatCount="indefinite" path="M53 53 C60 48 64 38 69 28"/>
-                <animate attributeName="opacity" values="0;.55;.45;0" keyTimes="0;0.12;0.78;1" dur="4.6s" repeatCount="indefinite"/>
-              </circle>
-            </svg></div>
-            <div class="pitch-ball" role="img" aria-label="Futbol topu"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="#f2edf5" stroke="#d8c7e3" stroke-width="1.3"/><path d="M26 16.5 33.6 22 30.7 30.6h-9.4L18.4 22Z" fill="#44334f" stroke="#44334f" stroke-width="1"/><path d="m26 16.5-.2-10.1M33.6 22l10.1-3.2M30.7 30.6l5.7 9.1M21.3 30.6l-5.8 9.1M18.4 22 8.6 18.8" fill="none" stroke="#55445f" stroke-width="2.4" stroke-linecap="round"/><path d="m8.6 18.8 7.3-8 9.9-4.4m17.9 10.4-1.6-10.3-9.4-4.2M36.4 39.7l-8.8 5.7-6.3-5.7M15.5 39.7l-7.4-2.1-1.7-10.8" fill="none" stroke="#776982" stroke-width="1.7" stroke-linecap="round" opacity=".8"/><ellipse cx="18" cy="13" rx="7" ry="3" fill="#fff" opacity=".26" transform="rotate(-35 18 13)"/></svg></div>
+            <div class="opponent-player opponent-a">4</div><div class="opponent-player opponent-b">5</div>
+            <div class="opponent-player opponent-c">3</div>
+            <div class="pitch-route" aria-hidden="true">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path class="pass-path pass-path-one" d="M49 39 C56 34 63 31 69 28"></path>
+                <path class="pass-path pass-path-two" d="M69 28 C58 19 42 14 27 17"></path>
+                <path class="pass-path pass-path-three" d="M27 17 C16 31 13 47 18 60"></path>
+                <path class="pass-path pass-path-four" d="M18 60 C27 68 36 76 45 78"></path>
+                <path class="pass-path pass-path-five" d="M45 78 C55 75 64 70 70 68"></path>
+                <path class="pass-path pass-path-six" d="M70 68 C69 53 61 43 49 39"></path>
+                <circle class="pass-target target-one" cx="69" cy="28" r="3"></circle>
+                <circle class="pass-target target-two" cx="27" cy="17" r="3"></circle>
+                <circle class="pass-target target-three" cx="45" cy="78" r="3"></circle>
+                <circle class="match-ball-halo" r="2.2">
+                  <animateMotion dur="12s" repeatCount="indefinite" path="M49 39 C56 34 63 31 69 28 C58 19 42 14 27 17 C16 31 13 47 18 60 C27 68 36 76 45 78 C55 75 64 70 70 68 C69 53 61 43 49 39"/>
+                </circle>
+                <circle class="match-ball" r="1.05">
+                  <animateMotion dur="12s" repeatCount="indefinite" path="M49 39 C56 34 63 31 69 28 C58 19 42 14 27 17 C16 31 13 47 18 60 C27 68 36 76 45 78 C55 75 64 70 70 68 C69 53 61 43 49 39"/>
+                </circle>
+              </svg>
+            </div>
             <div class="pitch-scanline"></div>
+            <div class="pitch-possession"><span>TOPA SAHİP OLMA</span><b>64%</b><i><em></em></i></div>
           </div>
-          <div class="matchday-side-label"><span>90:00</span><b>YOUR<br>LEGACY</b><span>EST. 2026</span></div>
+          <div class="matchday-side-label"><span>72:18</span><b>ATTACK<br>PHASE</b><span>DEMO</span></div>
         </div>
         <div class="matchday-bottom">
           <div class="matchday-platform"><span class="platform-symbol winner-symbol">W</span><div><small>MAÇ SİMÜLASYONU</small><b>WINNER</b></div><span class="platform-arrow">↗</span></div>
@@ -168,6 +185,6 @@
     </section>
   </div>
 
-  <script src="app.js?v=matchday-flight-20261221"></script>
+  <script src="app.js?v=matchday-sequence-20261221"></script>
 </body>
 </html>

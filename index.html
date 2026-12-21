@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=matchday-premium-20261221">
+  <link rel="stylesheet" href="style.css?v=matchday-motion-20261221">
   <title>MortaLeague</title>
 </head>
 <body>
@@ -64,7 +64,18 @@
             <div class="pitch-player player-a">9</div><div class="pitch-player player-b">7</div>
             <div class="pitch-player player-c">10</div><div class="pitch-player player-d">11</div>
             <div class="pitch-player player-e">6</div><div class="pitch-player player-f">8</div>
-            <div class="pitch-route" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M53 53 C60 48 64 38 69 28"></path><path class="route-arrow" d="M66 29 L69 27 L70 32"></path></svg></div>
+            <div class="pitch-route" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path class="pass-trail" d="M53 53 C60 48 64 38 69 28"></path>
+              <path class="route-arrow" d="M66 29 L69 27 L70 32"></path>
+              <circle class="pass-pulse" r="1.35" fill="#f4eaff">
+                <animateMotion dur="4.6s" repeatCount="indefinite" path="M53 53 C60 48 64 38 69 28"/>
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.78;1" dur="4.6s" repeatCount="indefinite"/>
+              </circle>
+              <circle class="pass-pulse-halo" r="3.1" fill="none" stroke="#dcb8f2" stroke-width=".42">
+                <animateMotion dur="4.6s" repeatCount="indefinite" path="M53 53 C60 48 64 38 69 28"/>
+                <animate attributeName="opacity" values="0;.55;.45;0" keyTimes="0;0.12;0.78;1" dur="4.6s" repeatCount="indefinite"/>
+              </circle>
+            </svg></div>
             <div class="pitch-ball" role="img" aria-label="Futbol topu"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="#f2edf5" stroke="#d8c7e3" stroke-width="1.3"/><path d="M26 16.5 33.6 22 30.7 30.6h-9.4L18.4 22Z" fill="#44334f" stroke="#44334f" stroke-width="1"/><path d="m26 16.5-.2-10.1M33.6 22l10.1-3.2M30.7 30.6l5.7 9.1M21.3 30.6l-5.8 9.1M18.4 22 8.6 18.8" fill="none" stroke="#55445f" stroke-width="2.4" stroke-linecap="round"/><path d="m8.6 18.8 7.3-8 9.9-4.4m17.9 10.4-1.6-10.3-9.4-4.2M36.4 39.7l-8.8 5.7-6.3-5.7M15.5 39.7l-7.4-2.1-1.7-10.8" fill="none" stroke="#776982" stroke-width="1.7" stroke-linecap="round" opacity=".8"/><ellipse cx="18" cy="13" rx="7" ry="3" fill="#fff" opacity=".26" transform="rotate(-35 18 13)"/></svg></div>
             <div class="pitch-scanline"></div>
           </div>
@@ -157,6 +168,6 @@
     </section>
   </div>
 
-  <script src="app.js?v=matchday-premium-20261221"></script>
+  <script src="app.js?v=matchday-motion-20261221"></script>
 </body>
 </html>

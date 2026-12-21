@@ -1,23 +1,61 @@
 {
-  "id": "/?app=mortaleague",
-  "name": "MortaLeague — Futbol Topluluğu",
+  "id": "/?app=mortaleague-rulebook",
+  "name": "MortaLeague — Resmî Lig Rehberi",
   "short_name": "MortaLeague",
-  "description": "MortaLeague futbol topluluğu: oyuncular, özel mesajlar ve futbol içerikleri.",
+  "description": "MortaLeague oyun akışı, sistemleri ve lig kuralları için resmî rehber.",
   "lang": "tr-TR",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
-  "background_color": "#08040d",
-  "theme_color": "#08040d",
-  "categories": ["sports", "social"],
+  "background_color": "#09080d",
+  "theme_color": "#0b0910",
+  "categories": [
+    "sports",
+    "entertainment"
+  ],
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Oyuncuları keşfet", "short_name": "Oyuncular", "url": "/?page=players", "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
-    { "name": "Özel mesajlar", "short_name": "Mesajlar", "url": "/?page=messages", "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+    {
+      "name": "Sistemleri görüntüle",
+      "short_name": "Sistemler",
+      "url": "/#systems",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Ana sayfa",
+      "short_name": "Ana sayfa",
+      "url": "/#home",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

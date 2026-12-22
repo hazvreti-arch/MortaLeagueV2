@@ -327,8 +327,43 @@ document.addEventListener("keydown", event => {
   const allowedPages = new Set(["home", "systems"]);
   const pageButtons = [...document.querySelectorAll("[data-page]")];
   const pages = [...document.querySelectorAll(".page[id^='page-']")];
+  const header = document.querySelector(".site-header");
+  const nav = document.getElementById("main-navigation");
+  const navToggle = document.getElementById("nav-toggle");
+
+  function closeNav(restoreFocus = false) {
+    header?.classList.remove("menu-open");
+    navToggle?.setAttribute("aria-expanded", "false");
+    navToggle?.setAttribute("aria-label", "Menüyü aç");
+    if (restoreFocus) navToggle?.focus({ preventScroll: true });
+  }
+
+  navToggle?.addEventListener("click", () => {
+    const isOpen = header?.classList.toggle("menu-open") ?? false;
+    navToggle.setAttribute("aria-expanded", String(isOpen));
+    navToggle.setAttribute("aria-label", isOpen ? "Menüyü kapat" : "Menüyü aç");
+  });
+
+  nav?.addEventListener("click", event => {
+    if (event.target.closest("[data-page]")) closeNav();
+  });
+
+  document.addEventListener("pointerdown", event => {
+    if (header && !header.contains(event.target)) closeNav();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && header?.classList.contains("menu-open")) {
+      closeNav(true);
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 700) closeNav();
+  }, { passive: true });
 
   function showPage(name, updateHistory = true) {
+    closeNav();
     if (!allowedPages.has(name)) name = "home";
     pages.forEach(page => {
       const active = page.id === "page-" + name;

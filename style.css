@@ -2649,8 +2649,8 @@ body {
 .system-card:nth-child(5) { animation-delay: .14s; }
 .system-card:nth-child(6) { animation-delay: .175s; }
 @keyframes card-arrive {
-  from { opacity: 0; transform: translateY(9px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .primary-button, .tour-trigger, .system-detail-button, .system-detail-close, .tour-close, .tour-next-button, .tour-back-button {
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease, color .2s ease, filter .2s ease;

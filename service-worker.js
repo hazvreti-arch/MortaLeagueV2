@@ -1,13 +1,13 @@
 /* MortaLeague offline shell. Authenticated/API data is never cached. */
-const CACHE_NAME = "mortaleague-shell-20261222-v11";
+const CACHE_NAME = "mortaleague-shell-20261223-v12";
 const SHELL_ASSETS = [
   "/",
   "/index.html",
   "/offline.html",
   "/offline.css",
-  "/style.css?v=loyalty4seasons-20261222",
-  "/app.js?v=loyalty4seasons-20261222",
-  "/pwa.js?v=loyalty4seasons-20261222",
+  "/style.css?v=visual-refresh-20261223",
+  "/app.js?v=visual-refresh-20261223",
+  "/pwa.js?v=visual-refresh-20261223",
   "/manifest.webmanifest",
   "/favicon.svg",
   "/icon-192.png",

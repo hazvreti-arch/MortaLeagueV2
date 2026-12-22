@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=loyalty4seasons-20261222">
+  <link rel="stylesheet" href="style.css?v=visual-refresh-20261223">
   <title>MortaLeague — Resmî Lig Rehberi</title>
 </head>
 <body>
@@ -45,9 +45,18 @@
         <span class="brand-name">MORTALLEAGUE</span>
       </a>
 
-      <nav class="nav" aria-label="Ana gezinme">
-        <button class="active" type="button" data-page="home" aria-current="page">Ana Sayfa</button>
-        <button type="button" data-page="systems">Sistemler</button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Menüyü aç">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="main-navigation" aria-label="Ana gezinme">
+        <button class="active" type="button" data-page="home" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Ana Sayfa</span>
+        </button>
+        <button type="button" data-page="systems">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Sistemler</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -204,7 +213,7 @@
   </div>
 
   <noscript><p class="noscript-message">MortaLeague rehberini görüntülemek için tarayıcında JavaScript etkin olmalı.</p></noscript>
-  <script src="app.js?v=bio-step10-20261222" defer></script>
-  <script src="pwa.js?v=clean2-20261222" defer></script>
+  <script src="app.js?v=visual-refresh-20261223" defer></script>
+  <script src="pwa.js?v=visual-refresh-20261223" defer></script>
 </body>
 </html>

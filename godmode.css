@@ -630,3 +630,107 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Consent-first analytics: no third-party script is requested before acceptance. */
+.privacy-settings-link {
+  border: 0;
+  padding: 5px 0;
+  background: transparent;
+  color: #a99b7a;
+  font: 700 7px "Space Grotesk", sans-serif;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+.privacy-settings-link:hover { color: var(--king-gold-hot); }
+.privacy-banner[hidden] { display: none !important; }
+.privacy-banner {
+  position: fixed;
+  z-index: 110;
+  left: max(18px, env(safe-area-inset-left));
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: 42px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 18px;
+  max-width: 920px;
+  margin-left: auto;
+  padding: 19px 20px;
+  border: 1px solid rgba(226,193,127,.34);
+  border-radius: 17px;
+  background: rgba(9,14,13,.97);
+  box-shadow: 0 24px 80px rgba(0,0,0,.62), inset 0 1px rgba(255,255,255,.05), 0 0 36px rgba(167,125,226,.09);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+.privacy-banner-mark {
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border: 1px solid rgba(226,193,127,.45);
+  border-radius: 13px;
+  color: var(--king-gold);
+  background: linear-gradient(145deg, rgba(226,193,127,.13), rgba(167,125,226,.08));
+  font: 800 16px "Orbitron", sans-serif;
+}
+.privacy-banner-copy { min-width: 0; }
+.privacy-banner-kicker {
+  color: var(--king-gold);
+  font: 800 7px "Space Grotesk", sans-serif;
+  letter-spacing: 1.6px;
+}
+.privacy-banner-copy h2 {
+  margin: 4px 0 3px;
+  color: #f0f1e9;
+  font: 800 13px "Orbitron", sans-serif;
+  letter-spacing: .3px;
+}
+.privacy-banner-copy p {
+  margin: 0;
+  max-width: 74ch;
+  color: #aab5ad;
+  font: 400 10px/1.65 "DM Sans", sans-serif;
+}
+.privacy-banner-copy small {
+  display: block;
+  margin-top: 5px;
+  color: #718078;
+  font: 600 8px "Space Grotesk", sans-serif;
+}
+.privacy-banner-actions { display: grid; gap: 7px; min-width: 108px; }
+.privacy-banner-actions button {
+  min-height: 35px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font: 800 8px "Space Grotesk", sans-serif;
+  letter-spacing: .9px;
+  cursor: pointer;
+}
+.privacy-accept {
+  border: 1px solid rgba(242,220,169,.76);
+  color: #171a15;
+  background: linear-gradient(120deg, #f0dba8, #c4a36d);
+}
+.privacy-accept span { padding-left: 8px; font-size: 13px; }
+.privacy-reject {
+  border: 1px solid rgba(220,230,223,.16);
+  color: #c2ccc4;
+  background: rgba(255,255,255,.035);
+}
+.privacy-accept:hover, .privacy-reject:hover { filter: brightness(1.08); }
+@media (max-width: 620px) {
+  .privacy-banner {
+    left: max(10px, env(safe-area-inset-left));
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(10px, env(safe-area-inset-bottom));
+    grid-template-columns: 30px minmax(0,1fr);
+    gap: 10px;
+    padding: 14px;
+    border-radius: 14px;
+  }
+  .privacy-banner-mark { width: 30px; height: 30px; border-radius: 9px; font-size: 12px; align-self: start; }
+  .privacy-banner-copy h2 { font-size: 11px; }
+  .privacy-banner-copy p { font-size: 9px; line-height: 1.55; }
+  .privacy-banner-copy small { font-size: 7px; }
+  .privacy-banner-actions { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .privacy-banner-actions button { min-height: 39px; }
+}

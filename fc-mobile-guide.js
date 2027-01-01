@@ -105,6 +105,8 @@ const updateSpotlight=()=>{
  const right=Math.max(left,Math.min(viewportWidth,rect.right+pad));
  const bottom=Math.max(top,Math.min(viewportHeight,rect.bottom+pad));
  const width=right-left,height=bottom-top;
+ if(width<=0||height<=0){spotlight.hidden=true;shadeWholeViewport();return;}
+ spotlight.hidden=false;
  spotlight.style.transform="translate3d("+left+"px,"+top+"px,0)";
  spotlight.style.width=width+"px";spotlight.style.height=height+"px";spotlight.hidden=false;
  topScrim.style.transform="translate3d(0,0,0)";

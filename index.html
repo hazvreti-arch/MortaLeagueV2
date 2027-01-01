@@ -274,6 +274,7 @@
   <footer class="site-footer king-footer">
     <span>© 2027 MORTALLEAGUE <i>·</i> THE DARK FOOTBALL ERA</span>
     <span>ONE LEAGUE <i>·</i> TWO WORLDS <i>·</i> YOUR LEGACY</span>
+    <button type="button" class="privacy-settings-link" id="privacy-settings-open">ANALİTİK TERCİHİ</button>
   </footer>
 
   <div class="system-detail-backdrop" id="system-detail-backdrop" hidden>
@@ -327,10 +328,26 @@
     </section>
   </div>
 
+
+  <aside class="privacy-banner" id="privacy-consent-banner" role="dialog" aria-modal="false" aria-labelledby="privacy-consent-title" aria-describedby="privacy-consent-description" hidden>
+    <div class="privacy-banner-mark" aria-hidden="true">M</div>
+    <div class="privacy-banner-copy">
+      <span class="privacy-banner-kicker">YOUR DATA · YOUR CALL</span>
+      <h2 id="privacy-consent-title">analitik tercihin</h2>
+      <p id="privacy-consent-description">kabul edersen yalnızca anonim sayfa görüntüleme ve temel performans ölçümleri gönderilir. tıklama, form içeriği ve oturum kaydı toplanmaz. reddedersen hiçbir analitik kodu yüklenmez.</p>
+      <small id="privacy-consent-status" aria-live="polite">tercihin bu cihazda saklanır</small>
+    </div>
+    <div class="privacy-banner-actions">
+      <button type="button" class="privacy-accept" id="privacy-consent-accept">KABUL ET <span>↗</span></button>
+      <button type="button" class="privacy-reject" id="privacy-consent-reject">REDDET</button>
+    </div>
+  </aside>
+
   <noscript><p class="noscript-message">MortaLeague rehberini görüntülemek için tarayıcında JavaScript etkin olmalı.</p></noscript>
   <script src="app.js?v=godmode-20270101" defer></script>
   <script src="enhancements.js?v=godmode-20270101" defer></script>
   <script src="godmode.js?v=king-thor-20270101" defer></script>
+  <script src="privacy-consent.js?v=king-thor-20270101" defer></script>
   <script src="pwa.js?v=godmode-20270101" defer></script>
 </body>
 </html>

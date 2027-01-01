@@ -408,7 +408,7 @@ document.addEventListener("keydown", event => {
 
   document.addEventListener("keydown", event => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k" &&
-        !document.querySelector(".tour-backdrop:not([hidden]), .system-detail-backdrop:not([hidden])")) {
+        !document.querySelector(".coach-tour-backdrop:not([hidden]), .system-detail-backdrop:not([hidden])")) {
       event.preventDefault();
       systemSearch?.focus();
     }

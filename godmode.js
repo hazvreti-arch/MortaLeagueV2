@@ -78,11 +78,32 @@
     revealTargets.forEach(element => element.classList.add("is-visible"));
   }
 
-  // If a browser does not support SVG's pause controls, CSS still honors reduced motion.
+  // Pause the tactical pitch whenever it is off-screen or the tab is backgrounded.
+  const matchPanel = document.querySelector(".king-match-panel");
+  const hero = document.querySelector(".king-hero");
   const pitch = document.querySelector(".king-match-panel .pitch-route svg");
-  if (pitch && reducedMotion) {
-    try { pitch.pauseAnimations?.(); } catch (_) {}
+  let heroIsVisible = true;
+
+  const syncPitchMotion = () => {
+    const shouldPause = reducedMotion || document.hidden || !heroIsVisible;
+    matchPanel?.classList.toggle("motion-paused", shouldPause);
+    if (!pitch) return;
+    try {
+      if (shouldPause) pitch.pauseAnimations?.();
+      else pitch.unpauseAnimations?.();
+    } catch (_) {}
+  };
+
+  if (hero && "IntersectionObserver" in window) {
+    const pitchVisibilityObserver = new IntersectionObserver(entries => {
+      heroIsVisible = Boolean(entries[0]?.isIntersecting);
+      syncPitchMotion();
+    }, { threshold: 0.05 });
+    pitchVisibilityObserver.observe(hero);
   }
+
+  document.addEventListener("visibilitychange", syncPitchMotion);
+  syncPitchMotion();
 
   // Avoid accidental jumps caused by empty anchors in the new editorial layout.
   document.querySelectorAll('.king-home a[href="#"]').forEach(anchor => {

@@ -1,5 +1,5 @@
 /* MortaLeague offline shell. Authenticated/API data is never cached. */
-const CACHE_NAME = "mortaleague-shell-20270101-academy-stadium-v19";
+const CACHE_NAME = "mortaleague-shell-20270101-fc-coach-v20";
 const SHELL_ASSETS = [
   "/",
   "/index.html",
@@ -13,8 +13,9 @@ const SHELL_ASSETS = [
   "/godmode.css?v=king-thor-20270101",
   "/godmode.js?v=king-thor-20270101",
   "/privacy-consent.js?v=king-thor-20270101",
-  "/academy.js?v=academy-stadium-20270101",
-  "/assets/mbappe-guide.webp",
+  "/coach-tour.css?v=fc-mobile-coach-20270101",
+  "/coach-tour.js?v=fc-mobile-coach-20270101",
+  "/assets/mbappe-coach-side.webp",
   "/manifest.webmanifest",
   "/favicon.svg",
   "/icon-192.png",
@@ -22,7 +23,7 @@ const SHELL_ASSETS = [
 ];
 const STATIC_PATHS = new Set([
   "/style.css", "/app.js", "/pwa.js", "/offline.css", "/manifest.webmanifest",
-  "/favicon.svg", "/icon-192.png", "/icon-512.png", "/enhancements.css", "/enhancements.js", "/godmode.css", "/godmode.js", "/privacy-consent.js", "/academy.js", "/assets/mbappe-guide.webp"
+  "/favicon.svg", "/icon-192.png", "/icon-512.png", "/enhancements.css", "/enhancements.js", "/godmode.css", "/godmode.js", "/privacy-consent.js", "/coach-tour.css", "/coach-tour.js", "/assets/mbappe-coach-side.webp"
 ]);
 
 self.addEventListener("install", event => {

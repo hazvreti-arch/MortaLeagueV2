@@ -40,7 +40,7 @@
 
   const syncMotion = () => {
     const active = !reducedMotion && pageVisible && artVisible && Boolean(art?.getClientRects().length);
-    root.classList.toggle("motion-paused", !active);
+    art?.classList.toggle("motion-paused", !active);
     if (!pitchSvg) return;
     try {
       if (active && typeof pitchSvg.unpauseAnimations === "function") pitchSvg.unpauseAnimations();

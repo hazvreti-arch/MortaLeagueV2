@@ -6,10 +6,15 @@ module.exports = function handler(_request, response) {
 
   const token = process.env.MORTALLEAGUE_POSTHOG_TOKEN;
   const host = process.env.MORTALLEAGUE_POSTHOG_HOST;
+  const tokenPresent = typeof token === "string" && token.length > 0;
+  const hostPresent = typeof host === "string" && host.length > 0;
+  const hostValid = hostPresent && /^https:\/\/[a-z0-9-]+\.i\.posthog\.com$/i.test(host);
 
-  // The browser SDK receives the project's public token only after consent.
-  if (!token || !host || !/^https:\/\/[a-z0-9-]+\.i\.posthog\.com$/i.test(host)) {
-    return response.status(503).json({ enabled: false });
+  if (!tokenPresent || !hostValid) {
+    return response.status(503).json({
+      enabled: false,
+      diagnostic: { tokenPresent, hostPresent, hostValid }
+    });
   }
 
   return response.status(200).json({ enabled: true, token, host });

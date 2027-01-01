@@ -28,7 +28,18 @@ const steps=[
 {page:"home",selector:".king-primary[data-page='systems']",title:"Ligi keşfet",body:"bu buton seni lig kurallarının ve 19 sistemin bulunduğu arenaya götürür. birazdan her tribünü ayrı ayrı açacağız.",tag:"ANA SAYFA / LİG"},
 {page:"home",selector:"#ml-tour-player-start",title:"Oyuncu olarak başla",body:"oyuncu yolculuğuna buradan girersin. profil, kulüp, sözleşme ve maç adımlarını takip ederek lige hazırlanırsın.",tag:"ANA SAYFA / OYUNCU"},
 {page:"home",selector:"#main-navigation .nav-anchor[href='#league-academy']",title:"Akademi",body:"oyuncu olmanın ilk adımlarını burada öğrenirsin. kısa başlangıç rehberi ve ayrıntılı oyuncu rehberi bu bölümde.",tag:"MENÜ / AKADEMİ"},
+{page:"home",selector:"#league-academy .academy-step-tab:nth-child(1)",title:"Profil adımı",body:"ilk sekme oyuncu kimliğini hazırlamanı anlatır. instagram hesabını ve oyuncu profilini burada kurarsın.",tag:"AKADEMİ / 01"},
+{page:"home",selector:"#league-academy .academy-step-tab:nth-child(2)",title:"Kulüp adımı",body:"ikinci sekmede kulüp aramayı, yönetimle görüşmeyi ve teklifleri değerlendirmeyi öğrenirsin.",tag:"AKADEMİ / 02"},
+{page:"home",selector:"#league-academy .academy-step-tab:nth-child(3)",title:"Sözleşme adımı",body:"üçüncü sekme maaş, süre, haklar ve sözleşme şartlarını açıklar. anlaşmadan önce koşulları netleştir.",tag:"AKADEMİ / 03"},
+{page:"home",selector:"#league-academy .academy-step-tab:nth-child(4)",title:"Maç adımı",body:"dördüncü sekmede maç katkılarını, paylaşım düzenini ve kariyer takibini öğrenirsin.",tag:"AKADEMİ / 04"},
+{page:"home",selector:"#academy-step-prev",title:"Geri düğmesi",body:"önceki eğitim adımına dönmek için kullanılır. ilk adımdayken devre dışıdır.",tag:"AKADEMİ / KONTROL"},
+{page:"home",selector:"#academy-step-next",title:"Sonraki adım düğmesi",body:"bir sonraki eğitim adımına geçer. dört adımı sırayla tamamlayabilirsin.",tag:"AKADEMİ / KONTROL"},
+{page:"home",selector:"#academy-open-tour",title:"Ayrıntılı oyuncu rehberi",body:"bu düğme 10 adımlı ayrıntılı oyuncu rehberini açar. profilinden sezon sonu biyografine kadar süreci anlatır.",tag:"AKADEMİ / DETAY"},
 {page:"home",selector:"#main-navigation .nav-anchor[href='#league-economy']",title:"Ekonomi",body:"lig geliri, maç ödülleri ve sponsorluk gibi ekonomik başlıkları buradan takip edersin.",tag:"MENÜ / EKONOMİ"},
+{page:"home",selector:"#league-economy .economy-card:nth-child(1) button",title:"Lig gelirleri",body:"bu kart lig sıralama ve maç gelirlerinin bulunduğu resmî yayın geliri sistemini açar.",tag:"EKONOMİ / 01"},
+{page:"home",selector:"#league-economy .economy-card:nth-child(2) button",title:"Maç ödülleri",body:"galibiyet ve beraberlik gelirlerinin hangi kurallarla hesaplandığını buradan incelersin.",tag:"EKONOMİ / 02"},
+{page:"home",selector:"#league-economy .economy-card:nth-child(3) button",title:"Sponsorluk kuralları",body:"sponsor türleri, imza bonusları, kupa bonusları ve sözleşme şartları burada açıklanır.",tag:"EKONOMİ / 03"},
+{page:"home",selector:"#main-navigation [data-page='systems']",title:"Arena ve sistemler",body:"şimdi ligdeki bütün kuralları göreceğin arenaya geçiyoruz. 19 sistemin her birini tek tek anlatacağım.",tag:"MENÜ / ARENA"},
 {page:"systems",selector:"#system-search",title:"Kural kitabında ara",body:"bir kuralı arıyorsan buraya transfer, maaş, sponsor veya istediğin başka bir kelimeyi yaz. sonuçlar anında filtrelenir.",tag:"ARENA / ARAMA"},
 ...systems.map((item,i)=>({page:"systems",selector:".stadium-system-card:nth-child("+(i+1)+")",title:item[0],body:item[1]+" tribüne dokunarak resmî kural metnini ve ayrıntılarını açabilirsin.",tag:"SİSTEM "+String(i+1).padStart(2,"0")+" / 19",system:i}))
 ];

@@ -14,7 +14,6 @@ const SHELL_ASSETS = [
   "/godmode.js?v=king-thor-20270102",
   "/privacy-consent.js?v=king-thor-20270101",
   "/academy.js?v=academy-stadium-20270101",
-  "/assets/mbappe-guide.webp",
   "/assets/mbappe-guide-hq.webp",
   "/fc-mobile-guide.css",
   "/fc-mobile-guide.js",

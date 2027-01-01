@@ -221,6 +221,7 @@
     previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     setInert(true);
+    setMenu(false);
     backdrop.hidden = false;
     backdrop.classList.add("is-intro");
     spotlight.hidden = true;

@@ -174,7 +174,8 @@ function renderSystems(query = "") {
 
   visible.forEach(system => {
     const card = document.createElement("article");
-    card.className = "system-card";
+    card.className = "system-card stadium-system-card";
+    card.style.setProperty("--stadium-index", String(system.index));
     const top = document.createElement("div");
     top.className = "system-card-top";
     const number = document.createElement("span");
@@ -203,7 +204,7 @@ function renderSystems(query = "") {
     button.dataset.systemDetail = String(system.index);
     button.setAttribute("aria-label", system.title + " detaylarını görüntüle");
     const buttonText = document.createElement("span");
-    buttonText.textContent = "Detayları incele";
+    buttonText.textContent = "TRİBÜNÜ AÇ";
     const arrow = document.createElement("b");
     arrow.setAttribute("aria-hidden", "true");
     arrow.textContent = "↗";

@@ -110,6 +110,7 @@ window.addEventListener("resize",()=>{cancelAnimationFrame(resizeFrame);resizeFr
 window.addEventListener("scroll",()=>{if(!root.hidden)place()},{passive:true});
 document.addEventListener("keydown",e=>{if(root.hidden)return;if(e.key==="Escape"){e.preventDefault();finish()}if(e.key==="ArrowRight"){e.preventDefault();next.click()}if(e.key==="ArrowLeft"){e.preventDefault();prev.click()}});
 document.addEventListener("click",e=>{if(e.target.closest("[data-ml-guide-replay]")){e.preventDefault();open()}});
+$("#ml-tour-player-start")?.addEventListener("click",()=>{if(root.hidden)open()});
 
 try{if(new URLSearchParams(location.search).has("mltour")||!localStorage.getItem(KEY))setTimeout(open,450)}catch{setTimeout(open,700)}
 })();

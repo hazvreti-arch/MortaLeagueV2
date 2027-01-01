@@ -44,7 +44,7 @@ const steps=[
 ...systems.map((item,i)=>({page:"systems",selector:".stadium-system-card:nth-child("+(i+1)+")",title:item[0],body:item[1]+" tribüne dokunarak resmî kural metnini ve ayrıntılarını açabilirsin.",tag:"SİSTEM "+String(i+1).padStart(2,"0")+" / 19",system:i}))
 ];
 const $=(s,r=document)=>r.querySelector(s);
-let current=0,target=null,resizeFrame=0;
+let current=0,target=null,resizeFrame=0,previousScrollBehavior="";
 const root=document.createElement("div");root.id="ml-fc-guide";root.hidden=true;
 root.innerHTML='<div class="ml-fc-spotlight" aria-hidden="true"></div><div class="ml-fc-character" aria-hidden="true"><img src="/assets/mbappe-guide-cutout.webp" alt="" fetchpriority="high"></div><section class="ml-fc-dialog" role="dialog" aria-modal="true" aria-labelledby="ml-fc-title" aria-describedby="ml-fc-body"><div class="ml-fc-top"><span class="ml-fc-brand"><i>M</i> MORTALLEAGUE <small>MBAPPÉ / REHBER</small></span><span id="ml-fc-count">01 / 25</span></div><div class="ml-fc-progress"><i id="ml-fc-progress"></i></div><span class="ml-fc-tag" id="ml-fc-tag">BAŞLANGIÇ</span><h2 id="ml-fc-title">MortaLeague rehberine hoş geldin</h2><p id="ml-fc-body"></p><div class="ml-fc-foot"><button type="button" id="ml-fc-skip">EĞİTİMİ ATLA</button><div><button type="button" id="ml-fc-prev">GERİ</button><button type="button" class="ml-fc-next" id="ml-fc-next">DEVAM ET <b>↗</b></button></div></div></section>';
 document.body.append(root);
@@ -52,7 +52,7 @@ const spotlight=$(".ml-fc-spotlight",root),count=$("#ml-fc-count",root),progress
 const character=$(".ml-fc-character",root),dialog=$(".ml-fc-dialog",root);
 const clearTarget=()=>{if(target)target.classList.remove("ml-fc-target");target=null};
 const page=name=>{const active=$("#page-"+name);if(!active?.classList.contains("active"))document.querySelector("[data-page='"+name+"']")?.click()};
-const locate=async step=>{page(step.page);const header=$(".site-header");const toggle=$("#nav-toggle");if(innerWidth<=700&&header?.classList.contains("menu-open")&&!step.openMenu)toggle?.click();if(innerWidth<=700&&step.openMenu&&!header?.classList.contains("menu-open"))toggle?.click();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const el=$(step.selector);if(!el)return null;el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center",inline:"nearest"});await new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion: reduce)").matches?0:180));return el};
+const locate=async step=>{page(step.page);const header=$(".site-header");const toggle=$("#nav-toggle");if(innerWidth<=700&&header?.classList.contains("menu-open")&&!step.openMenu)toggle?.click();if(innerWidth<=700&&step.openMenu&&!header?.classList.contains("menu-open"))toggle?.click();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const el=$(step.selector);if(!el)return null;el.scrollIntoView({behavior:"auto",block:"center",inline:"nearest"});await new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion: reduce)").matches?0:(step.openMenu?420:180)));return el};
 const place=()=>{
  if(!target||root.hidden)return;
  const r=target.getBoundingClientRect(),pad=8;
@@ -61,12 +61,10 @@ const place=()=>{
  spotlight.style.width=Math.max(24,r.width+pad*2)+"px";
  spotlight.style.height=Math.max(24,r.height+pad*2)+"px";
 
- // Pick a clear corner for the coach so he never covers the highlighted control or dialogue.
  const mobile=innerWidth<=700;
- const cw=Math.min(mobile?innerWidth*.40:innerWidth*.31,mobile?176:390);
- const ch=Math.min(mobile?innerHeight*.32:innerHeight*.60,mobile?300:610);
- const dr=dialog.getBoundingClientRect();
- const gap=mobile?12:24;
+ const cw=Math.min(mobile?innerWidth*.37:innerWidth*.29,mobile?160:360);
+ const ch=Math.min(mobile?innerHeight*.30:innerHeight*.52,mobile?260:520);
+ const dr=dialog.getBoundingClientRect(),gap=mobile?12:24;
  const maxY=Math.max(72,Math.min(innerHeight-ch-8,dr.top-ch-gap));
  const ys=[Math.max(64,innerHeight*.10),Math.max(64,(maxY+64)/2),maxY];
  const xs=[8,Math.max(8,innerWidth-cw-8)];
@@ -77,7 +75,7 @@ const place=()=>{
    const ix=Math.max(0,Math.min(x+cw,r.right)-Math.max(x,r.left));
    const iy=Math.max(0,Math.min(y+ch,r.bottom)-Math.max(y,r.top));
    const overlap=ix*iy/area;
-   const score=overlap*10+(x>innerWidth/2&&mobile?.02:0)+Math.abs(y-(maxY-ch*.5))*.0002;
+   const score=overlap*10+((x>innerWidth/2&&mobile)?0.02:0)+Math.abs(y-(maxY-ch*.5))*.0002;
    if(score<bestScore){bestScore=score;best={x,y};}
  }
  character.style.left=best.x+"px";
@@ -85,9 +83,9 @@ const place=()=>{
  character.style.width=cw+"px";
  character.style.height=ch+"px";
 };
-const render=async()=>{const step=steps[current];clearTarget();tag.textContent=step.tag;title.textContent=step.title;body.textContent=step.body;count.textContent=String(current+1).padStart(2,"0")+" / "+String(steps.length).padStart(2,"0");progress.style.width=((current+1)/steps.length*100)+"%";prev.disabled=current===0;next.innerHTML=current===steps.length-1?"TAMAMLA <b>✓</b>":"DEVAM ET <b>↗</b>";root.classList.toggle("ml-fc-system-step",Number.isInteger(step.system));target=await locate(step);if(!target){body.textContent+=" (bu bölüm şu anda yüklenemedi; sonraki adıma geçebilirsin.)";spotlight.style.width="0px";return}target.classList.add("ml-fc-target");place()};
-const finish=()=>{clearTarget();root.hidden=true;document.body.classList.remove("ml-fc-guide-open");try{localStorage.setItem(KEY,"done")}catch{}};
-const open=()=>{current=0;root.hidden=false;document.body.classList.add("ml-fc-guide-open");render()};
+const render=async()=>{const step=steps[current];clearTarget();tag.textContent=step.tag;title.textContent=step.title;body.textContent=step.body;count.textContent=String(current+1).padStart(2,"0")+" / "+String(steps.length).padStart(2,"0");progress.style.width=((current+1)/steps.length*100)+"%";prev.disabled=current===0;next.innerHTML=current===steps.length-1?"TAMAMLA <b>✓</b>":"DEVAM ET <b>↗</b>";root.classList.toggle("ml-fc-system-step",Number.isInteger(step.system));target=await locate(step);if(!target){body.textContent+=" (bu bölüm şu anda yüklenemedi; sonraki adıma geçebilirsin.)";spotlight.style.width="0px";return}target.classList.add("ml-fc-target");place();requestAnimationFrame(()=>requestAnimationFrame(place));setTimeout(place,260)};
+const finish=()=>{clearTarget();root.hidden=true;document.body.classList.remove("ml-fc-guide-open");document.documentElement.style.scrollBehavior=previousScrollBehavior;try{localStorage.setItem(KEY,"done")}catch{}};
+const open=()=>{current=0;previousScrollBehavior=document.documentElement.style.scrollBehavior;document.documentElement.style.scrollBehavior="auto";root.hidden=false;document.body.classList.add("ml-fc-guide-open");render()};
 prev.addEventListener("click",()=>{if(current>0){current--;render()}});
 next.addEventListener("click",()=>{if(current===steps.length-1)finish();else{current++;render()}});
 skip.addEventListener("click",finish);

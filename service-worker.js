@@ -15,7 +15,7 @@ const SHELL_ASSETS = [
   "/privacy-consent.js?v=king-thor-20270101",
   "/coach-tour.css?v=fc-mobile-coach-20270101",
   "/coach-tour.js?v=fc-mobile-coach-20270101",
-  "/assets/mbappe-coach-side.webp",
+  "/assets/mbappe-guide.webp",
   "/manifest.webmanifest",
   "/favicon.svg",
   "/icon-192.png",
@@ -23,7 +23,7 @@ const SHELL_ASSETS = [
 ];
 const STATIC_PATHS = new Set([
   "/style.css", "/app.js", "/pwa.js", "/offline.css", "/manifest.webmanifest",
-  "/favicon.svg", "/icon-192.png", "/icon-512.png", "/enhancements.css", "/enhancements.js", "/godmode.css", "/godmode.js", "/privacy-consent.js", "/coach-tour.css", "/coach-tour.js", "/assets/mbappe-coach-side.webp"
+  "/favicon.svg", "/icon-192.png", "/icon-512.png", "/enhancements.css", "/enhancements.js", "/godmode.css", "/godmode.js", "/privacy-consent.js", "/coach-tour.css", "/coach-tour.js", "/assets/mbappe-guide.webp"
 ]);
 
 self.addEventListener("install", event => {

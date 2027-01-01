@@ -21,7 +21,7 @@
 .ml-fc-foot button:disabled{opacity:.35;cursor:default}
 .ml-fc-foot .ml-fc-next{border-color:#e6c47c;background:linear-gradient(115deg,#f1d48d,#c39a54);color:#17130b;box-shadow:0 0 22px #d8ad5b2e}
 .ml-fc-next b{font-size:15px;margin-left:8px}
-.ml-fc-target{z-index:auto!important;isolation:auto!important}
+.ml-fc-target{z-index:auto!important;isolation:auto!important;transform:none!important}
 body.ml-fc-guide-open{overflow-x:hidden!important}
 @media(max-width:700px){
  .ml-fc-dialog{right:12px;left:12px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;max-height:min(36vh,330px);padding:15px 15px 12px;border-radius:15px}

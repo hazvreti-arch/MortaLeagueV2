@@ -2,7 +2,7 @@
 #ml-fc-guide{position:fixed;inset:0;z-index:99990;color:#f6f3e9;font-family:"DM Sans",sans-serif;pointer-events:none;isolation:isolate}
 #ml-fc-guide[hidden]{display:none}
 #ml-fc-guide::before{display:none}
-.ml-fc-spotlight{position:fixed;z-index:1;box-sizing:border-box;border:2px solid #e8c77f;border-radius:14px;background:transparent;box-shadow:0 0 0 100vmax rgba(3,6,9,.80),0 0 17px rgba(235,195,113,.85),inset 0 0 18px rgba(235,195,113,.12);pointer-events:none;transition:top .22s ease,left .22s ease,width .22s ease,height .22s ease}
+.ml-fc-spotlight{position:fixed;z-index:1;box-sizing:border-box;border:2px solid #e8c77f;border-radius:14px;background:transparent;box-shadow:0 0 0 100vmax rgba(3,6,9,.80),0 0 17px rgba(235,195,113,.85),inset 0 0 18px rgba(235,195,113,.12);pointer-events:none;transition:width .22s ease,height .22s ease}
 .ml-fc-spotlight::after{content:"";position:absolute;inset:-6px;border:1px solid rgba(229,198,133,.38);border-radius:18px;animation:ml-fc-pulse 2.2s ease-in-out infinite}
 @keyframes ml-fc-pulse{50%{opacity:.35;transform:scale(1.012)}}
 .ml-fc-character{position:fixed;z-index:2;display:flex;align-items:flex-end;justify-content:center;overflow:visible;pointer-events:none;filter:drop-shadow(0 12px 25px rgba(0,0,0,.35));animation:ml-fc-arrive .38s ease-out both}

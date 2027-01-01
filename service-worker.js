@@ -1,5 +1,5 @@
 /* MortaLeague offline shell. Authenticated/API data is never cached. */
-const CACHE_NAME = "mortaleague-shell-20270102-fc-guide-click-v24";
+const CACHE_NAME = "mortaleague-shell-20270102-performance-v25";
 const SHELL_ASSETS = [
   "/",
   "/index.html",
@@ -7,16 +7,19 @@ const SHELL_ASSETS = [
   "/offline.css",
   "/style.css?v=godmode-20270101",
   "/app.js?v=godmode-20270101",
-  "/pwa.js?v=godmode-20270101",
+  "/pwa.js?v=performance-20270102",
   "/enhancements.css?v=godmode-20270101",
-  "/enhancements.js?v=godmode-20270101",
+  "/enhancements.js?v=godmode-20270102",
   "/godmode.css?v=king-thor-20270101",
-  "/godmode.js?v=king-thor-20270101",
+  "/godmode.js?v=king-thor-20270102",
   "/privacy-consent.js?v=king-thor-20270101",
   "/academy.js?v=academy-stadium-20270101",
-  "/assets/mbappe-guide.webp", "/assets/mbappe-guide-cutout.webp", "/fc-mobile-guide.css", "/fc-mobile-guide.js",
-  "/fc-mobile-guide.css?v=fc-guide-click-advance-20270102c",
-  "/fc-mobile-guide.js?v=fc-guide-click-advance-20270102c",
+  "/assets/mbappe-guide.webp",
+  "/assets/mbappe-guide-hq.webp",
+  "/fc-mobile-guide.css",
+  "/fc-mobile-guide.js",
+  "/fc-mobile-guide.css?v=fc-guide-raf-20270102",
+  "/fc-mobile-guide.js?v=fc-guide-raf-20270102",
   "/manifest.webmanifest",
   "/favicon.svg",
   "/icon-192.png",

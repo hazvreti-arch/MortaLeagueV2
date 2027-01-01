@@ -18,7 +18,7 @@
     const home = document.getElementById("page-home");
     const showHome = () => {
       history.replaceState({ page: "home" }, "", "#home");
-      document.getElementById(targetId)?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      document.getElementById(targetId)?.scrollIntoView({ behavior: reducedMotion || document.body.classList.contains("ml-fc-guide-open") ? "auto" : "smooth", block: "start" });
       history.replaceState({ page: "home" }, "", "#" + targetId);
     };
     if (!home?.classList.contains("active")) {
@@ -31,21 +31,27 @@
 
   // Feature cards route into the existing searchable archive and open its real detail dialog.
   function openRule(index) {
+    if (!Number.isInteger(index) || index < 0) return;
     const pageButton = document.querySelector('[data-page="systems"]');
     if (!pageButton) return;
+
+    const search = document.getElementById("system-search");
+    if (search?.value) {
+      search.value = "";
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
     pageButton.click();
-    window.setTimeout(() => {
+    let attempts = 0;
+    const openWhenReady = () => {
       const detailButton = document.querySelector('#systems-grid [data-system-detail="' + index + '"]');
-      if (detailButton) detailButton.click();
-      else {
-        const search = document.getElementById("system-search");
-        if (search) {
-          search.value = "";
-          search.dispatchEvent(new Event("input", { bubbles: true }));
-          window.setTimeout(() => document.querySelector('#systems-grid [data-system-detail="' + index + '"]')?.click(), 40);
-        }
+      if (detailButton) {
+        detailButton.click();
+        return;
       }
-    }, 90);
+      if (attempts++ < 12) requestAnimationFrame(openWhenReady);
+    };
+    requestAnimationFrame(() => requestAnimationFrame(openWhenReady));
   }
 
   document.addEventListener("click", event => {
@@ -80,12 +86,11 @@
 
   // Pause the tactical pitch whenever it is off-screen or the tab is backgrounded.
   const matchPanel = document.querySelector(".king-match-panel");
-  const hero = document.querySelector(".king-hero");
   const pitch = document.querySelector(".king-match-panel .pitch-route svg");
-  let heroIsVisible = true;
+  let pitchIsVisible = true;
 
   const syncPitchMotion = () => {
-    const shouldPause = reducedMotion || document.hidden || !heroIsVisible;
+    const shouldPause = reducedMotion || document.hidden || !pitchIsVisible;
     matchPanel?.classList.toggle("motion-paused", shouldPause);
     if (!pitch) return;
     try {
@@ -94,12 +99,12 @@
     } catch (_) {}
   };
 
-  if (hero && "IntersectionObserver" in window) {
+  if (matchPanel && "IntersectionObserver" in window) {
     const pitchVisibilityObserver = new IntersectionObserver(entries => {
-      heroIsVisible = Boolean(entries[0]?.isIntersecting);
+      pitchIsVisible = Boolean(entries[0]?.isIntersecting);
       syncPitchMotion();
     }, { threshold: 0.05 });
-    pitchVisibilityObserver.observe(hero);
+    pitchVisibilityObserver.observe(matchPanel);
   }
 
   document.addEventListener("visibilitychange", syncPitchMotion);

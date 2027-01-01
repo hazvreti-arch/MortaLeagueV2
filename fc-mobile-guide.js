@@ -32,7 +32,7 @@ const steps=[
 {page:"home",selector:"#league-academy .academy-step-tab:nth-child(2)",title:"Kulüp adımı",body:"kulüp arama, yönetimle görüşme ve teklifleri değerlendirme burada anlatılır.",tag:"AKADEMİ / 02",advanceTo:6},
 {page:"home",selector:"#league-academy .academy-step-tab:nth-child(3)",title:"Sözleşme adımı",body:"maaş, sözleşme süresi ve oyuncu hakları bu sekmede. dokunup sıradaki bölüme geçebilirsin.",tag:"AKADEMİ / 03",advanceTo:7},
 {page:"home",selector:"#league-academy .academy-step-tab:nth-child(4)",title:"Maç adımı",body:"maç katkıları, paylaşım düzeni ve kariyer takibi bu sekmede anlatılır.",tag:"AKADEMİ / 04",advanceTo:8},
-{page:"home",selector:"#academy-step-prev",title:"Geri düğmesi",body:"önceki eğitim adımına dönmek için kullanılır. ilk adımdayken devre dışıdır.",tag:"AKADEMİ / KONTROL"},
+{page:"home",selector:".academy-step-tabs",title:"Adımlar arasında geçiş",body:"bu dört sekmeye dokunarak profil, kulüp, sözleşme ve maç adımları arasında geçiş yapabilirsin.",tag:"AKADEMİ / KONTROL",advanceTo:9},
 {page:"home",selector:"#academy-step-next",title:"Sonraki adım düğmesi",body:"bu düğme akademi içindeki bir sonraki adıma geçer. dokun ve rehberin devamını gör.",tag:"AKADEMİ / KONTROL",advanceTo:10},
 {page:"home",selector:"#academy-open-tour",title:"Ayrıntılı oyuncu rehberi",body:"bu düğme 10 adımlı ayrıntılı oyuncu rehberini açar. profilinden sezon sonu biyografine kadar süreci anlatır.",tag:"AKADEMİ / DETAY"},
 {page:"home",openMenu:true,selector:"#main-navigation .nav-anchor[href='#league-economy']",title:"Ekonomi",body:"ekonomi bölümüne dokunduğunda gelir ve ödül kartlarını tek tek göstereceğim.",tag:"MENÜ / EKONOMİ",advanceTo:12},
@@ -50,7 +50,7 @@ root.innerHTML='<div class="ml-fc-spotlight" aria-hidden="true"></div><div class
 document.body.append(root);
 const spotlight=$(".ml-fc-spotlight",root),count=$("#ml-fc-count",root),progress=$("#ml-fc-progress",root),tag=$("#ml-fc-tag",root),title=$("#ml-fc-title",root),body=$("#ml-fc-body",root),prev=$("#ml-fc-prev",root),next=$("#ml-fc-next",root),skip=$("#ml-fc-skip",root);
 const character=$(".ml-fc-character",root),dialog=$(".ml-fc-dialog",root);
-const clearTarget=()=>{if(target)target.classList.remove("ml-fc-target");target=null};
+const clearTarget=()=>{document.querySelectorAll(".ml-fc-target").forEach(el=>el.classList.remove("ml-fc-target"));target=null};
 const page=name=>{const active=$("#page-"+name);if(!active?.classList.contains("active"))document.querySelector("[data-page='"+name+"']")?.click()};
 const locate=async step=>{page(step.page);const header=$(".site-header");const toggle=$("#nav-toggle");if(innerWidth<=700&&header?.classList.contains("menu-open")&&!step.openMenu)toggle?.click();if(innerWidth<=700&&step.openMenu&&!header?.classList.contains("menu-open"))toggle?.click();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const el=$(step.selector);if(!el)return null;el.scrollIntoView({behavior:"auto",block:"center",inline:"nearest"});await new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion: reduce)").matches?0:(step.openMenu?420:180)));return el};
 const place=()=>{

@@ -26,7 +26,9 @@ const SHELL_ASSETS = [
 ];
 const STATIC_PATHS = new Set([
   "/style.css", "/app.js", "/pwa.js", "/offline.css", "/manifest.webmanifest",
-  "/favicon.svg", "/icon-192.png", "/icon-512.png", "/enhancements.css", "/enhancements.js", "/godmode.css", "/godmode.js", "/privacy-consent.js", "/academy.js", "/assets/mbappe-guide.webp"
+  "/favicon.svg", "/icon-192.png", "/icon-512.png", "/enhancements.css", "/enhancements.js",
+  "/godmode.css", "/godmode.js", "/privacy-consent.js", "/academy.js",
+  "/assets/mbappe-guide-hq.webp", "/fc-mobile-guide.css", "/fc-mobile-guide.js"
 ]);
 
 self.addEventListener("install", event => {

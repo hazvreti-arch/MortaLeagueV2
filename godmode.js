@@ -80,12 +80,11 @@
 
   // Pause the tactical pitch whenever it is off-screen or the tab is backgrounded.
   const matchPanel = document.querySelector(".king-match-panel");
-  const hero = document.querySelector(".king-hero");
   const pitch = document.querySelector(".king-match-panel .pitch-route svg");
-  let heroIsVisible = true;
+  let pitchIsVisible = true;
 
   const syncPitchMotion = () => {
-    const shouldPause = reducedMotion || document.hidden || !heroIsVisible;
+    const shouldPause = reducedMotion || document.hidden || !pitchIsVisible;
     matchPanel?.classList.toggle("motion-paused", shouldPause);
     if (!pitch) return;
     try {
@@ -94,12 +93,12 @@
     } catch (_) {}
   };
 
-  if (hero && "IntersectionObserver" in window) {
+  if (matchPanel && "IntersectionObserver" in window) {
     const pitchVisibilityObserver = new IntersectionObserver(entries => {
-      heroIsVisible = Boolean(entries[0]?.isIntersecting);
+      pitchIsVisible = Boolean(entries[0]?.isIntersecting);
       syncPitchMotion();
     }, { threshold: 0.05 });
-    pitchVisibilityObserver.observe(hero);
+    pitchVisibilityObserver.observe(matchPanel);
   }
 
   document.addEventListener("visibilitychange", syncPitchMotion);

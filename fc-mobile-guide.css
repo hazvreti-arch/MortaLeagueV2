@@ -43,3 +43,6 @@ body.ml-fc-guide-open{overflow-x:hidden!important}
 @media(prefers-reduced-motion:reduce){
  .ml-fc-character,.ml-fc-spotlight::after,.ml-fc-progress i{animation:none!important;transition:none!important}
 }
+/* Single-column academy layout: the coach now lives in the tutorial overlay. */
+.academy-board{grid-template-columns:minmax(0,1fr)!important}
+.academy-guide{width:100%;max-width:900px;margin-inline:auto}

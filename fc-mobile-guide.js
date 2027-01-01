@@ -183,11 +183,6 @@ const render=async()=>{
  sizeObserver?.observe(target);sizeObserver?.observe(dialog);
  placeCoach();
  updateSpotlight();
- if(step.selector==="#system-search"){
-  target.addEventListener("keydown",event=>{
-   if(event.key==="Enter"&&target.value.trim()){event.preventDefault();next.click();}
-  },{once:true});
- }
 };
 const finish=()=>{
  renderVersion++;
@@ -216,6 +211,7 @@ window.visualViewport?.addEventListener("scroll",scheduleSpotlight,{passive:true
 window.visualViewport?.addEventListener("resize",onViewportChange,{passive:true});
 document.addEventListener("keydown",event=>{
  if(root.hidden)return;
+ if(event.key==="Enter"&&target?.id==="system-search"&&event.target===target&&target.value.trim()){event.preventDefault();next.click();return;}
  if(event.key==="Escape"){event.preventDefault();finish();return;}
  if((event.key==="ArrowRight"||event.key==="ArrowLeft")&&dialog.contains(document.activeElement)){
   event.preventDefault();(event.key==="ArrowRight"?next:prev).click();return;

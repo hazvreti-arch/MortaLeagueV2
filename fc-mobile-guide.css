@@ -41,3 +41,7 @@ body.ml-fc-guide-open{overflow-x:hidden!important}
 @media(prefers-reduced-motion:reduce){
  .ml-fc-character,.ml-fc-spotlight,.ml-fc-spotlight::after,.ml-fc-progress i{animation:none!important;transition:none!important}
 }
+/* The coach now appears only in the guided overlay, not as a second in-page photo. */
+.academy-portrait-wrap{display:none!important}
+.academy-board{grid-template-columns:minmax(0,1fr)!important}
+.academy-guide{width:100%;max-width:900px;margin-inline:auto}

@@ -734,3 +734,10 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .privacy-banner-actions { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .privacy-banner-actions button { min-height: 39px; }
 }
+
+/* Stop animated pitch layers outside the viewport or in background tabs. */
+.king-match-panel.motion-paused *,
+.king-match-panel.motion-paused *::before,
+.king-match-panel.motion-paused *::after {
+  animation-play-state: paused !important;
+}

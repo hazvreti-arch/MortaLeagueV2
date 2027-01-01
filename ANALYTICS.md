@@ -25,7 +25,7 @@ The initial choice is stored in the visitor's browser. Accept enables analytics;
 
 The Vercel project uses these environment variables:
 
-- `MORTALLEAGUE_POSTHOG_TOKEN` — sensitive PostHog project token.
+- `MORTALLEAGUE_POSTHOG_TOKEN` — encrypted PostHog public project token.
 - `MORTALLEAGUE_POSTHOG_HOST` — PostHog EU ingestion host.
 
 The static site retrieves the public browser configuration from `/api/posthog-config` only after consent. The API response is not cached. No token or host is embedded in the static HTML or JavaScript source.

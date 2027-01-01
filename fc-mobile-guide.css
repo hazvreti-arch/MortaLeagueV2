@@ -1,9 +1,10 @@
-/* FC Mobile tutorial: a true transparent coach cutout and a clean spotlight hole. */
+/* FC Mobile-style tutorial: frame-synced spotlight with lightweight dim panels. */
 #ml-fc-guide{position:fixed;inset:0;z-index:99990;color:#f6f3e9;font-family:"DM Sans",sans-serif;pointer-events:none;isolation:isolate}
 #ml-fc-guide[hidden]{display:none}
-#ml-fc-guide::before{display:none}
-.ml-fc-spotlight{position:fixed;z-index:1;box-sizing:border-box;border:2px solid #e8c77f;border-radius:14px;background:transparent;box-shadow:0 0 0 100vmax rgba(3,6,9,.80),0 0 17px rgba(235,195,113,.85),inset 0 0 18px rgba(235,195,113,.12);pointer-events:none;transition:width .22s ease,height .22s ease}
-.ml-fc-spotlight::after{content:"";position:absolute;inset:-6px;border:1px solid rgba(229,198,133,.38);border-radius:18px;animation:ml-fc-pulse 2.2s ease-in-out infinite}
+.ml-fc-scrim{position:fixed;z-index:0;left:0;top:0;width:0;height:0;background:rgba(3,6,9,.80);pointer-events:auto;touch-action:pan-y;will-change:transform;transform:translate3d(0,0,0)}
+.ml-fc-spotlight{position:fixed;z-index:99992;left:0;top:0;box-sizing:border-box;border:2px solid #e8c77f;border-radius:14px;background:transparent;box-shadow:0 0 12px rgba(235,195,113,.72),inset 0 0 12px rgba(235,195,113,.10);pointer-events:none;will-change:transform;contain:layout paint;transform:translate3d(0,0,0)}
+.ml-fc-spotlight[hidden]{display:none}
+.ml-fc-spotlight::after{content:"";position:absolute;inset:-5px;border:1px solid rgba(229,198,133,.38);border-radius:18px;animation:ml-fc-pulse 2.2s ease-in-out infinite}
 @keyframes ml-fc-pulse{50%{opacity:.35;transform:scale(1.012)}}
 .ml-fc-character{position:fixed;z-index:2;display:flex;align-items:flex-end;justify-content:center;overflow:visible;pointer-events:none;filter:drop-shadow(0 12px 25px rgba(0,0,0,.35));animation:ml-fc-arrive .38s ease-out both}
 .ml-fc-character img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;background:transparent;filter:drop-shadow(0 0 18px rgba(190,153,97,.14))}
@@ -21,7 +22,7 @@
 .ml-fc-foot button:disabled{opacity:.35;cursor:default}
 .ml-fc-foot .ml-fc-next{border-color:#e6c47c;background:linear-gradient(115deg,#f1d48d,#c39a54);color:#17130b;box-shadow:0 0 22px #d8ad5b2e}
 .ml-fc-next b{font-size:15px;margin-left:8px}
-.ml-fc-target{z-index:auto!important;isolation:auto!important;transform:none!important}
+.ml-fc-target{position:relative!important;z-index:99991!important;transform:none!important;outline:none!important}
 body.ml-fc-guide-open{overflow-x:hidden!important}
 @media(max-width:700px){
  .ml-fc-dialog{right:12px;left:12px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;max-height:min(36vh,330px);padding:15px 15px 12px;border-radius:15px}
@@ -32,6 +33,7 @@ body.ml-fc-guide-open{overflow-x:hidden!important}
  .ml-fc-foot{margin-top:12px}
  .ml-fc-foot button{min-height:36px;padding:0 9px;font-size:9px}
  .ml-fc-spotlight{border-radius:10px}
+ .ml-fc-spotlight::after{border-radius:14px}
 }
 @media(max-width:380px){
  .ml-fc-dialog{max-height:min(37vh,310px);padding:13px 12px 10px}
@@ -39,9 +41,5 @@ body.ml-fc-guide-open{overflow-x:hidden!important}
  .ml-fc-foot{gap:6px}.ml-fc-foot>div{gap:5px}.ml-fc-foot button{padding:0 7px;font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){
- .ml-fc-character,.ml-fc-spotlight,.ml-fc-spotlight::after,.ml-fc-progress i{animation:none!important;transition:none!important}
+ .ml-fc-character,.ml-fc-spotlight::after,.ml-fc-progress i{animation:none!important;transition:none!important}
 }
-/* The coach now appears only in the guided overlay, not as a second in-page photo. */
-.academy-portrait-wrap{display:none!important}
-.academy-board{grid-template-columns:minmax(0,1fr)!important}
-.academy-guide{width:100%;max-width:900px;margin-inline:auto}

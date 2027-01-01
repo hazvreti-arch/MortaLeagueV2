@@ -41,7 +41,7 @@ const steps=[
 {page:"home",selector:"#league-economy .economy-card:nth-child(3) button",title:"Sponsorluk kuralları",body:"sponsor türleri, bonuslar ve sözleşme şartları burada açıklanır.",tag:"EKONOMİ / 03",advanceTo:15,closeDetail:true},
 {page:"home",openMenu:true,selector:"#main-navigation [data-page='systems']",title:"Arena ve sistemler",body:"arena düğmesine dokun. ardından 19 sistemin her birini ayrı ayrı gezeceğiz.",tag:"MENÜ / ARENA",advanceTo:16,preventTargetAction:true},
 {page:"systems",selector:"#system-search",title:"Kural kitabında ara",body:"bir kuralı arıyorsan buraya transfer, maaş, sponsor veya istediğin başka bir kelimeyi yaz. sonuçlar anında filtrelenir.",tag:"ARENA / ARAMA"},
-...systems.map((item,i)=>({page:"systems",selector:".stadium-system-card:nth-child("+(i+1)+")",title:item[0],body:item[1]+" bu tribüne dokununca ayrıntısı açılır ve rehber sonraki sisteme geçer.",tag:"SİSTEM "+String(i+1).padStart(2,"0")+" / 19",system:i,advanceTo:17+i,closeDetail:true}))
+...systems.map((item,i)=>({page:"systems",selector:".stadium-system-card:nth-child("+(i+1)+")",title:item[0],body:item[1]+" bu tribüne dokununca ayrıntısı açılır ve rehber sonraki sisteme geçer.",tag:"SİSTEM "+String(i+1).padStart(2,"0")+" / 19",system:i,advanceTo:18+i,preventTargetAction:true}))
 ];
 const $=(s,r=document)=>r.querySelector(s);
 let current=0,target=null,resizeFrame=0,previousScrollBehavior="";

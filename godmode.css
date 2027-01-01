@@ -1404,3 +1404,28 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .king-match-panel .score-center strong { font-size: 27px; }
   .king-match-panel .matchday-scoreboard { padding-left: 8px; padding-right: 8px; }
 }
+
+/* Very narrow phones: the demo label already lives in the match header, so free the score row for team names. */
+@media (max-width: 380px) {
+  .king-match-panel .matchday-scoreboard {
+    grid-template-columns: minmax(0,1fr) minmax(58px,auto) minmax(0,1fr);
+    gap: 4px;
+    padding: 9px 5px;
+  }
+  .king-match-panel .score-center { min-width: 58px; }
+  .king-match-panel .score-center small { display: none; }
+  .king-match-panel .score-center strong { font-size: 22px; }
+  .king-match-panel .score-team { min-width: 0; gap: 4px; }
+  .king-match-panel .score-team b {
+    min-width: 0;
+    overflow: visible;
+    font-size: 6px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .king-match-panel .score-crest {
+    width: 27px;
+    height: 27px;
+    flex: 0 0 27px;
+  }
+}

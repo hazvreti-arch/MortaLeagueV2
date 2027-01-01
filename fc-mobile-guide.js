@@ -52,7 +52,7 @@ const spotlight=$(".ml-fc-spotlight",root),count=$("#ml-fc-count",root),progress
 const character=$(".ml-fc-character",root),dialog=$(".ml-fc-dialog",root);
 const clearTarget=()=>{if(target)target.classList.remove("ml-fc-target");target=null};
 const page=name=>{const active=$("#page-"+name);if(!active?.classList.contains("active"))document.querySelector("[data-page='"+name+"']")?.click()};
-const locate=async step=>{page(step.page);const header=$(".site-header");const toggle=$("#nav-toggle");if(innerWidth<=700&&header?.classList.contains("menu-open")&&!step.openMenu)toggle?.click();if(innerWidth<=700&&step.openMenu&&!header?.classList.contains("menu-open"))toggle?.click();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const el=$(step.selector);if(!el)return null;el.scrollIntoView({behavior:"auto",block:"center",inline:"nearest"});await new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion: reduce)").matches?0:180));return el};
+const locate=async step=>{page(step.page);const header=$(".site-header");const toggle=$("#nav-toggle");if(innerWidth<=700&&header?.classList.contains("menu-open")&&!step.openMenu)toggle?.click();if(innerWidth<=700&&step.openMenu&&!header?.classList.contains("menu-open"))toggle?.click();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const el=$(step.selector);if(!el)return null;el.scrollIntoView({behavior:"auto",block:"center",inline:"nearest"});await new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion: reduce)").matches?0:(step.openMenu?420:180)));return el};
 const place=()=>{
  if(!target||root.hidden)return;
  const r=target.getBoundingClientRect(),pad=8;

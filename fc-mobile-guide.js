@@ -62,8 +62,8 @@ const place=()=>{
  spotlight.style.height=Math.max(24,r.height+pad*2)+"px";
 
  const mobile=innerWidth<=700;
- const cw=Math.min(mobile?innerWidth*.34:innerWidth*.29,mobile?148:360);
- const ch=Math.min(mobile?innerHeight*.25:innerHeight*.52,mobile?230:520);
+ const cw=Math.min(mobile?innerWidth*.37:innerWidth*.29,mobile?160:360);
+ const ch=Math.min(mobile?innerHeight*.30:innerHeight*.52,mobile?260:520);
  const dr=dialog.getBoundingClientRect(),gap=mobile?12:24;
  const maxY=Math.max(72,Math.min(innerHeight-ch-8,dr.top-ch-gap));
  const ys=[Math.max(64,innerHeight*.10),Math.max(64,(maxY+64)/2),maxY];

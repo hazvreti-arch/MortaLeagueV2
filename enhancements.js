@@ -33,32 +33,4 @@
     }
   }
 
-  const art = document.querySelector(".matchday-art");
-  const pitchSvg = art?.querySelector(".pitch-route svg");
-  let pageVisible = !document.hidden;
-  let artVisible = true;
-
-  const syncMotion = () => {
-    const active = !reducedMotion && pageVisible && artVisible && Boolean(art?.getClientRects().length);
-    art?.classList.toggle("motion-paused", !active);
-    if (!pitchSvg) return;
-    try {
-      if (active && typeof pitchSvg.unpauseAnimations === "function") pitchSvg.unpauseAnimations();
-      else if (!active && typeof pitchSvg.pauseAnimations === "function") pitchSvg.pauseAnimations();
-    } catch (_) {}
-  };
-
-  document.addEventListener("visibilitychange", () => {
-    pageVisible = !document.hidden;
-    syncMotion();
-  }, { passive: true });
-
-  if (art && "IntersectionObserver" in window) {
-    const artObserver = new IntersectionObserver(entries => {
-      artVisible = Boolean(entries[0]?.isIntersecting);
-      syncMotion();
-    }, { threshold: 0.05 });
-    artObserver.observe(art);
-  }
-  syncMotion();
 })();

@@ -1,0 +1,109 @@
+/* MortaLeague first-visit coach tutorial — FC Mobile inspired spotlight flow. */
+.coach-tour-backdrop[hidden] { display: none !important; }
+.coach-tour-backdrop { position: fixed; z-index: 1400; inset: 0; isolation: isolate; pointer-events: none; }
+.coach-tour-backdrop::before { content: ""; position: fixed; inset: 0; z-index: 0; background: rgba(3,6,7,.82); opacity: 0; transition: opacity .35s ease; }
+.coach-tour-backdrop.is-intro::before { opacity: 1; }
+.coach-tour-spotlight {
+  position: fixed; z-index: 1; left: 12px; top: 12px; width: 120px; height: 50px;
+  border: 1.5px solid rgba(244,213,151,.98); border-radius: 13px; background: transparent;
+  box-shadow: 0 0 0 9999px rgba(3,6,7,.82), 0 0 16px rgba(226,193,127,.65), inset 0 0 16px rgba(226,193,127,.12);
+  pointer-events: none;
+  transition: left .32s cubic-bezier(.2,.7,.2,1), top .32s cubic-bezier(.2,.7,.2,1), width .32s cubic-bezier(.2,.7,.2,1), height .32s cubic-bezier(.2,.7,.2,1), border-radius .25s ease;
+}
+.coach-tour-spotlight[hidden] { display: none !important; }
+.coach-tour-topline {
+  position: fixed; z-index: 5; top: max(16px, env(safe-area-inset-top)); left: clamp(16px, 3vw, 40px); right: clamp(16px, 3vw, 40px);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  color: #d6c69f; font: 800 8px "Space Grotesk", sans-serif; letter-spacing: 1.8px; text-shadow: 0 2px 10px rgba(0,0,0,.65); pointer-events: none;
+}
+.coach-tour-topline > span { display: inline-flex; align-items: center; gap: 9px; }
+.coach-tour-topline i { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: #72d8a5; box-shadow: 0 0 13px rgba(114,216,165,.7); }
+.coach-tour-topline strong { padding: 8px 11px; border: 1px solid rgba(226,193,127,.25); border-radius: 99px; background: rgba(9,14,13,.72); color: #f1d7a0; font: 800 9px "Orbitron", sans-serif; letter-spacing: 1px; }
+.coach-tour-character-wrap {
+  position: fixed; z-index: 4; right: 0; bottom: 0; width: clamp(260px, 30vw, 390px); height: min(78vh, 690px);
+  margin: 0; display: flex; align-items: end; justify-content: end; pointer-events: none; isolation: isolate;
+}
+.coach-tour-character-wrap::before {
+  content: ""; position: absolute; z-index: -1; inset: 18% 0 0 0;
+  background: radial-gradient(ellipse at 58% 60%, rgba(143,103,183,.22), transparent 66%), linear-gradient(90deg, transparent 45%, rgba(6,11,10,.15));
+  filter: blur(12px);
+}
+.coach-tour-character {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: 82% center;
+  filter: drop-shadow(-18px 4px 34px rgba(0,0,0,.52)) saturate(.9) contrast(1.04);
+  -webkit-mask-image: linear-gradient(180deg, #000 75%, transparent 100%); mask-image: linear-gradient(180deg, #000 75%, transparent 100%);
+  animation: coach-character-arrive .75s cubic-bezier(.2,.7,.2,1) both;
+}
+.coach-tour-character-wrap figcaption { position: absolute; right: 20px; bottom: 15px; color: rgba(242,215,159,.88); font: 800 7px "Space Grotesk", sans-serif; letter-spacing: 1.5px; text-shadow: 0 2px 12px #000; }
+.coach-tour-character-wrap figcaption span { color: #9eaa9f; }
+.coach-tour-card {
+  position: fixed; z-index: 6; left: clamp(18px, 4vw, 58px); bottom: clamp(18px, 3vh, 32px);
+  width: min(610px, calc(100vw - 410px)); max-height: min(76vh, 700px);
+  display: flex; flex-direction: column; overflow: hidden; padding: clamp(20px, 2.5vw, 30px);
+  border: 1px solid rgba(226,193,127,.68); border-radius: 19px;
+  background: radial-gradient(ellipse at 100% 0%, rgba(143,103,183,.18), transparent 46%), linear-gradient(145deg, rgba(17,24,21,.985), rgba(7,12,12,.985));
+  box-shadow: 0 24px 90px rgba(0,0,0,.58), 0 0 38px rgba(226,193,127,.12), inset 0 1px rgba(255,255,255,.08);
+  color: #f0f0e8; pointer-events: auto; -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+}
+.coach-tour-card::after { content: ""; position: absolute; left: 100%; top: 54px; width: 22px; height: 22px; border-top: 1px solid rgba(226,193,127,.65); border-right: 1px solid rgba(226,193,127,.65); background: #111713; transform: translateX(-11px) rotate(45deg); }
+.coach-tour-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.coach-tour-kicker { color: #edcf91; font: 800 8px "Space Grotesk", sans-serif; letter-spacing: 1.6px; text-transform: uppercase; }
+.coach-tour-step-type { color: #92a095; font: 800 7px "Space Grotesk", sans-serif; letter-spacing: 1.2px; }
+.coach-tour-progress { height: 3px; overflow: hidden; margin-bottom: 20px; border-radius: 99px; background: rgba(235,240,233,.1); }
+.coach-tour-progress span { width: 0; height: 100%; display: block; border-radius: inherit; background: linear-gradient(90deg, #e5c78b, #af8add); box-shadow: 0 0 14px rgba(226,193,127,.44); transition: width .4s cubic-bezier(.2,.7,.2,1); }
+.coach-tour-card h2 { margin: 0 0 11px; color: #f6f0e3; font: 800 clamp(20px, 2.2vw, 28px)/1.2 "Orbitron", sans-serif; letter-spacing: -.6px; text-wrap: balance; }
+.coach-tour-card > p { margin: 0; color: #bdc7be; font: 400 13px/1.75 "DM Sans", sans-serif; white-space: pre-line; }
+.coach-tour-card > .coach-tour-note { margin-top: 11px; padding: 10px 12px; border-left: 2px solid #b38bdc; border-radius: 0 8px 8px 0; background: rgba(167,125,226,.08); color: #d2c5df; font-size: 11px; line-height: 1.65; }
+.coach-tour-points { display: grid; gap: 7px; max-height: min(24vh, 190px); overflow-y: auto; margin: 13px 0 0; padding: 0 7px 0 0; list-style: none; scrollbar-width: thin; scrollbar-color: rgba(226,193,127,.38) transparent; }
+.coach-tour-points[hidden] { display: none !important; }
+.coach-tour-points li { position: relative; padding-left: 17px; color: #d7ded6; font: 400 10px/1.65 "DM Sans", sans-serif; }
+.coach-tour-points li::before { content: ""; position: absolute; left: 1px; top: .58em; width: 6px; height: 6px; border-radius: 2px; background: #e5c78b; transform: rotate(45deg); box-shadow: 0 0 8px rgba(226,193,127,.3); }
+.coach-tour-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 19px; padding-top: 15px; border-top: 1px solid rgba(226,230,225,.1); }
+.coach-tour-step-controls { display: flex; align-items: center; gap: 8px; }
+.coach-tour-controls button { min-height: 43px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 14px; border-radius: 9px; font: 800 8px "Space Grotesk", sans-serif; letter-spacing: 1px; cursor: pointer; transition: transform .2s ease, border-color .2s ease, opacity .2s ease, filter .2s ease; }
+.coach-tour-controls button:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.1); }
+.coach-tour-controls button:disabled { opacity: .32; cursor: not-allowed; }
+.coach-tour-skip { border: 1px solid rgba(223,231,223,.2); background: rgba(255,255,255,.035); color: #c6d0c7; }
+.coach-tour-prev { border: 1px solid rgba(223,231,223,.16); background: rgba(255,255,255,.025); color: #aeb9af; }
+.coach-tour-next { border: 1px solid rgba(238,210,155,.86); background: linear-gradient(115deg, #f1d9a6, #c6a473); color: #151912; box-shadow: 0 6px 22px rgba(226,193,127,.17); }
+.coach-tour-next span { font-size: 14px; }
+.coach-tour-backdrop.coach-card-top .coach-tour-card { top: clamp(62px, 10vh, 100px); bottom: auto; }
+.coach-tour-backdrop.coach-card-top .coach-tour-character-wrap { opacity: .58; }
+body.coach-tour-active { overflow: hidden !important; }
+body.coach-tour-active > .site-header, body.coach-tour-active > #main-content, body.coach-tour-active > .site-footer, body.coach-tour-active > .ambient { pointer-events: none !important; user-select: none !important; }
+.coach-tour-card button:focus-visible { outline: 2px solid #f0d7a3; outline-offset: 3px; }
+@keyframes coach-character-arrive { from { opacity: 0; transform: translate3d(24px,18px,0) scale(.975); } to { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
+@media (max-width: 900px) { .coach-tour-character-wrap { width: 300px; height: min(68vh,560px); } .coach-tour-card { width: min(560px, calc(100vw - 310px)); } }
+@media (max-width: 700px) {
+  .coach-tour-topline { top: max(10px, env(safe-area-inset-top)); left: 12px; right: 12px; font-size: 6px; letter-spacing: 1.1px; }
+  .coach-tour-topline strong { padding: 7px 9px; font-size: 8px; }
+  .coach-tour-character-wrap { right: -12px; bottom: clamp(218px, 29vh, 260px); width: min(228px, 61vw); height: min(36vh, 290px); }
+  .coach-tour-character { object-position: 84% center; }
+  .coach-tour-character-wrap figcaption { right: 18px; bottom: 5px; font-size: 6px; }
+  .coach-tour-card { left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); width: auto; max-height: 44vh; padding: 16px 15px 13px; border-radius: 15px; }
+  .coach-tour-card::after { display: none; }
+  .coach-tour-card-top { margin-bottom: 9px; }
+  .coach-tour-kicker { font-size: 7px; letter-spacing: 1.2px; }
+  .coach-tour-step-type { font-size: 6px; }
+  .coach-tour-progress { margin-bottom: 13px; }
+  .coach-tour-card h2 { margin-bottom: 8px; font-size: clamp(17px, 5vw, 21px); }
+  .coach-tour-card > p { font-size: 11px; line-height: 1.58; }
+  .coach-tour-card > .coach-tour-note { margin-top: 8px; padding: 8px 9px; font-size: 9px; }
+  .coach-tour-points { max-height: 12vh; gap: 5px; margin-top: 9px; }
+  .coach-tour-points li { font-size: 9px; line-height: 1.5; }
+  .coach-tour-controls { gap: 8px; margin-top: 12px; padding-top: 10px; }
+  .coach-tour-controls button { min-height: 39px; padding: 0 10px; font-size: 7px; letter-spacing: .65px; }
+  .coach-tour-step-controls { gap: 6px; }
+  .coach-tour-backdrop.coach-card-top .coach-tour-card { top: max(10px, env(safe-area-inset-top)); bottom: auto; }
+  .coach-tour-backdrop.coach-card-top .coach-tour-character-wrap { bottom: 0; opacity: .56; }
+}
+@media (max-width: 370px) {
+  .coach-tour-character-wrap { width: 190px; height: 250px; bottom: 230px; }
+  .coach-tour-card { max-height: 46vh; padding: 13px 12px 11px; }
+  .coach-tour-card h2 { font-size: 17px; }
+  .coach-tour-card > p { font-size: 10px; }
+  .coach-tour-controls button { min-height: 37px; padding: 0 8px; font-size: 6px; }
+  .coach-tour-skip { max-width: 104px; }
+}
+@media (max-height: 740px) and (max-width: 700px) { .coach-tour-character-wrap { height: 220px; bottom: 210px; } .coach-tour-card { max-height: 43vh; } .coach-tour-points { max-height: 10vh; } }
+@media (prefers-reduced-motion: reduce) { .coach-tour-spotlight, .coach-tour-progress span, .coach-tour-controls button, .coach-tour-character { transition: none !important; animation: none !important; } }

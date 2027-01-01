@@ -148,7 +148,7 @@ body {
   isolation: isolate;
 }
 .king-hero-atmosphere { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
-.king-grid-floor {
+.hero-grid-floor {
   position: absolute;
   right: -12%; bottom: -14%;
   width: 76%; height: 44%;

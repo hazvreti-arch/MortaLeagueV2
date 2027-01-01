@@ -20,7 +20,10 @@
 .ml-fc-foot .ml-fc-next{border-color:#e6c47c;background:linear-gradient(115deg,#f1d48d,#c39a54);color:#17130b;box-shadow:0 0 22px #d8ad5b2e}
 .ml-fc-next b{font-size:15px;margin-left:8px}
 .ml-fc-target{position:relative!important;z-index:99991!important;isolation:isolate!important}
-body.ml-fc-guide-open{overflow:hidden!important}
+body.ml-fc-guide-open{overflow-x:hidden!important}
+.academy-portrait-wrap{display:none!important}
+.academy-board{grid-template-columns:minmax(0,1fr)!important}
+.academy-guide{width:100%;max-width:900px;margin-inline:auto}
 @media(max-width:700px){.ml-fc-character{left:-4vw;bottom:95px;width:47vw;height:48vh;opacity:.96}.ml-fc-dialog{right:12px;left:12px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;padding:16px 16px 13px;border-radius:15px}.ml-fc-top{font-size:9px}.ml-fc-brand small{font-size:8px}.ml-fc-progress{margin:10px 0 12px}.ml-fc-dialog h2{font-size:19px;margin:7px 0}.ml-fc-dialog p{font-size:12px;line-height:1.5;max-width:95%}.ml-fc-foot{margin-top:13px}.ml-fc-foot button{min-height:37px;padding:0 10px;font-size:9px}.ml-fc-spotlight{border-radius:10px}}
 @media(max-width:380px){.ml-fc-character{width:43vw;height:43vh;bottom:112px;left:-5vw;opacity:.84}.ml-fc-dialog{padding:13px 13px 11px}.ml-fc-dialog p{font-size:11px}.ml-fc-foot button{padding:0 8px}}
 @media(prefers-reduced-motion:reduce){.ml-fc-spotlight,.ml-fc-spotlight::after,.ml-fc-progress i{animation:none!important;transition:none!important}}

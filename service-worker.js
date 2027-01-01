@@ -1,5 +1,5 @@
 /* MortaLeague offline shell. Authenticated/API data is never cached. */
-const CACHE_NAME = "mortaleague-shell-20270101-godmode-v16";
+const CACHE_NAME = "mortaleague-shell-20270101-king-thor-v17";
 const SHELL_ASSETS = [
   "/",
   "/index.html",
@@ -10,6 +10,8 @@ const SHELL_ASSETS = [
   "/pwa.js?v=godmode-20270101",
   "/enhancements.css?v=godmode-20270101",
   "/enhancements.js?v=godmode-20270101",
+  "/godmode.css?v=king-thor-20270101",
+  "/godmode.js?v=king-thor-20270101",
   "/manifest.webmanifest",
   "/favicon.svg",
   "/icon-192.png",
@@ -17,7 +19,7 @@ const SHELL_ASSETS = [
 ];
 const STATIC_PATHS = new Set([
   "/style.css", "/app.js", "/pwa.js", "/offline.css", "/manifest.webmanifest",
-  "/favicon.svg", "/icon-192.png", "/icon-512.png", "/enhancements.css", "/enhancements.js"
+  "/favicon.svg", "/icon-192.png", "/icon-512.png", "/enhancements.css", "/enhancements.js", "/godmode.css", "/godmode.js"
 ]);
 
 self.addEventListener("install", event => {

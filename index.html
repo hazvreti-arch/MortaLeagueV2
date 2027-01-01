@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0910">
+  <meta name="theme-color" content="#080b0d">
   <meta name="color-scheme" content="dark">
   <meta name="application-name" content="MortaLeague">
-  <meta name="description" content="MortaLeague resmî rehberi: Winner maç simülasyonu, Instagram oyuncu kariyeri, lig sistemleri ve kurallar.">
+  <meta name="description" content="MortaLeague: kulüp yönetimi, transfer ekonomisi, oyuncu kariyerleri ve Winner maç simülasyonlarını birleştiren futbol rol yapma evreni.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://mortaleague.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MortaLeague">
-  <meta property="og:title" content="MortaLeague — Resmî Lig Rehberi">
-  <meta property="og:description" content="Maçlar Winner'da simüle edilir. Oyuncu kariyerleri ve lig hikâyesi Instagram'da şekillenir.">
+  <meta property="og:title" content="MortaLeague — The Dark Football Era">
+  <meta property="og:description" content="Maçlar Winner’da simüle edilir; oyuncu kariyerleri, kulüp ekonomisi ve lig hikâyesi Instagram’da şekillenir.">
   <meta property="og:url" content="https://mortaleague.vercel.app/">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:image" content="https://mortaleague.vercel.app/icon-512.png">
@@ -20,8 +20,8 @@
   <meta property="og:image:height" content="512">
   <meta property="og:image:alt" content="MortaLeague amblemi">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="MortaLeague — Resmî Lig Rehberi">
-  <meta name="twitter:description" content="MortaLeague oyun akışı, sistemleri ve lig kuralları.">
+  <meta name="twitter:title" content="MortaLeague — The Dark Football Era">
+  <meta name="twitter:description" content="MortaLeague oyun akışı, oyuncu kariyerleri, kulüp sistemleri ve lig kuralları.">
   <meta name="twitter:image" content="https://mortaleague.vercel.app/icon-512.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/icon-192.png">
@@ -29,61 +29,78 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=glass-refine-20261223">
-  <title>MortaLeague — Resmî Lig Rehberi</title>
+  <link rel="stylesheet" href="style.css?v=godmode-20270101">
+  <link rel="stylesheet" href="enhancements.css?v=godmode-20270101">
+  <link rel="stylesheet" href="godmode.css?v=king-thor-20270101">
+  <title>MortaLeague — The Dark Football Era</title>
 </head>
 <body>
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
   <div class="ambient" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#home" data-page="home" aria-label="MortaLeague ana sayfa">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 2.8 21 12l-9 9.2L3 12 12 2.8Z" fill="#D9A5FF" stroke="#F0DAFF" stroke-width="1.1"/><path d="m12 6.5 5.4 5.5-5.4 5.5L6.6 12 12 6.5Z" fill="#9A4BCA"/></svg>
-        </span>
-        <span class="brand-name">MORTALLEAGUE</span>
-      </a>
+  <header class="site-header king-header">
+  <div class="header-inner">
+    <a class="brand king-brand" href="#home" data-page="home" aria-label="MortaLeague ana merkez">
+      <span class="brand-mark king-crest" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img">
+          <path d="M24 3 42 13.5v21L24 45 6 34.5v-21L24 3Z" fill="none" stroke="#E5C78B" stroke-width="1.5"/>
+          <path d="m24 9 12.5 7.3v15.4L24 39l-12.5-7.3V16.3L24 9Z" fill="#17201B" stroke="#A67CE0" stroke-width="1.2"/>
+          <path d="m24 14 7.5 5.5-2.8 11.2H19.3l-2.8-11.2L24 14Z" fill="#E5C78B"/>
+          <path d="M18 19.5h12M20 25h8M22 30h4" stroke="#11150F" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="king-brand-copy"><span class="brand-name">MORTALLEAGUE</span><small>THE DARK FOOTBALL ERA</small></span>
+    </a>
 
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Menüyü aç">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav" id="main-navigation" aria-label="Ana gezinme">
-        <button class="active" type="button" data-page="home" aria-current="page">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
-          <span>Ana Sayfa</span>
-        </button>
-        <button type="button" data-page="systems">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          <span>Sistemler</span>
-        </button>
-      </nav>
-    </div>
-  </header>
+    <div class="header-season"><span class="season-indicator"></span><span>OFFICIAL LEAGUE UNIVERSE</span><b>27</b></div>
+
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Menüyü aç">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav king-nav" id="main-navigation" aria-label="Ana gezinme">
+      <button class="active" type="button" data-page="home" aria-current="page"><span>00</span> MERKEZ</button>
+      <a class="nav-anchor" href="#league-world"><span>01</span> LİG EVRENİ</a>
+      <button type="button" data-page="systems"><span>02</span> 19 SİSTEM</button>
+      <a class="nav-anchor" href="#player-journey"><span>03</span> OYUNCU YOLCULUĞU</a>
+    </nav>
+
+    <button class="header-cta" type="button" data-page="systems">RULEBOOK <span aria-hidden="true">↗</span></button>
+  </div>
+</header>
 
   <main id="main-content">
-    <section class="page home-page active" id="page-home" aria-labelledby="home-title">
-      <div class="home-copy">
-        <div class="hero-overline"><span class="hero-overline-dot"></span><span>FOOTBALL ROLEPLAY EXPERIENCE</span><span class="hero-overline-year">EST. 2026</span></div>
-        <h1 id="home-title">SAHADA<br><span>SİMÜLASYON.</span><br>HİKÂYEDE SEN.</h1>
-        <p>Maçlar Winner'da simüle edilir. Oyuncu kariyerleri, kulüp hayatı ve lig hikâyesi Instagram'da şekillenir.</p>
-        <div class="hero-tags"><span>WINNER MATCH ENGINE</span><span>INSTAGRAM ROLEPLAY</span></div>
-        <div class="home-actions">
-          <button class="primary-button" type="button" data-page="systems">
-            Sistemleri görüntüle <span aria-hidden="true">↗</span>
-          </button>
-          <button class="tour-trigger" type="button" id="league-tour-open">
-            <span class="tour-trigger-icon" aria-hidden="true">▶</span>
-            Futbolcu olarak nasıl başlarım?
-          </button>
-        </div>
-      </div>
+    <section class="page home-page king-home active" id="page-home" aria-labelledby="home-title">
+  <section class="king-hero" aria-labelledby="home-title">
+    <div class="king-hero-atmosphere" aria-hidden="true">
+      <span class="hero-orbit hero-orbit-a"></span>
+      <span class="hero-orbit hero-orbit-b"></span>
+      <span class="hero-light hero-light-a"></span>
+      <span class="hero-light hero-light-b"></span>
+      <span class="hero-grid-floor"></span>
+    </div>
 
-      <aside class="home-emblem matchday-art" aria-label="MortaLeague canlı taktik animasyonu">
-        <div class="matchday-topline"><span><i></i> MORTALLEAGUE / MATCHDAY</span><span>THE GAME IS YOURS</span></div>
+    <div class="king-hero-copy" data-reveal>
+      <div class="king-overline"><span class="hero-overline-dot"></span> FOOTBALL ROLEPLAY EXPERIENCE <i></i> EST. 2026</div>
+      <div class="king-edition">THE NEXT CHAPTER / 2027 EDITION</div>
+      <h1 id="home-title">RULE THE<br><span>GAME.</span></h1>
+      <p class="king-lead">sadece maç kazanma. bir kulüp kur, kariyerini yaz, ekonomini yönet ve kendi futbol tarihini oluştur.</p>
+      <div class="king-hero-actions">
+        <button class="king-primary" type="button" data-page="systems">LİGİ KEŞFET <span aria-hidden="true">↗</span></button>
+        <button class="king-secondary" type="button" id="league-tour-open"><span class="play-mark" aria-hidden="true">▶</span> OYUNCU OLARAK BAŞLA</button>
+      </div>
+      <div class="king-proofline"><span class="proof-mark">M</span><span>ONE LEAGUE</span><i></i><span>TWO WORLDS</span><i></i><span>YOUR LEGACY</span></div>
+    </div>
+
+    <div class="king-hero-art" data-reveal>
+      <div class="hero-art-caption"><span>01 / MATCHDAY EXPERIENCE</span><span>TACTICAL FEED <i></i></span></div>
+      <div class="king-art-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+
+      <aside class="matchday-art king-match-panel" aria-label="MortaLeague örnek maç ve taktik animasyonu">
+        <div class="matchday-topline"><span><i></i> MORTALLEAGUE / MATCH CENTER</span><span>EXHIBITION · DEMO</span></div>
         <div class="matchday-scoreboard">
           <div class="score-team score-home"><span class="score-crest">ML</span><b>MORTA FC</b></div>
-          <div class="score-center"><small>ÖRNEK MAÇ · DEMO</small><strong>2 <i>:</i> 1</strong><span>72:18 <em>●</em></span></div>
+          <div class="score-center"><small>ÖRNEK MAÇ · CANLI VERİ DEĞİL</small><strong>2 <i>:</i> 1</strong><span>72:18 <em>●</em></span></div>
           <div class="score-team score-away"><b>RIVAL FC</b><span class="score-crest">RF</span></div>
         </div>
         <div class="matchday-stage">
@@ -130,35 +147,134 @@
           <div class="matchday-divider"></div>
           <div class="matchday-platform"><span class="platform-symbol insta-symbol">◎</span><div><small>OYUNCU KARİYERİ</small><b>INSTAGRAM</b></div><span class="platform-arrow">↗</span></div>
         </div>
-        <div class="matchday-footnote">ONE LEAGUE <i>·</i> TWO WORLDS <i>·</i> YOUR STORY</div>
+        <div class="matchday-footnote">TACTICS <i>·</i> MOMENTUM <i>·</i> LEGACY</div>
       </aside>
-    </section>
 
-    <section class="page systems-page" id="page-systems" aria-labelledby="systems-title">
-      <div class="systems-heading">
-        <div class="page-heading">
-          <span class="eyebrow">MORTALLEAGUE / RULEBOOK</span>
-          <h1 id="systems-title">LİGİN TÜM<br><span>KURALLARI.</span></h1>
-          <p>Her sistemin işleyişini, sınırlarını ve ödüllerini tek tek incele.</p>
-        </div>
-        <div class="systems-summary"><span class="systems-summary-mark">M</span><div><strong id="systems-total">—</strong><small>AKTİF SİSTEM</small></div><i></i><div><strong>01</strong><small>MERKEZİ REHBER</small></div></div>
-      </div>
+      <div class="king-art-stamp" aria-hidden="true"><span>ML</span><i>EST.</i><b>2026</b></div>
+      <div class="hero-art-foot"><span>THE LEAGUE IS YOURS</span><span>01 — 90 / INFINITE STORIES</span></div>
+    </div>
 
-      <div class="systems-toolbar">
-        <label class="search-field">
-          <span aria-hidden="true">⌕</span>
-          <input id="system-search" type="search" placeholder="Sistem ara..." autocomplete="off" aria-label="Sistemlerde ara">
-        </label>
-        <span class="results-count" id="systems-results" aria-live="polite"></span>
-      </div>
+    <div class="king-hero-bottomline"><span>SCROLL TO ENTER THE LEAGUE</span><span class="scroll-line"></span><span>01 / 04</span></div>
+  </section>
 
-      <div class="systems-grid" id="systems-grid" aria-live="polite"></div>
-    </section>
+  <section class="king-statbar" aria-label="MortaLeague genel bakış" data-reveal>
+    <article class="king-stat"><span class="stat-index">01</span><strong>19</strong><div><b>RESMÎ SİSTEM</b><small>tek merkezde lig kuralları</small></div></article>
+    <article class="king-stat"><span class="stat-index">02</span><strong>02</strong><div><b>PLATFORM</b><small>Winner + Instagram</small></div></article>
+    <article class="king-stat"><span class="stat-index">03</span><strong>€100M</strong><div><b>1. SIRA GELİRİ</b><small>lig sıralama ödülü</small></div></article>
+    <article class="king-stat"><span class="stat-index">04</span><strong>€4M</strong><div><b>GALİBİYET GELİRİ</b><small>MortaLeague A maç ödülü</small></div></article>
+  </section>
+
+  <section class="king-section league-world" id="league-world" aria-labelledby="league-world-title">
+    <div class="king-section-heading" data-reveal>
+      <div><span class="king-section-kicker">02 / THE LEAGUE UNIVERSE</span><h2 id="league-world-title">BİR LİG.<br><span>ÇOKLU SAHNE.</span></h2></div>
+      <p>her sistem başka bir karar demek. kulübünü yönet, oyuncunu geliştir, doğru anlaşmayı yap ve sezonun hikâyesini sen yaz.</p>
+    </div>
+
+    <div class="realm-grid">
+      <button class="realm-card realm-card-feature" type="button" data-open-system="10" data-reveal>
+        <span class="realm-top"><i>01 / CLUB MANAGEMENT</i><b>↗</b></span><span class="realm-glyph">♛</span>
+        <span class="realm-title">KULÜP<br>YÖNETİMİ</span><span class="realm-copy">maaşlar, sözleşmeler, kulüp bütçesi ve uzun vadeli kararlar.</span><span class="realm-link">SİSTEMİ İNCELE <i>↗</i></span>
+      </button>
+      <button class="realm-card" type="button" data-open-system="11" data-reveal>
+        <span class="realm-top"><i>02 / TRANSFER MARKET</i><b>↗</b></span><span class="realm-glyph">⇄</span>
+        <span class="realm-title">TRANSFER<br>PAZARI</span><span class="realm-copy">transfer, kiralama ve oyuncu hareketlerinin kuralları.</span><span class="realm-link">SİSTEMİ İNCELE <i>↗</i></span>
+      </button>
+      <button class="realm-card" type="button" data-open-system="7" data-reveal>
+        <span class="realm-top"><i>03 / SPONSORSHIP</i><b>↗</b></span><span class="realm-glyph">◇</span>
+        <span class="realm-title">SPONSORLUK<br>AĞI</span><span class="realm-copy">sponsor kategorileri, sözleşmeler ve başarı bonusları.</span><span class="realm-link">SİSTEMİ İNCELE <i>↗</i></span>
+      </button>
+      <button class="realm-card" type="button" data-open-system="13" data-reveal>
+        <span class="realm-top"><i>04 / STADIUM CULTURE</i><b>↗</b></span><span class="realm-glyph">⌂</span>
+        <span class="realm-title">STADYUM<br>PROJESİ</span><span class="realm-copy">kulübün sahası ve stadyum seviyelerinin işleyişi.</span><span class="realm-link">SİSTEMİ İNCELE <i>↗</i></span>
+      </button>
+      <button class="realm-card" type="button" data-open-system="17" data-reveal>
+        <span class="realm-top"><i>05 / PLAYER CAREER</i><b>↗</b></span><span class="realm-glyph">◎</span>
+        <span class="realm-title">OYUNCU<br>KARİYERİ</span><span class="realm-copy">oyuncu kimliği, paylaşım düzeni ve kariyer kuralları.</span><span class="realm-link">SİSTEMİ İNCELE <i>↗</i></span>
+      </button>
+      <button class="realm-card" type="button" data-open-system="18" data-reveal>
+        <span class="realm-top"><i>06 / LOYALTY PROGRAM</i><b>↗</b></span><span class="realm-glyph">✦</span>
+        <span class="realm-title">SADAKAT<br>PROGRAMI</span><span class="realm-copy">kulübe bağlılık ve sezonlar boyunca biriken bonuslar.</span><span class="realm-link">SİSTEMİ İNCELE <i>↗</i></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="king-economy-section" id="league-economy" aria-labelledby="economy-title">
+    <div class="economy-heading" data-reveal>
+      <span class="king-section-kicker">03 / THE ECONOMY ENGINE</span>
+      <h2 id="economy-title">SADECE SAHADA<br><span>KAZANILMAZ.</span></h2>
+      <p>başarı, doğru zamanda doğru kararı vermekle büyür. aşağıdaki tutarlar mevcut resmî rehberde yer alan örnek kurallardır.</p>
+    </div>
+    <div class="economy-cards">
+      <article class="economy-card economy-card-gold" data-reveal>
+        <div class="economy-card-top"><span>LEAGUE RANKING</span><b>01</b></div><strong>€100M</strong><h3>1. SIRA GELİRİ</h3><p>lig sıralama sistemindeki en yüksek derece ödülü.</p><button type="button" data-open-system="0">GELİR SİSTEMİ <i>↗</i></button>
+      </article>
+      <article class="economy-card economy-card-green" data-reveal>
+        <div class="economy-card-top"><span>MATCH REWARD</span><b>02</b></div><strong>€4M</strong><h3>MAÇ GALİBİYETİ</h3><p>MortaLeague A karşılaşmalarında belirtilen galibiyet geliri.</p><button type="button" data-open-system="0">MAÇ GELİRLERİ <i>↗</i></button>
+      </article>
+      <article class="economy-card economy-card-violet" data-reveal>
+        <div class="economy-card-top"><span>SPONSOR NETWORK</span><b>03</b></div><strong>€30M</strong><h3>STADYUM SPONSORU</h3><p>stadyum sponsorluğu için rehberde belirtilen azami imza bonusu.</p><button type="button" data-open-system="7">SPONSORLUK KURALLARI <i>↗</i></button>
+      </article>
+    </div>
+  </section>
+
+  <section class="king-dna-section" aria-labelledby="dna-title">
+    <div class="king-dna-intro" data-reveal><span class="king-section-kicker">04 / THE MORTA DNA</span><h2 id="dna-title">ÜÇ TEMEL.<br><span>TEK EVREN.</span></h2><p>futbolun üç farklı tarafı aynı ligde buluşur. her biri başka bir rekabet, başka bir hikâye.</p></div>
+    <div class="dna-list">
+      <article class="dna-item" data-reveal><span class="dna-number">01</span><div><h3>SAHA</h3><p>maçlar Winner üzerinde simüle edilir. sonuçlar rekabetin sportif tarafını belirler.</p></div><b>W</b></article>
+      <article class="dna-item" data-reveal><span class="dna-number">02</span><div><h3>KARİYER</h3><p>oyuncu kimliği, paylaşımlar ve kulüp hikâyesi Instagram topluluğunda yaşar.</p></div><b>◎</b></article>
+      <article class="dna-item" data-reveal><span class="dna-number">03</span><div><h3>EKONOMİ</h3><p>gelirler, sözleşmeler, transferler ve sponsorluklar kulüp stratejisini şekillendirir.</p></div><b>€</b></article>
+    </div>
+  </section>
+
+  <section class="king-journey-section" id="player-journey" aria-labelledby="journey-title">
+    <div class="king-section-heading" data-reveal>
+      <div><span class="king-section-kicker">05 / YOUR PLAYER JOURNEY</span><h2 id="journey-title">HİKÂYENİ<br><span>BAŞLAT.</span></h2></div>
+      <p>ilk profilinden ilk maçına kadar oyuncu yolculuğunu tanı. başlangıç rehberi adım adım ne yapacağını anlatır.</p>
+    </div>
+    <div class="journey-steps">
+      <article class="journey-step" data-reveal><span>01</span><i>◎</i><h3>KİMLİĞİNİ OLUŞTUR</h3><p>oyuncu hesabını ve kariyer kimliğini hazırla.</p></article>
+      <article class="journey-step" data-reveal><span>02</span><i>♛</i><h3>KULÜBÜNÜ BUL</h3><p>kulüp düzenini, sözleşmeni ve sorumluluklarını öğren.</p></article>
+      <article class="journey-step" data-reveal><span>03</span><i>⚽</i><h3>SAHAYA ÇIK</h3><p>maçlara katıl ve performansını kariyerine taşı.</p></article>
+      <article class="journey-step" data-reveal><span>04</span><i>✦</i><h3>İZ BIRAK</h3><p>sezon boyunca katkılarını ve başarılarını biriktir.</p></article>
+    </div>
+    <div class="journey-action" data-reveal><div><span>READY FOR KICK-OFF?</span><b>ilk adımını bugün at.</b></div><button class="king-primary" type="button" id="league-tour-open-secondary">YOLCULUĞU BAŞLAT <span>↗</span></button></div>
+  </section>
+
+  <section class="king-final-cta" data-reveal>
+    <div class="cta-emblem" aria-hidden="true">M</div>
+    <span class="king-section-kicker">THE DARK FOOTBALL ERA</span>
+    <h2>BU OYUNDA<br><span>YERİNİ AL.</span></h2>
+    <p>19 sistemi keşfet. kuralları öğren. kendi futbol hikâyeni yaz.</p>
+    <button class="king-primary" type="button" data-page="systems">RESMÎ SİSTEMLERE GİT <span aria-hidden="true">↗</span></button>
+  </section>
+</section>
+
+<section class="page systems-page" id="page-systems" aria-labelledby="systems-title">
+  <div class="systems-heading">
+    <div class="page-heading">
+      <span class="eyebrow">MORTALLEAGUE / OFFICIAL ARCHIVE</span>
+      <h1 id="systems-title">19 SİSTEM.<br><span>TEK KURAL KİTABI.</span></h1>
+      <p>ekonomi, transfer, kariyer, katkı ve turnuva kurallarını tek tek incele.</p>
+    </div>
+    <div class="systems-summary"><span class="systems-summary-mark">M</span><div><strong id="systems-total">—</strong><small>RESMÎ SİSTEM</small></div><i></i><div><strong>01</strong><small>MERKEZİ ARŞİV</small></div></div>
+  </div>
+
+  <div class="systems-toolbar">
+    <label class="search-field">
+      <span aria-hidden="true">⌕</span>
+      <input id="system-search" type="search" placeholder="transfer, maaş, sponsor, katkı..." autocomplete="off" aria-label="Sistemlerde ara">
+    </label>
+    <span class="results-count" id="systems-results" aria-live="polite"></span>
+  </div>
+
+  <div class="systems-grid" id="systems-grid" aria-live="polite"></div>
+</section>
   </main>
 
-  <footer class="site-footer">
-    <span>© 2026 MORTALLEAGUE <i>·</i> OFFICIAL RULEBOOK</span>
-    <span>BU LİGİN HİKÂYESİ SAHADA BAŞLAR, TOPLULUKTA YAŞAR.</span>
+  <footer class="site-footer king-footer">
+    <span>© 2027 MORTALLEAGUE <i>·</i> THE DARK FOOTBALL ERA</span>
+    <span>ONE LEAGUE <i>·</i> TWO WORLDS <i>·</i> YOUR LEGACY</span>
+    <button type="button" class="privacy-settings-link" id="privacy-settings-open">ANALİTİK TERCİHİ</button>
   </footer>
 
   <div class="system-detail-backdrop" id="system-detail-backdrop" hidden>
@@ -212,8 +328,26 @@
     </section>
   </div>
 
+
+  <aside class="privacy-banner" id="privacy-consent-banner" role="dialog" aria-modal="false" aria-labelledby="privacy-consent-title" aria-describedby="privacy-consent-description" hidden>
+    <div class="privacy-banner-mark" aria-hidden="true">M</div>
+    <div class="privacy-banner-copy">
+      <span class="privacy-banner-kicker">YOUR DATA · YOUR CALL</span>
+      <h2 id="privacy-consent-title">analitik tercihin</h2>
+      <p id="privacy-consent-description">kabul edersen yalnızca anonim sayfa görüntüleme ve temel performans ölçümleri gönderilir. tıklama, form içeriği ve oturum kaydı toplanmaz. reddedersen hiçbir analitik kodu yüklenmez.</p>
+      <small id="privacy-consent-status" aria-live="polite">tercihin bu cihazda saklanır</small>
+    </div>
+    <div class="privacy-banner-actions">
+      <button type="button" class="privacy-accept" id="privacy-consent-accept">KABUL ET <span>↗</span></button>
+      <button type="button" class="privacy-reject" id="privacy-consent-reject">REDDET</button>
+    </div>
+  </aside>
+
   <noscript><p class="noscript-message">MortaLeague rehberini görüntülemek için tarayıcında JavaScript etkin olmalı.</p></noscript>
-  <script src="app.js?v=glass-refine-20261223" defer></script>
-  <script src="pwa.js?v=glass-refine-20261223" defer></script>
+  <script src="app.js?v=godmode-20270101" defer></script>
+  <script src="enhancements.js?v=godmode-20270101" defer></script>
+  <script src="godmode.js?v=king-thor-20270101" defer></script>
+  <script src="privacy-consent.js?v=king-thor-20270101" defer></script>
+  <script src="pwa.js?v=godmode-20270101" defer></script>
 </body>
 </html>

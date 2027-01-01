@@ -7,11 +7,25 @@
   const nav = document.getElementById("main-navigation");
   const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
 
-  // Anchor navigation should also close the mobile menu.
+  // Anchor navigation also switches back to the home page when needed.
   nav?.addEventListener("click", event => {
-    if (event.target.closest(".nav-anchor")) {
-      header?.classList.remove("menu-open");
-      document.getElementById("nav-toggle")?.setAttribute("aria-expanded", "false");
+    const anchor = event.target.closest(".nav-anchor");
+    if (!anchor) return;
+    event.preventDefault();
+    header?.classList.remove("menu-open");
+    document.getElementById("nav-toggle")?.setAttribute("aria-expanded", "false");
+    const targetId = anchor.getAttribute("href")?.slice(1);
+    const home = document.getElementById("page-home");
+    const showHome = () => {
+      history.replaceState({ page: "home" }, "", "#home");
+      document.getElementById(targetId)?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      history.replaceState({ page: "home" }, "", "#" + targetId);
+    };
+    if (!home?.classList.contains("active")) {
+      document.querySelector('[data-page="home"]')?.click();
+      window.setTimeout(showHome, 100);
+    } else {
+      showHome();
     }
   });
 

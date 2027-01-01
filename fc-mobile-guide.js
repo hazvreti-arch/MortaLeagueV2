@@ -62,8 +62,8 @@ const place=()=>{
  spotlight.style.height=Math.max(24,r.height+pad*2)+"px";
 
  const mobile=innerWidth<=700;
- const cw=Math.min(mobile?innerWidth*.40:innerWidth*.31,mobile?176:390);
- const ch=Math.min(mobile?innerHeight*.32:innerHeight*.60,mobile?300:610);
+ const cw=Math.min(mobile?innerWidth*.34:innerWidth*.29,mobile?148:360);
+ const ch=Math.min(mobile?innerHeight*.25:innerHeight*.52,mobile?230:520);
  const dr=dialog.getBoundingClientRect(),gap=mobile?12:24;
  const maxY=Math.max(72,Math.min(innerHeight-ch-8,dr.top-ch-gap));
  const ys=[Math.max(64,innerHeight*.10),Math.max(64,(maxY+64)/2),maxY];
@@ -83,7 +83,7 @@ const place=()=>{
  character.style.width=cw+"px";
  character.style.height=ch+"px";
 };
-const render=async()=>{const step=steps[current];clearTarget();tag.textContent=step.tag;title.textContent=step.title;body.textContent=step.body;count.textContent=String(current+1).padStart(2,"0")+" / "+String(steps.length).padStart(2,"0");progress.style.width=((current+1)/steps.length*100)+"%";prev.disabled=current===0;next.innerHTML=current===steps.length-1?"TAMAMLA <b>✓</b>":"DEVAM ET <b>↗</b>";root.classList.toggle("ml-fc-system-step",Number.isInteger(step.system));target=await locate(step);if(!target){body.textContent+=" (bu bölüm şu anda yüklenemedi; sonraki adıma geçebilirsin.)";spotlight.style.width="0px";return}place()};
+const render=async()=>{const step=steps[current];clearTarget();tag.textContent=step.tag;title.textContent=step.title;body.textContent=step.body;count.textContent=String(current+1).padStart(2,"0")+" / "+String(steps.length).padStart(2,"0");progress.style.width=((current+1)/steps.length*100)+"%";prev.disabled=current===0;next.innerHTML=current===steps.length-1?"TAMAMLA <b>✓</b>":"DEVAM ET <b>↗</b>";root.classList.toggle("ml-fc-system-step",Number.isInteger(step.system));target=await locate(step);if(!target){body.textContent+=" (bu bölüm şu anda yüklenemedi; sonraki adıma geçebilirsin.)";spotlight.style.width="0px";return}target.classList.add("ml-fc-target");place()};
 const finish=()=>{clearTarget();root.hidden=true;document.body.classList.remove("ml-fc-guide-open");try{localStorage.setItem(KEY,"done")}catch{}};
 const open=()=>{current=0;root.hidden=false;document.body.classList.add("ml-fc-guide-open");render()};
 prev.addEventListener("click",()=>{if(current>0){current--;render()}});

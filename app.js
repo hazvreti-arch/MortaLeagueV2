@@ -182,7 +182,7 @@ function renderSystems(query = "") {
     number.className = "system-number";
     number.append(document.createTextNode(String(system.index + 1).padStart(2, "0") + " "));
     const type = document.createElement("i");
-    type.textContent = "/ SYSTEM";
+    type.textContent = "/ KURAL";
     number.append(type);
     const glyph = document.createElement("span");
     glyph.className = "system-glyph";
@@ -233,12 +233,37 @@ function renderSystems(query = "") {
 }
 renderSystems();
 
-systemSearch?.addEventListener("input", event => renderSystems(event.currentTarget.value));
+const quickSystemFilters = [...document.querySelectorAll("[data-system-query]")];
+const syncQuickFilters = value => {
+  quickSystemFilters.forEach(button => {
+    const active = button.dataset.systemQuery === value;
+    button.setAttribute("aria-pressed", String(active));
+    button.classList.toggle("active", active);
+  });
+};
+
+systemSearch?.addEventListener("input", event => {
+  renderSystems(event.currentTarget.value);
+  syncQuickFilters(event.currentTarget.value);
+});
+
+quickSystemFilters.forEach(button => {
+  button.addEventListener("click", () => {
+    if (!systemSearch) return;
+    const query = button.dataset.systemQuery || "";
+    systemSearch.value = query;
+    renderSystems(query);
+    syncQuickFilters(query);
+    systemSearch.focus({ preventScroll: true });
+  });
+});
+
 systemSearch?.addEventListener("keydown", event => {
   if (event.key === "Escape" && systemSearch.value) {
     event.preventDefault();
     systemSearch.value = "";
     renderSystems("");
+    syncQuickFilters("");
   }
 });
 

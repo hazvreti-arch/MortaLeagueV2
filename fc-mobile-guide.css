@@ -48,3 +48,101 @@ body.ml-fc-guide-open{overflow-x:hidden!important}
 .academy-guide{width:100%;max-width:900px;margin-inline:auto}
 
 /* Scroll-performance audit release: 2027-01-02. */
+
+
+/* New-player journey: plain language, fewer competing decorations, readable cards. */
+.ml-fc-scrim{background:rgba(4,8,8,.72)}
+.ml-fc-spotlight{box-shadow:0 0 10px rgba(235,195,113,.55),inset 0 0 8px rgba(235,195,113,.08)}
+.ml-fc-spotlight::after{display:none}
+.ml-fc-dialog{width:min(420px,calc(100vw - 32px));max-height:min(38vh,350px);padding:20px 22px 17px}
+.ml-fc-dialog p{font-size:13px;line-height:1.62}
+.ml-fc-character{filter:drop-shadow(0 8px 18px rgba(0,0,0,.28))}
+@media(max-width:700px){
+ .ml-fc-dialog{max-height:min(34vh,300px);padding:14px 14px 11px}
+ .ml-fc-dialog p{font-size:12px;line-height:1.5}
+ .ml-fc-character{opacity:.94}
+}
+@media(max-width:380px){
+ .ml-fc-dialog{max-height:min(35vh,288px);padding:12px 11px 10px}
+ .ml-fc-dialog p{font-size:11.5px;line-height:1.45}
+}
+
+/* A simple route for first-time visitors, rather than a dashboard full of abstract stats. */
+.king-statbar.start-steps{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+.king-statbar.start-steps .king-stat{min-width:0;min-height:96px;padding:20px 18px;gap:13px}
+.king-statbar.start-steps .king-stat strong{font-size:18px;letter-spacing:.6px}
+.king-statbar.start-steps .king-stat div{min-width:0}
+.king-statbar.start-steps .king-stat div b{font-size:9px;letter-spacing:.6px}
+.king-statbar.start-steps .king-stat div small{font-size:11px;line-height:1.45}
+.academy-heading h2{font-family:"Space Grotesk","DM Sans",sans-serif;letter-spacing:-1.4px}
+.academy-heading>p{font-size:13px;line-height:1.7}
+.academy-guide-topline{font-size:9px;letter-spacing:1.1px}
+.academy-step-tab{font-size:8px}
+.academy-step-tab span{font-size:9px}
+.academy-step-panel p{font-size:13px;line-height:1.65}
+.academy-step-panel li{font-size:12px;line-height:1.55}
+.academy-guide-controls .academy-control{font-size:9px}
+.academy-full-guide{font-size:8px;letter-spacing:.7px}
+
+/* Three rules new players actually need before opening the full archive. */
+#league-economy .economy-heading h2{font-family:"Space Grotesk","DM Sans",sans-serif;letter-spacing:-1.3px}
+#league-economy .economy-heading p{font-size:13px;line-height:1.7}
+#league-economy .economy-card{padding:20px 17px;display:flex;flex-direction:column;min-height:258px}
+#league-economy .economy-card-top{font-size:8px}
+#league-economy .economy-card>strong{font-size:clamp(23px,2.3vw,30px);line-height:1.1;margin:20px 0 12px;overflow-wrap:anywhere}
+#league-economy .economy-card h3{font-size:12px;line-height:1.35}
+#league-economy .economy-card p{font-size:12px;line-height:1.65;min-height:0;margin-bottom:18px}
+#league-economy .economy-card button{margin-top:auto;font-size:8px}
+
+/* The rulebook keeps its 19 original rules but removes the decorative stadium detour. */
+.rule-library{margin-top:22px}
+.rule-library-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin:0 0 18px;padding:20px 22px;border:1px solid rgba(226,193,127,.16);border-radius:16px;background:linear-gradient(120deg,rgba(19,28,25,.88),rgba(11,17,16,.92))}
+.rule-library-heading h2{margin:8px 0;color:#f0f0e9;font:700 clamp(20px,2.5vw,29px)/1.12 "Space Grotesk",sans-serif;letter-spacing:-.7px}
+.rule-library-heading p{max-width:56ch;margin:0;color:#9daaa2;font-size:12px;line-height:1.65}
+.rule-start-hint{display:grid;gap:7px;flex:0 0 auto}
+.rule-start-hint>span,.system-quick-filters>span{color:#a99163;font:700 8px "Space Grotesk",sans-serif;letter-spacing:1.2px}
+.rule-start-hint button{min-height:40px;padding:0 13px;border:1px solid rgba(226,193,127,.36);border-radius:9px;background:rgba(226,193,127,.09);color:#ecd8ae;font:700 9px "Space Grotesk",sans-serif;letter-spacing:.3px;cursor:pointer}
+.rule-start-hint button b{margin-left:8px;color:#e6c47c}
+.system-quick-filters{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.system-quick-filters button{min-height:34px;padding:0 12px;border:1px solid rgba(226,230,225,.13);border-radius:999px;background:rgba(255,255,255,.025);color:#b6c0b8;font:600 10px "DM Sans",sans-serif;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.system-quick-filters button:hover,.system-quick-filters button.active,.system-quick-filters button[aria-pressed="true"]{border-color:rgba(226,193,127,.5);background:rgba(226,193,127,.1);color:#f0dba8}
+.systems-page .stadium-stands{padding:0;border:0;background:transparent}
+.systems-page .stadium-system-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0}
+.systems-page .stadium-system-card{min-height:160px;padding:15px 14px 12px;border-radius:12px}
+.systems-page .stadium-system-card .system-card-copy{min-height:0;margin-top:11px}
+.systems-page .stadium-system-card h3{font:700 13px/1.35 "Space Grotesk",sans-serif;overflow-wrap:normal}
+.systems-page .stadium-system-card p{font:400 11px/1.55 "DM Sans",sans-serif;margin-top:7px;color:#a4afa7}
+.systems-page .stadium-system-card .system-detail-button{font-size:8px}
+.systems-page .stadium-system-card .system-number{font-size:8px}
+.systems-page .stadium-system-card .system-glyph{font-size:16px}
+.systems-page .systems-toolbar{margin:22px 0 13px}
+.systems-page .search-field{min-height:54px}
+.systems-page .results-count{font-size:10px}
+.systems-page .page-heading p{font-size:13px;line-height:1.7}
+.systems-page .page-heading h1{font-family:"Space Grotesk","DM Sans",sans-serif;letter-spacing:-1.6px}
+@media(max-width:820px){
+ .king-statbar.start-steps{grid-template-columns:1fr}
+ .king-statbar.start-steps .king-stat{min-height:72px;display:grid;grid-template-columns:28px 94px minmax(0,1fr);align-items:center;gap:9px;padding:12px 14px}
+ .king-statbar.start-steps .king-stat div{width:auto;padding:0}
+ .king-statbar.start-steps .king-stat strong{font-size:13px}
+ .king-statbar.start-steps .king-stat div b{font-size:8px}
+ .king-statbar.start-steps .king-stat div small{font-size:10px}
+ .king-statbar.start-steps .king-stat:nth-child(3){border-top:1px solid rgba(226,230,225,.09);border-left:0}
+ .rule-library-heading{align-items:flex-start;flex-direction:column;padding:17px}
+ .systems-page .stadium-system-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ .king-statbar.start-steps .king-stat{grid-template-columns:24px 78px minmax(0,1fr);padding:11px 10px}
+ .king-statbar.start-steps .king-stat strong{font-size:11px}
+ .king-statbar.start-steps .king-stat div b{font-size:7px}
+ .king-statbar.start-steps .king-stat div small{font-size:9px}
+ .rule-start-hint{width:100%}
+ .rule-start-hint button{width:100%;text-align:left}
+ .system-quick-filters{gap:6px}
+ .system-quick-filters button{min-height:32px;padding:0 10px;font-size:9px}
+ .systems-page .stadium-system-grid{gap:8px}
+ .systems-page .stadium-system-card{min-height:155px;padding:12px 10px}
+ .systems-page .stadium-system-card h3{font-size:12px}
+ .systems-page .stadium-system-card p{font-size:10px;line-height:1.5}
+ .systems-page .stadium-system-card .system-detail-button{font-size:7px}
+}

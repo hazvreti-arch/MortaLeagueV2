@@ -4,7 +4,7 @@
 
   const steps = [
     {
-      kicker: "01 / PLAYER IDENTITY",
+      kicker: "01 / OYUNCU PROFİLİ",
       title: "oyuncu profilini hazırla",
       description: "temsil edeceğin futbolcu için instagram hesabını hazırla. kullanıcı adını, profil fotoğrafını ve bio bölümünü düzenle. bu hesap mortaleague içindeki oyuncu kimliğin olacak.",
       points: [
@@ -14,7 +14,7 @@
       ]
     },
     {
-      kicker: "02 / FIND YOUR CLUB",
+      kicker: "02 / KULÜP BUL",
       title: "sana uygun kulüple görüş",
       description: "kulüplerin duyurularını ve kadro ihtiyaçlarını takip et. yönetim hesabına instagram dm üzerinden ulaş, kendini tanıt ve gelen teklifi değerlendir.",
       points: [
@@ -24,7 +24,7 @@
       ]
     },
     {
-      kicker: "03 / CONTRACT & RIGHTS",
+      kicker: "03 / SÖZLEŞME VE HAKLAR",
       title: "sözleşmeni netleştir",
       description: "gol, asist ve antrenman gibi yükümlülükleri kulübünle kararlaştır. maaşın güncel oyuncu değerinden düşük olamaz ve 5 katını aşamaz. sözleşmede bonus ödemesi yoktur.",
       points: [
@@ -34,7 +34,7 @@
       ]
     },
     {
-      kicker: "04 / MATCHDAY & CONTRIBUTIONS",
+      kicker: "04 / MAÇ VE KATKI",
       title: "maçını takip et, katkını kaydet",
       description: "karşılaşmalar winner uygulamasında lig yöneticileri tarafından simüle edilir. kulübün antrenman paylaşımında adın yer alırsa oyuncu değerine 100.000€ eklenir.",
       points: [

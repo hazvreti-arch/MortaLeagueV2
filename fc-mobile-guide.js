@@ -1,52 +1,19 @@
 /* FC Mobile-inspired first-visit onboarding. Real controls and all 19 systems are spotlighted. */
 (() => {
 "use strict";
-const KEY="mortaleague-fcmobile-guide-v1";
-const systems=[
-["Yayın Geliri Sistemi","lig sıralaması, maç sonuçları ve kupa başarılarından kazanılan gelirleri burada öğrenirsin."],
-["Oyuncu Katkı Değerleri","gol, asist, gym ve kupa başarılarının oyuncu değerine nasıl yansıdığını gösterir."],
-["Telefon Satın Alma Sistemi","oyuncuların telefon seçeneklerini, fiyatlarını ve değer katkılarını açıklar."],
-["Ev Satın Alma Sistemi","ev seviyelerini, satın alma tutarlarını ve oyuncu değerine katkılarını anlatır."],
-["Taşıt Alma Sistemi","taşıt seçeneklerini ve her seçeneğin oyuncu değerine etkisini gösterir."],
-["Ödül Sistemi","bireysel ve sezonluk başarıların karşılığındaki ödülleri açıklar."],
-["UCL / UEL / UECL Oyuncu Katkıları","Avrupa kupaları ve uluslararası turnuvalardaki oyuncu katkı değerlerini gösterir."],
-["Sponsorluk Sistemi","sponsor türlerini, takım sınırlarını, sözleşme süresini ve kupa bonuslarını anlatır."],
-["Teknik Direktör Olma Sistemi","teknik direktör olarak lige katılma ve kayıt sürecini açıklar."],
-["Teknik Direktör Değerleri","teknik direktörlerin maç ve kupa başarılarından kazandığı değerleri gösterir."],
-["Maaş ve Sözleşme Sistemi","maaş sınırlarını, sözleşme şartlarını ve bonus kurallarını açıklar."],
-["Transfer ve Kiralama Sistemi","bonservis, kiralama, kulüp izni ve kadro sınırlarını anlatır."],
-["UCL / UEL / UECL Gelir Sistemi","Avrupa kupalarında maç, tur ve şampiyonluk gelirlerini gösterir."],
-["Stadyum Sistemi","beş stadyum seviyesinin maliyetini ve takım gücüne katkısını açıklar."],
-["Katkı Sınırı Sistemi","mevkilere göre maç başına gol ve asist sınırlarını gösterir."],
-["Yaş Sistemi","oyuncu yaş kategorilerini ve sezon sonundaki değişimleri açıklar."],
-["Kulüp Antrenman Paylaşımı","kulüp antrenman gönderilerinin oyuncu değerine katkısını anlatır."],
-["Oyuncu Olma Kuralları","oyuncu haklarını, profil şartlarını ve sezonluk sorumlulukları toplar."],
-["Sadakat Bonusu Sistemi","aynı kulüpte devam eden sezonların sadakat bonusunu açıklar."]
-];
+const KEY="mortaleague-fcmobile-guide-v2";
 const steps=[
-{page:"home",selector:"#home-title",title:"Mortaleague'e hoş geldin",body:"ben mbappé. bu ligde sadece maç oynamazsın; oyuncu olursun, kulüp seçersin, sözleşme yaparsın ve kendi kariyerini kurarsın. şimdi sana her bölümü tek tek göstereceğim.",tag:"BAŞLANGIÇ"},
-{page:"home",selector:".king-primary[data-page='systems']",title:"Ligi keşfet",body:"bu butona dokun. arena açıldığında rehber otomatik olarak arama alanına geçecek.",tag:"ANA SAYFA / LİG",advanceTo:16,preventTargetAction:true},
-{page:"home",selector:"#ml-tour-player-start",title:"Oyuncu olarak başla",body:"bu düğme oyuncu yolculuğunu başlatır. dokunduğunda seni profil adımlarına götüreceğim.",tag:"ANA SAYFA / OYUNCU",advanceTo:3,preventTargetAction:true},
-{page:"home",openMenu:true,selector:"#main-navigation .nav-anchor[href='#league-academy']",title:"Akademi",body:"akademiye dokunduğunda ilk profil adımını birlikte inceleyeceğiz.",tag:"MENÜ / AKADEMİ",advanceTo:4},
-{page:"home",selector:"#league-academy .academy-step-tab:nth-child(1)",title:"Profil adımı",body:"bu sekme oyuncu kimliğini hazırlar. sekmeye dokununca sıradaki adımı göstereceğim.",tag:"AKADEMİ / 01",advanceTo:5},
-{page:"home",selector:"#league-academy .academy-step-tab:nth-child(2)",title:"Kulüp adımı",body:"kulüp arama, yönetimle görüşme ve teklifleri değerlendirme burada anlatılır.",tag:"AKADEMİ / 02",advanceTo:6},
-{page:"home",selector:"#league-academy .academy-step-tab:nth-child(3)",title:"Sözleşme adımı",body:"maaş, sözleşme süresi ve oyuncu hakları bu sekmede. dokunup sıradaki bölüme geçebilirsin.",tag:"AKADEMİ / 03",advanceTo:7},
-{page:"home",selector:"#league-academy .academy-step-tab:nth-child(4)",title:"Maç adımı",body:"maç katkıları, paylaşım düzeni ve kariyer takibi bu sekmede anlatılır.",tag:"AKADEMİ / 04",advanceTo:8},
-{page:"home",selector:".academy-step-tabs",title:"Adımlar arasında geçiş",body:"bu dört sekmeye dokunarak profil, kulüp, sözleşme ve maç adımları arasında geçiş yapabilirsin.",tag:"AKADEMİ / KONTROL",advanceTo:9},
-{page:"home",selector:"#academy-step-next",title:"Sonraki adım düğmesi",body:"bu düğme akademi içindeki bir sonraki adıma geçer. dokun ve rehberin devamını gör.",tag:"AKADEMİ / KONTROL",advanceTo:10},
-{page:"home",selector:"#academy-open-tour",title:"Ayrıntılı oyuncu rehberi",body:"bu düğme ayrı bir 10 adımlı oyuncu rehberini açar. önce bu kısa tanıtımı bitirelim; ardından ayrıntılı rehberi buradan açabilirsin.",tag:"AKADEMİ / DETAY",advanceTo:11,preventTargetAction:true},
-{page:"home",openMenu:true,selector:"#main-navigation .nav-anchor[href='#league-economy']",title:"Ekonomi",body:"ekonomi bölümüne dokunduğunda gelir ve ödül kartlarını tek tek göstereceğim.",tag:"MENÜ / EKONOMİ",advanceTo:12},
-{page:"home",selector:"#league-economy .economy-card:nth-child(1) button",title:"Lig gelirleri",body:"bu kart lig sıralama ve maç gelirlerini açar. bu eğitimde kuralı burada açıklayıp sıradaki karta geçeceğiz.",tag:"EKONOMİ / 01",advanceTo:13,preventTargetAction:true},
-{page:"home",selector:"#league-economy .economy-card:nth-child(2) button",title:"Maç ödülleri",body:"galibiyet ve beraberlik gelirlerinin nasıl hesaplandığını bu karttan incelersin. sıradaki karta geçmek için dokun.",tag:"EKONOMİ / 02",advanceTo:14,preventTargetAction:true},
-{page:"home",selector:"#league-economy .economy-card:nth-child(3) button",title:"Sponsorluk kuralları",body:"sponsor türleri, bonuslar ve sözleşme şartları bu kartta açıklanır. dokunduğunda arenaya geçeceğiz.",tag:"EKONOMİ / 03",advanceTo:15,preventTargetAction:true},
-{page:"home",openMenu:true,selector:"#main-navigation [data-page='systems']",title:"Arena ve sistemler",body:"arena düğmesine dokun. ardından 19 sistemin her birini ayrı ayrı gezeceğiz.",tag:"MENÜ / ARENA",advanceTo:16,preventTargetAction:true},
-{page:"systems",selector:"#system-search",title:"Kural kitabında ara",body:"bir kuralı arıyorsan buraya transfer, maaş, sponsor veya istediğin başka bir kelimeyi yaz. sonuçlar anında filtrelenir.",tag:"ARENA / ARAMA"},
-...systems.map((item,i)=>({page:"systems",selector:".stadium-system-card:nth-child("+(i+1)+")",title:item[0],body:item[1]+" bu tribüne dokunduğunda sıradaki sistemin açıklamasına geçeceğiz.",tag:"SİSTEM "+String(i+1).padStart(2,"0")+" / 19",system:i,advanceTo:18+i,preventTargetAction:true}))
+{page:"home",selector:"#home-title",title:"MortaLeague'e hoş geldin",body:"MortaLeague bir futbol kariyeri rol yapma ligi. maçlar lig yöneticileri tarafından Winner'da simüle edilir; oyuncu kimliğin, paylaşımların ve kariyerin Instagram üzerinden takip edilir.",tag:"BAŞLANGIÇ · 1/6"},
+{page:"home",selector:".academy-step-tabs",title:"Dört adımda lige katıl",body:"önce oyuncu profilini hazırla. sonra kulüple görüş, sözleşmeni netleştir ve maç katkılarını takip et. bu bölümde dört adımı istediğin sırayla inceleyebilirsin.",tag:"İLK ADIMLAR · 2/6"},
+{page:"home",selector:"#league-economy .economy-heading",title:"Başlamadan önce bilmen gerekenler",body:"maaşın oyuncu değerinin 1 ile 5 katı arasında olur. kulübünün izni olmadan transfer olamazsın. takımın attığı goller de otomatik olarak senin istatistiğine yazılmaz.",tag:"TEMEL KURALLAR · 3/6"},
+{page:"home",openMenu:true,selector:"#main-navigation [data-page='systems']",title:"Bütün kurallar tek yerde",body:"buradan 19 başlıklı kural kitabını aç. maaş, transfer, gol, sadakat veya merak ettiğin başka bir konuyu aratabilirsin.",tag:"KURAL KİTABI · 4/6",advanceTo:4},
+{page:"systems",selector:"#system-search",title:"Aradığın kuralı yaz",body:"arama alanına bir kelime yaz veya altındaki hızlı başlıklardan birini seç. yalnızca eşleşen kurallar görünür; bir karta dokununca ayrıntısı açılır.",tag:"KURAL KİTABI · 5/6",resetSearch:true},
+{page:"systems",selector:".stadium-system-card:nth-child(18)",title:"Önce oyuncu olma kurallarını oku",body:"ilk olarak bu başlığı incele. ardından maaş, transfer, katkı ve sadakat kurallarına geçebilirsin. diğer tüm sistemler de bu sayfada duruyor.",tag:"NEREDEN BAŞLAMALI? · 6/6",resetSearch:true}
 ];
 const $=(s,r=document)=>r.querySelector(s);
 let current=0,target=null,positionFrame=0,renderVersion=0,previousScrollBehavior="",previousFocus=null;
 const root=document.createElement("div");root.id="ml-fc-guide";root.hidden=true;
-root.innerHTML='<div class="ml-fc-scrim ml-fc-scrim-top" aria-hidden="true"></div><div class="ml-fc-scrim ml-fc-scrim-right" aria-hidden="true"></div><div class="ml-fc-scrim ml-fc-scrim-bottom" aria-hidden="true"></div><div class="ml-fc-scrim ml-fc-scrim-left" aria-hidden="true"></div><div class="ml-fc-character" aria-hidden="true"><img src="/assets/mbappe-guide-hq.webp" alt="" fetchpriority="high"></div><section class="ml-fc-dialog" role="dialog" aria-modal="true" aria-labelledby="ml-fc-title" aria-describedby="ml-fc-body"><div class="ml-fc-top"><span class="ml-fc-brand"><i>M</i> MORTALLEAGUE <small>MBAPPÉ / REHBER</small></span><span id="ml-fc-count">01 / 36</span></div><div class="ml-fc-progress"><i id="ml-fc-progress"></i></div><span class="ml-fc-tag" id="ml-fc-tag">BAŞLANGIÇ</span><h2 id="ml-fc-title">MortaLeague rehberine hoş geldin</h2><p id="ml-fc-body"></p><div class="ml-fc-foot"><button type="button" id="ml-fc-skip">EĞİTİMİ ATLA</button><div><button type="button" id="ml-fc-prev">GERİ</button><button type="button" class="ml-fc-next" id="ml-fc-next">DEVAM ET <b>↗</b></button></div></div></section>';
+root.innerHTML='<div class="ml-fc-scrim ml-fc-scrim-top" aria-hidden="true"></div><div class="ml-fc-scrim ml-fc-scrim-right" aria-hidden="true"></div><div class="ml-fc-scrim ml-fc-scrim-bottom" aria-hidden="true"></div><div class="ml-fc-scrim ml-fc-scrim-left" aria-hidden="true"></div><div class="ml-fc-character" aria-hidden="true"><img src="/assets/mbappe-guide-hq.webp" alt="" fetchpriority="high"></div><section class="ml-fc-dialog" role="dialog" aria-modal="true" aria-labelledby="ml-fc-title" aria-describedby="ml-fc-body"><div class="ml-fc-top"><span class="ml-fc-brand"><i>M</i> MORTALLEAGUE <small>MBAPPÉ / REHBER</small></span><span id="ml-fc-count">01 / 06</span></div><div class="ml-fc-progress"><i id="ml-fc-progress"></i></div><span class="ml-fc-tag" id="ml-fc-tag">BAŞLANGIÇ</span><h2 id="ml-fc-title">MortaLeague rehberine hoş geldin</h2><p id="ml-fc-body"></p><div class="ml-fc-foot"><button type="button" id="ml-fc-skip">EĞİTİMİ ATLA</button><div><button type="button" id="ml-fc-prev">GERİ</button><button type="button" class="ml-fc-next" id="ml-fc-next">DEVAM ET <b>↗</b></button></div></div></section>';
 document.body.append(root);
 
 const topScrim=$(".ml-fc-scrim-top",root),rightScrim=$(".ml-fc-scrim-right",root),bottomScrim=$(".ml-fc-scrim-bottom",root),leftScrim=$(".ml-fc-scrim-left",root);
@@ -78,7 +45,7 @@ const shadeWholeViewport=()=>{
 const locate=async(step,version)=>{
  if(version!==renderVersion)return null;
  page(step.page);
- if(step.page==="systems"&&(step.selector==="#system-search"||step.system===0)){
+ if(step.page==="systems"&&(step.resetSearch||step.selector==="#system-search"||step.system===0)){
   const search=$("#system-search");
   if(search&&search.value){search.value="";search.dispatchEvent(new Event("input",{bubbles:true}));}
  }
@@ -126,8 +93,8 @@ const placeCoach=()=>{
  if(!target||root.hidden)return;
  const rect=target.getBoundingClientRect();
  const mobile=innerWidth<=700;
- const coachWidth=Math.min(mobile?innerWidth*.37:innerWidth*.29,mobile?160:360);
- const coachHeight=Math.min(mobile?innerHeight*.30:innerHeight*.52,mobile?260:520);
+ const coachWidth=Math.min(mobile?innerWidth*.30:innerWidth*.22,mobile?126:260);
+ const coachHeight=Math.min(mobile?innerHeight*.22:innerHeight*.36,mobile?180:320);
  const dialogRect=dialog.getBoundingClientRect(),gap=mobile?12:24;
  const maxY=Math.max(72,Math.min(innerHeight-coachHeight-8,dialogRect.top-coachHeight-gap));
  const yCandidates=[Math.max(64,innerHeight*.10),Math.max(64,(maxY+64)/2),maxY];
@@ -229,6 +196,6 @@ document.addEventListener("click",event=>{
  if(event.target.closest("[data-ml-guide-replay]")){event.preventDefault();open();}
 });
 $("#ml-tour-player-start")?.addEventListener("click",()=>{if(root.hidden)open();});
-try{if(new URLSearchParams(location.search).has("mltour")||!localStorage.getItem(KEY))setTimeout(open,450);}
-catch{setTimeout(open,700);}
+try{if(new URLSearchParams(location.search).has("mltour"))setTimeout(open,450);}
+catch{}
 })();

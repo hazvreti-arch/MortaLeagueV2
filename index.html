@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#080b0d">
   <meta name="color-scheme" content="dark">
   <meta name="application-name" content="MortaLeague">
-  <meta name="description" content="MortaLeague: kulüp yönetimi, transfer ekonomisi, oyuncu kariyerleri ve Winner maç simülasyonlarını birleştiren futbol rol yapma evreni.">
+  <meta name="description" content="MortaLeague: futbolcu kariyeri, kulüp anlaşmaları, transfer ekonomisi ve lig kurallarını tek yerde takip et.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://mortaleague.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MortaLeague">
   <meta property="og:title" content="MortaLeague — The Dark Football Era">
-  <meta property="og:description" content="Maçlar Winner’da simüle edilir; oyuncu kariyerleri, kulüp ekonomisi ve lig hikâyesi Instagram’da şekillenir.">
+  <meta property="og:description" content="Oyuncu kariyerleri, kulüp ekonomisi ve lig kuralları tek bir merkezde.">
   <meta property="og:url" content="https://mortaleague.vercel.app/">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:image" content="https://mortaleague.vercel.app/icon-512.png">
@@ -29,10 +29,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=godmode-20270101">
-  <link rel="stylesheet" href="enhancements.css?v=godmode-20270101">
-  <link rel="stylesheet" href="godmode.css?v=king-thor-20270101">
-  <link rel="stylesheet" href="fc-mobile-guide.css?v=fc-guide-new-player-20270102">
+  <link rel="stylesheet" href="style.css?v=clean-core-20270102">
+  <link rel="stylesheet" href="enhancements.css?v=clean-core-20270102">
+  <link rel="stylesheet" href="godmode.css?v=clean-core-20270102">
   <title>MortaLeague — The Dark Football Era</title>
 </head>
 <body>
@@ -53,8 +52,6 @@
       <span class="king-brand-copy"><span class="brand-name">MORTALLEAGUE</span><small>FUTBOL KARİYER LİGİ</small></span>
     </a>
 
-    <div class="header-season"><span class="season-indicator"></span><span>RESMÎ LİG SEZONU</span><b>27</b></div>
-
     <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Menüyü aç">
       <span></span><span></span><span></span>
     </button>
@@ -62,11 +59,9 @@
     <nav class="nav king-nav" id="main-navigation" aria-label="Ana gezinme">
       <button class="active" type="button" data-page="home" aria-current="page"><span>00</span> MERKEZ</button>
       <a class="nav-anchor" href="#league-academy"><span>01</span> AKADEMİ</a>
-      <button type="button" data-page="systems"><span>02</span> ARENA</button>
-      <a class="nav-anchor" href="#league-economy"><span>03</span> TEMEL KURALLAR</a>
+      <button type="button" data-page="systems"><span>02</span> KURAL KİTABI</button>
     </nav>
 
-    <button class="header-cta" type="button" data-page="systems">KURAL KİTABI <span aria-hidden="true">↗</span></button>
   </div>
 </header>
 
@@ -85,80 +80,14 @@
       <div class="king-overline"><span class="hero-overline-dot"></span> MORTALEAGUE <i></i> 27. SEZON</div>
       <div class="king-edition">YENİ OYUNCU REHBERİ</div>
       <h1 id="home-title">KENDİ FUTBOL<br><span>KARİYERİNİ KUR.</span></h1>
-      <p class="king-lead">oyuncunu hazırla, bir kulüple anlaş ve kariyerini takip et. maçlar winner’da simüle edilir; oyuncu hikâyen instagram’da ilerler.</p>
+      <p class="king-lead">oyuncu profilini hazırla, kulübünle anlaş ve kariyer kurallarını tek yerden takip et. önemli sistemlere hızlıca ulaş, gereksiz ekranlarda kaybolma.</p>
       <div class="king-hero-actions">
         <a class="king-primary" href="#league-academy">İLK ADIMLARIM <span aria-hidden="true">↘</span></a>
-        <button class="king-secondary" type="button" id="ml-tour-player-start"><span class="play-mark" aria-hidden="true">▶</span> YENİ MİSİN? KISA REHBER</button>
       </div>
-      <div class="king-proofline"><span class="proof-mark">M</span><span>WINNER: MAÇLAR</span><i></i><span>INSTAGRAM: KARİYER</span></div>
+
     </div>
 
-    <div class="king-hero-art" data-reveal>
-      <div class="hero-art-caption"><span>LİG NASIL İŞLER?</span><span>ÖRNEK MAÇ <i></i></span></div>
-      <div class="king-art-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
-
-      <aside class="matchday-art king-match-panel" aria-label="MortaLeague örnek maç ve taktik animasyonu">
-        <div class="matchday-topline"><span><i></i> MORTALLEAGUE / MAÇ MERKEZİ</span><span>ÖRNEK · GERÇEK SONUÇ DEĞİL</span></div>
-        <div class="matchday-scoreboard">
-          <div class="score-team score-home"><span class="score-crest">ML</span><b>MORTA FC</b></div>
-          <div class="score-center"><small>ÖRNEK MAÇ · CANLI VERİ DEĞİL</small><strong>2 <i>:</i> 1</strong><span>72:18 <em>●</em></span></div>
-          <div class="score-team score-away"><b>RIVAL FC</b><span class="score-crest">RF</span></div>
-        </div>
-        <div class="matchday-stage">
-          <div class="stadium-glow"></div>
-          <div class="pitch-frame">
-            <div class="pitch-halfway"></div><div class="pitch-center"></div>
-            <div class="pitch-box pitch-box-top"></div><div class="pitch-box pitch-box-bottom"></div>
-            <div class="pitch-smallbox pitch-smallbox-top"></div><div class="pitch-smallbox pitch-smallbox-bottom"></div>
-            <div class="pitch-spot pitch-spot-top"></div><div class="pitch-spot pitch-spot-bottom"></div>
-            <div class="pitch-arc pitch-arc-top"></div><div class="pitch-arc pitch-arc-bottom"></div>
-            <div class="pitch-corner pitch-corner-tl"></div><div class="pitch-corner pitch-corner-tr"></div>
-            <div class="pitch-corner pitch-corner-bl"></div><div class="pitch-corner pitch-corner-br"></div>
-            <div class="pitch-player player-a">9</div><div class="pitch-player player-b">7</div>
-            <div class="pitch-player player-c">10</div><div class="pitch-player player-d">11</div>
-            <div class="pitch-player player-e">6</div><div class="pitch-player player-f">8</div>
-            <div class="opponent-player opponent-a">4</div><div class="opponent-player opponent-b">5</div>
-            <div class="opponent-player opponent-c">3</div>
-            <div class="pitch-route" aria-hidden="true">
-              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-                <path class="pass-path pass-path-one" d="M49 39 C56 34 63 31 69 28"></path>
-                <path class="pass-path pass-path-two" d="M69 28 C58 19 42 14 27 17"></path>
-                <path class="pass-path pass-path-three" d="M27 17 C16 31 13 47 18 60"></path>
-                <path class="pass-path pass-path-four" d="M18 60 C27 68 36 76 45 78"></path>
-                <path class="pass-path pass-path-five" d="M45 78 C55 75 64 70 70 68"></path>
-                <path class="pass-path pass-path-six" d="M70 68 C69 53 61 43 49 39"></path>
-                <circle class="pass-target target-one" cx="69" cy="28" r="3"></circle>
-                <circle class="pass-target target-two" cx="27" cy="17" r="3"></circle>
-                <circle class="pass-target target-three" cx="45" cy="78" r="3"></circle>
-                <circle class="match-ball-halo" r="2.2">
-                  <animateMotion dur="12s" repeatCount="indefinite" path="M49 39 C56 34 63 31 69 28 C58 19 42 14 27 17 C16 31 13 47 18 60 C27 68 36 76 45 78 C55 75 64 70 70 68 C69 53 61 43 49 39"/>
-                </circle>
-                <circle class="match-ball" r="1.05">
-                  <animateMotion dur="12s" repeatCount="indefinite" path="M49 39 C56 34 63 31 69 28 C58 19 42 14 27 17 C16 31 13 47 18 60 C27 68 36 76 45 78 C55 75 64 70 70 68 C69 53 61 43 49 39"/>
-                </circle>
-              </svg>
-            </div>
-            <div class="pitch-scanline"></div>
-            <div class="pitch-possession"><span>TOPA SAHİP OLMA</span><b>64%</b><i><em></em></i></div>
-          </div>
-          <div class="matchday-side-label"><span>72:18</span><b>HÜCUM<br>ANI</b><span>DEMO</span></div>
-        </div>
-        <div class="matchday-bottom">
-          <div class="matchday-platform"><span class="platform-symbol winner-symbol">W</span><div><small>MAÇ SİMÜLASYONU</small><b>WINNER</b></div><span class="platform-arrow">↗</span></div>
-          <div class="matchday-divider"></div>
-          <div class="matchday-platform"><span class="platform-symbol insta-symbol">◎</span><div><small>OYUNCU KARİYERİ</small><b>INSTAGRAM</b></div><span class="platform-arrow">↗</span></div>
-        </div>
-        <div class="matchday-footnote">MAÇ SİMÜLASYONU <i>·</i> TAKIM SONUCU <i>·</i> OYUNCU KATKISI</div>
-      </aside>
-    </div>
   </section>
-
-  <section class="king-statbar start-steps" aria-label="Lige katılmanın üç adımı" data-reveal>
-    <article class="king-stat"><span class="stat-index">01</span><strong>PROFİL</strong><div><b>OYUNCUNU HAZIRLA</b><small>oyuncu hesabını oluştur</small></div></article>
-    <article class="king-stat"><span class="stat-index">02</span><strong>KULÜP</strong><div><b>TAKIMINLA ANLAŞ</b><small>rolünü ve sözleşmeni netleştir</small></div></article>
-    <article class="king-stat"><span class="stat-index">03</span><strong>KARİYER</strong><div><b>GELİŞİMİNİ TAKİP ET</b><small>maç katkılarını ve sezonunu kaydet</small></div></article>
-  </section>
-
 
   <section class="academy-section" id="league-academy" aria-labelledby="academy-title" data-reveal>
     <div class="academy-heading">
@@ -166,7 +95,7 @@
         <span class="king-section-kicker">01 / LİGE KATIL</span>
         <h2 id="academy-title">İLK DÖRT ADIMINI<br><span>BURADAN TAMAMLA.</span></h2>
       </div>
-      <p>profilinden ilk maçına kadar temel süreci öğren. hangi adımda olduğunu seç; kısa açıklama ve kontrol listesini gör.</p>
+      <p>profilini, kulüp anlaşmanı ve sözleşme haklarını adım adım tamamla. son adımda kariyer katkılarının nasıl kaydedildiğini öğren.</p>
     </div>
 
     <div class="academy-board">
@@ -181,7 +110,7 @@
           <button type="button" class="academy-step-tab active" data-academy-step="0" role="tab" aria-selected="true" aria-controls="academy-step-panel"><span>01</span> PROFİL</button>
           <button type="button" class="academy-step-tab" data-academy-step="1" role="tab" aria-selected="false" aria-controls="academy-step-panel"><span>02</span> KULÜP</button>
           <button type="button" class="academy-step-tab" data-academy-step="2" role="tab" aria-selected="false" aria-controls="academy-step-panel"><span>03</span> SÖZLEŞME</button>
-          <button type="button" class="academy-step-tab" data-academy-step="3" role="tab" aria-selected="false" aria-controls="academy-step-panel"><span>04</span> MAÇ</button>
+          <button type="button" class="academy-step-tab" data-academy-step="3" role="tab" aria-selected="false" aria-controls="academy-step-panel"><span>04</span> KATKI</button>
         </div>
 
         <div class="academy-step-panel" id="academy-step-panel" role="tabpanel" aria-live="polite" aria-atomic="true">
@@ -199,38 +128,11 @@
           <button type="button" class="academy-control academy-control-back" id="academy-step-prev" disabled>← GERİ</button>
           <button type="button" class="academy-control academy-control-next" id="academy-step-next">SONRAKİ ADIM <span>↗</span></button>
         </div>
-        <button type="button" class="academy-full-guide" id="academy-open-tour">10 ADIMLI AYRINTILI OYUNCU REHBERİ <span>↗</span></button>
+
       </div>
     </div>
   </section>
 
-
-  <section class="king-economy-section" id="league-economy" aria-labelledby="economy-title">
-    <div class="economy-heading" data-reveal>
-      <span class="king-section-kicker">02 / BAŞLAMADAN ÖNCE</span>
-      <h2 id="economy-title">ÖNCE BİLMEN<br><span>GEREKEN 3 KURAL.</span></h2>
-      <p>bu üç başlık oyuncu kariyerini doğrudan etkiler. ayrıntısını görmek için ilgili kuralı aç.</p>
-    </div>
-    <div class="economy-cards">
-      <article class="economy-card economy-card-gold" data-reveal>
-        <div class="economy-card-top"><span>MAAŞ VE SÖZLEŞME</span><b>01</b></div><strong>1–5×</strong><h3>OYUNCU DEĞERİNİN SINIRI</h3><p>maaşın güncel oyuncu değerinden düşük olamaz ve 5 katını aşamaz. sözleşme bonusu yoktur.</p><button type="button" data-open-system="10">MAAŞ KURALINI GÖR <i>↗</i></button>
-      </article>
-      <article class="economy-card economy-card-green" data-reveal>
-        <div class="economy-card-top"><span>TRANSFER</span><b>02</b></div><strong>İZİN</strong><h3>KULÜBÜNLE ANLAŞ</h3><p>kulübünün izni olmadan transfer olamazsın. satış veya kiralama öncesinde yarım dönem şartı vardır.</p><button type="button" data-open-system="11">TRANSFER KURALINI GÖR <i>↗</i></button>
-      </article>
-      <article class="economy-card economy-card-violet" data-reveal>
-        <div class="economy-card-top"><span>MAÇ KATKISI</span><b>03</b></div><strong>AYRI KAYIT</strong><h3>TAKIM GOLÜ SENİN GOLÜN DEĞİL</h3><p>takımın toplam golleri oyunculara otomatik yazılmaz. gol ve asist katkın ayrıca belirlenir.</p><button type="button" data-open-system="1">KATKI KURALINI GÖR <i>↗</i></button>
-      </article>
-    </div>
-  </section>
-
-  <section class="king-final-cta" data-reveal>
-    <div class="cta-emblem" aria-hidden="true">M</div>
-    <span class="king-section-kicker">HER ŞEY TEK KURAL KİTABINDA</span>
-    <h2>TAKILDIĞIN YERİ<br><span>HEMEN BUL.</span></h2>
-    <p>maaş, transfer, katkı ve diğer 19 sistemi ara; yalnızca ihtiyacın olan başlığı aç.</p>
-    <button class="king-primary" type="button" data-page="systems">RESMÎ SİSTEMLERE GİT <span aria-hidden="true">↗</span></button>
-  </section>
 </section>
 
 <section class="page systems-page" id="page-systems" aria-labelledby="systems-title">
@@ -280,7 +182,7 @@
 
   <footer class="site-footer king-footer">
     <span>© 2027 MORTALLEAGUE <i>·</i> FUTBOL KARİYER LİGİ</span>
-    <span>BİR LİG <i>·</i> İKİ PLATFORM <i>·</i> SENİN KARİYERİN</span>
+    <span>OYUNCU KARİYERİ <i>·</i> KULÜP KURALLARI <i>·</i> LİG EKONOMİSİ</span>
     <button type="button" class="privacy-settings-link" id="privacy-settings-open">ANALİTİK TERCİHİ</button>
   </footer>
 
@@ -303,43 +205,10 @@
     </section>
   </div>
 
-
-  <div class="tour-backdrop" id="league-tour-backdrop" hidden>
-    <section class="tour-dialog" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-description" tabindex="-1">
-      <header class="tour-header">
-        <div class="tour-brand">
-          <span class="tour-brand-mark">M</span>
-          <div><strong>MORTALEAGUE</strong><small>OYUNCU YOLCULUĞU</small></div>
-        </div>
-        <button class="tour-close" type="button" id="league-tour-close" aria-label="Rehberi kapat">×</button>
-      </header>
-      <div class="tour-progress-track"><span id="tour-progress-fill"></span></div>
-      <div class="tour-stage-row">
-        <span id="tour-step-count">01 / 04</span>
-        <div class="tour-dots" id="tour-dots" aria-label="Rehber adımları"></div>
-      </div>
-      <div class="tour-content">
-        <div class="tour-copy">
-          <span class="tour-kicker" id="tour-kicker">01 · OYUNCU OL</span>
-          <h2 id="tour-title">Lige kendi oyuncun olarak katıl.</h2>
-          <p id="tour-description">MortaLeague, Instagram üzerinden yürüyen bir futbol rol yapma ligidir.</p>
-          <div class="tour-highlight" id="tour-highlight"></div>
-        </div>
-        <div class="tour-visual" id="tour-visual" aria-live="polite"></div>
-      </div>
-      <footer class="tour-footer">
-        <button class="tour-back-button" type="button" id="tour-prev" disabled>← Geri</button>
-        <span class="tour-footer-hint">10 ADIM · UYGULAMALI OYUNCU REHBERİ</span>
-        <button class="tour-next-button" type="button" id="tour-next">Sonraki adım <span>→</span></button>
-      </footer>
-    </section>
-  </div>
-
-
   <aside class="privacy-banner" id="privacy-consent-banner" role="dialog" aria-modal="false" aria-labelledby="privacy-consent-title" aria-describedby="privacy-consent-description" hidden>
     <div class="privacy-banner-mark" aria-hidden="true">M</div>
     <div class="privacy-banner-copy">
-      <span class="privacy-banner-kicker">YOUR DATA · YOUR CALL</span>
+      <span class="privacy-banner-kicker">GİZLİLİK · SENİN TERCİHİN</span>
       <h2 id="privacy-consent-title">analitik tercihin</h2>
       <p id="privacy-consent-description">kabul edersen yalnızca anonim sayfa görüntüleme ve temel performans ölçümleri gönderilir. tıklama, form içeriği ve oturum kaydı toplanmaz. reddedersen hiçbir analitik kodu yüklenmez.</p>
       <small id="privacy-consent-status" aria-live="polite">tercihin bu cihazda saklanır</small>
@@ -351,12 +220,11 @@
   </aside>
 
   <noscript><p class="noscript-message">MortaLeague rehberini görüntülemek için tarayıcında JavaScript etkin olmalı.</p></noscript>
-  <script src="app.js?v=new-player-20270102" defer></script>
+  <script src="app.js?v=clean-core-20270102" defer></script>
   <script src="enhancements.js?v=godmode-20270102" defer></script>
-  <script src="godmode.js?v=king-thor-20270102" defer></script>
-  <script src="academy.js?v=new-player-20270102" defer></script>
+  <script src="godmode.js?v=clean-core-20270102" defer></script>
+  <script src="academy.js?v=clean-core-20270102" defer></script>
   <script src="privacy-consent.js?v=king-thor-20270101" defer></script>
-  <script src="fc-mobile-guide.js?v=fc-guide-new-player-20270102" defer></script>
-  <script src="pwa.js?v=experience-20270102" defer></script>
+  <script src="pwa.js?v=clean-core-20270102" defer></script>
 </body>
 </html>

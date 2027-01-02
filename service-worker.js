@@ -1,24 +1,19 @@
 /* MortaLeague offline shell. Authenticated/API data is never cached. */
-const CACHE_NAME = "mortaleague-shell-20270102-new-player-v26";
+const CACHE_NAME = "mortaleague-shell-20270102-clean-core-v28";
 const SHELL_ASSETS = [
   "/",
   "/index.html",
   "/offline.html",
   "/offline.css",
-  "/style.css?v=godmode-20270101",
-  "/app.js?v=new-player-20270102",
-  "/pwa.js?v=experience-20270102",
-  "/enhancements.css?v=godmode-20270101",
+  "/style.css?v=clean-core-20270102",
+  "/app.js?v=clean-core-20270102",
+  "/pwa.js?v=clean-core-20270102",
+  "/enhancements.css?v=clean-core-20270102",
   "/enhancements.js?v=godmode-20270102",
-  "/godmode.css?v=king-thor-20270101",
-  "/godmode.js?v=king-thor-20270102",
+  "/godmode.css?v=clean-core-20270102",
+  "/godmode.js?v=clean-core-20270102",
   "/privacy-consent.js?v=king-thor-20270101",
-  "/academy.js?v=new-player-20270102",
-  "/assets/mbappe-guide-hq.webp",
-  "/fc-mobile-guide.css",
-  "/fc-mobile-guide.js",
-  "/fc-mobile-guide.css?v=fc-guide-new-player-20270102",
-  "/fc-mobile-guide.js?v=fc-guide-new-player-20270102",
+  "/academy.js?v=clean-core-20270102",
   "/manifest.webmanifest",
   "/favicon.svg",
   "/icon-192.png",
@@ -28,7 +23,6 @@ const STATIC_PATHS = new Set([
   "/style.css", "/app.js", "/pwa.js", "/offline.css", "/manifest.webmanifest",
   "/favicon.svg", "/icon-192.png", "/icon-512.png", "/enhancements.css", "/enhancements.js",
   "/godmode.css", "/godmode.js", "/privacy-consent.js", "/academy.js",
-  "/assets/mbappe-guide-hq.webp", "/fc-mobile-guide.css", "/fc-mobile-guide.js"
 ]);
 
 self.addEventListener("install", event => {

@@ -182,7 +182,7 @@ function renderSystems(query = "") {
     number.className = "system-number";
     number.append(document.createTextNode(String(system.index + 1).padStart(2, "0") + " "));
     const type = document.createElement("i");
-    type.textContent = "/ SYSTEM";
+    type.textContent = "/ KURAL";
     number.append(type);
     const glyph = document.createElement("span");
     glyph.className = "system-glyph";

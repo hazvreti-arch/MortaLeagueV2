@@ -1,5 +1,5 @@
 /* MortaLeague offline shell. Authenticated/API data is never cached. */
-const CACHE_NAME = "mortaleague-shell-20270102-performance-v25";
+const CACHE_NAME = "mortaleague-shell-20270102-new-player-v26";
 const SHELL_ASSETS = [
   "/",
   "/index.html",
@@ -7,7 +7,7 @@ const SHELL_ASSETS = [
   "/offline.css",
   "/style.css?v=godmode-20270101",
   "/app.js?v=godmode-20270101",
-  "/pwa.js?v=performance-20270102",
+  "/pwa.js?v=experience-20270102",
   "/enhancements.css?v=godmode-20270101",
   "/enhancements.js?v=godmode-20270102",
   "/godmode.css?v=king-thor-20270101",
@@ -17,8 +17,8 @@ const SHELL_ASSETS = [
   "/assets/mbappe-guide-hq.webp",
   "/fc-mobile-guide.css",
   "/fc-mobile-guide.js",
-  "/fc-mobile-guide.css?v=fc-guide-raf-20270102",
-  "/fc-mobile-guide.js?v=fc-guide-raf-20270102",
+  "/fc-mobile-guide.css?v=fc-guide-new-player-20270102",
+  "/fc-mobile-guide.js?v=fc-guide-new-player-20270102",
   "/manifest.webmanifest",
   "/favicon.svg",
   "/icon-192.png",

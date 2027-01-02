@@ -18,7 +18,7 @@
     const home = document.getElementById("page-home");
     const showHome = () => {
       history.replaceState({ page: "home" }, "", "#home");
-      document.getElementById(targetId)?.scrollIntoView({ behavior: reducedMotion || document.body.classList.contains("ml-fc-guide-open") ? "auto" : "smooth", block: "start" });
+      document.getElementById(targetId)?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
       history.replaceState({ page: "home" }, "", "#" + targetId);
     };
     if (!home?.classList.contains("active")) {
@@ -26,42 +26,6 @@
       window.setTimeout(showHome, 100);
     } else {
       showHome();
-    }
-  });
-
-  // Feature cards route into the existing searchable archive and open its real detail dialog.
-  function openRule(index) {
-    if (!Number.isInteger(index) || index < 0) return;
-    const pageButton = document.querySelector('[data-page="systems"]');
-    if (!pageButton) return;
-
-    const search = document.getElementById("system-search");
-    if (search?.value) {
-      search.value = "";
-      search.dispatchEvent(new Event("input", { bubbles: true }));
-    }
-
-    pageButton.click();
-    let attempts = 0;
-    const openWhenReady = () => {
-      const detailButton = document.querySelector('#systems-grid [data-system-detail="' + index + '"]');
-      if (detailButton) {
-        detailButton.click();
-        return;
-      }
-      if (attempts++ < 12) requestAnimationFrame(openWhenReady);
-    };
-    requestAnimationFrame(() => requestAnimationFrame(openWhenReady));
-  }
-
-  document.addEventListener("click", event => {
-    const ruleCard = event.target.closest("[data-open-system]");
-    if (ruleCard) {
-      event.preventDefault();
-      openRule(Number(ruleCard.dataset.openSystem));
-    }
-    if (event.target.closest("#league-tour-open-secondary")) {
-      document.getElementById("league-tour-open")?.click();
     }
   });
 
@@ -83,32 +47,6 @@
   } else {
     revealTargets.forEach(element => element.classList.add("is-visible"));
   }
-
-  // Pause the tactical pitch whenever it is off-screen or the tab is backgrounded.
-  const matchPanel = document.querySelector(".king-match-panel");
-  const pitch = document.querySelector(".king-match-panel .pitch-route svg");
-  let pitchIsVisible = true;
-
-  const syncPitchMotion = () => {
-    const shouldPause = reducedMotion || document.hidden || !pitchIsVisible;
-    matchPanel?.classList.toggle("motion-paused", shouldPause);
-    if (!pitch) return;
-    try {
-      if (shouldPause) pitch.pauseAnimations?.();
-      else pitch.unpauseAnimations?.();
-    } catch (_) {}
-  };
-
-  if (matchPanel && "IntersectionObserver" in window) {
-    const pitchVisibilityObserver = new IntersectionObserver(entries => {
-      pitchIsVisible = Boolean(entries[0]?.isIntersecting);
-      syncPitchMotion();
-    }, { threshold: 0.05 });
-    pitchVisibilityObserver.observe(matchPanel);
-  }
-
-  document.addEventListener("visibilitychange", syncPitchMotion);
-  syncPitchMotion();
 
   // Avoid accidental jumps caused by empty anchors in the new editorial layout.
   document.querySelectorAll('.king-home a[href="#"]').forEach(anchor => {

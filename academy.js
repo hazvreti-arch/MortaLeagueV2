@@ -1,4 +1,4 @@
-/* MortaLeague Academy: four clear onboarding steps, no autoplay or polling. */
+/* MortaLeague Academy: four essential onboarding steps, no redundant tour. */
 (() => {
   "use strict";
 
@@ -34,11 +34,11 @@
       ]
     },
     {
-      kicker: "04 / MAÇ VE KATKI",
-      title: "maçını takip et, katkını kaydet",
-      description: "karşılaşmalar winner uygulamasında lig yöneticileri tarafından simüle edilir. kulübün antrenman paylaşımında adın yer alırsa oyuncu değerine 100.000€ eklenir.",
+      kicker: "04 / OYUNCU KATKILARI",
+      title: "katkılarını doğru takip et",
+      description: "maç sonuçlarını ve oyuncu katkılarını kulübünün resmî duyurularından takip et. takımın toplam golleri otomatik olarak sana yazılmaz. antrenman paylaşımında adın yer alırsa oyuncu değerine 100.000€ eklenir.",
       points: [
-        "maç sonuçlarını ve lig duyurularını takip et.",
+        "gol ve asist katkılarını kulübünün açıklamasından kontrol et.",
         "takımın toplam golü doğrudan senin gol sayın değildir.",
         "antrenman paylaşımında adın varsa +100.000€ değer katkısı alırsın."
       ]
@@ -54,8 +54,6 @@
   const points = document.getElementById("academy-step-points");
   const previous = document.getElementById("academy-step-prev");
   const next = document.getElementById("academy-step-next");
-  const fullTour = document.getElementById("academy-open-tour");
-  const existingTour = document.getElementById("league-tour-open");
   if (!tabs.length || !count || !progress || !kicker || !title || !description || !points || !previous || !next) return;
 
   let current = 0;
@@ -109,6 +107,5 @@
 
   previous.addEventListener("click", () => render(current - 1));
   next.addEventListener("click", () => render(current === steps.length - 1 ? 0 : current + 1));
-  fullTour?.addEventListener("click", () => existingTour?.click());
   render(0);
 })();
